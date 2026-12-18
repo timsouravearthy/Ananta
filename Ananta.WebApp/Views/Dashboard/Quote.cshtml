@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Ananta.Models.RequestForQuote>
+@{
+    ViewBag.Title = "Quote Index";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+<h2 class="hd">
+    All Quotes
+</h2>
+<div class="rb-table">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Email)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ProjectDetails)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ExpectedTimeFrame)
+                </th>
+                @*<th></th>*@
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <a href="mailto: @Html.DisplayFor(modelItem => item.Email)"> @Html.DisplayFor(modelItem => item.Email)</a>
+                        
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProjectDetails)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ExpectedTimeFrame)
+                    </td>
+                    @*<td>
+                        @Html.ActionLink("Edit", "Edit", new { id = item.ID }) |
+                        @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+                    </td>*@
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

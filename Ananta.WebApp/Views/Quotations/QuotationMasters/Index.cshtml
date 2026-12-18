@@ -1,0 +1,129 @@
+﻿@model IEnumerable<Ananta.Models.QuotationMaster>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Quotations";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a href="/quotationMasters/create" class="btn bg-green mr-b-10">Add New</a>
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table data-dishide="6" class="table @PageAccess.HasExportAccess("quotationmasters/export") striped tblhover  dt-none">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.EnquiryRef)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.EnquiryDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.OfferNo)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.OfferDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Type)
+                            </th>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.Project.ProjectName)
+                            </th>
+                            
+                            @*<th>
+                                @Html.DisplayNameFor(model => model.TechnoCommercial)
+                            </th>*@
+                            
+                           
+
+                            <th class="disable-sort noExport">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.EnquiryRef)
+                                </td>
+                                <td>
+                                    @if (item.EnquiryDate != null)
+                                    {
+
+                                        @item.EnquiryDate.Value.ToString("dd/MM/yyyy")
+                                    }
+                                    else
+                                    {
+                                        @item.EnquiryDate
+                                    }
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.OfferNo)
+                                </td>
+                                <td>
+                                    @if (item.OfferDate != null)
+                                    {
+
+                                        @item.OfferDate.Value.ToString("dd/MM/yyyy")
+                                    }
+                                    else
+                                    {
+                                        @item.OfferDate
+                                    }
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Type)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Project.ProjectName)
+                                </td>
+                                @*<td>
+                                    @Html.DisplayFor(modelItem => item.TechnoCommercial)
+                                </td>*@
+                                
+                                <td>
+                                    <a href="/QuotationMasters/PrintQuotation/@item.ID" title="Print Quotation">
+                                        <i class="fas fa-print"></i>
+                                    </a>
+                                    <a href="/QuotationMasters/Edit/@item.ID" title="Update Quotation">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@{
+    string data1 = (TempData["Create"] == null) ? "0" : TempData["Create"].ToString();
+    string data2 = (TempData["Update"] == null) ? "0" : TempData["Update"].ToString();
+    string data3 = (TempData["pdferror"] == null) ? "0" : TempData["pdferror"].ToString();
+   
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data1 == 1) {
+                toastr.success("Quotation Created Successfully ");
+            }
+            if (@data2 == 1) {
+                toastr.success("Quotation Updated Successfully ");
+            }
+            if (@data3 == 1) {
+                toastr.error("PDF Cannot be Generated Some Data Not found");
+            }
+        }
+        catch (ex) { }
+    });
+</script>

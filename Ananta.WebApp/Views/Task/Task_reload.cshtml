@@ -1,0 +1,138 @@
+﻿@model IEnumerable<Ananta.Models.GetTaskDetails_Result>
+@using Ananta.Models;
+@using Anantaa.Utils.Classes;
+@using Anantaa.Utils
+@{
+                /**/
+
+                Layout = null;
+}
+<script src="~/Scripts/Custom/CloseFollowUp.js"></script>
+<link href="~/Scripts/Togglekeydashboarddesign.css" rel="stylesheet" />
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div style="display:flex;justify-content:flex-end">
+                <ul>
+                    <li class="dashboard-action">
+                        <label>Show All Tasks</label>
+                        <label class="switch">
+                            <input type="checkbox" id="taskshow">
+                            <span class="slider round"></span>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+            <br />
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table @*data-hide="8,9,10,11"*@ data-dishide="6" class="table @PageAccess.HasExportAccess("task/export") striped dt-none">
+                    <thead>
+                        <tr>
+                            <th>
+                                Task Date
+                            </th>
+                            <th>
+                                Title
+                            </th>
+                            <th>
+                                Project
+                            </th>
+                            <th>
+                                Priority
+                            </th>
+                            <th>
+                                Remarks
+                            </th>
+                            <th>
+                                Assigned To
+                            </th>
+                            <th>
+                                Added By
+                            </th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @if (item.TaskDateTime != null)
+                                    {
+
+                                        @item.TaskDateTime.Value.ToString("dd/MM/yyyy")
+                                    }
+                                </td>
+                                <td>
+
+                                    @Html.DisplayFor(modelItem => item.Title)
+                                </td>
+                                <td>
+                                    @if (item.ProjectID != null)
+                                    {
+                                        <a href="/Project/Details/@item.ProjectID" target="_blank" title="View @item.ProjectName Project"> @item.ProjectName</a>
+                                    }
+                                    else
+                                    {
+                                        @Html.DisplayFor(modelItem => item.ProjectName)
+                                    }
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Priority)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Remark)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UserName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Createdby)
+                                </td>
+                                <td>
+                                    <a href="/Task/Edit/@item.ID" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                
+                                <a href="javascript:void(0)" data-id="@item.ID" data-title="@item.Title" title='Close Task' Onclick='Closetask(this)'><i class='fas fa-minus-circle'></i></a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function reloadTable() {
+        if ($("#taskshow").is(":checked")) {
+            var url = "/task?pageReload=" + 1 + "&ischecked=" + true;
+            $(".card").addClass("loader-box");
+            $("#taskDetail").load(url, function () {
+                restdtTable();
+                $(".card").removeClass("loader-box");
+            });
+        }
+        else {
+            var url = "/task?pageReload=" + 1 + "&ischecked=" + false;
+            $(".card").addClass("loader-box");
+            $("#taskDetail").load(url, function () {
+
+                restdtTable();
+                $(".card").removeClass("loader-box");
+            });
+        }
+    }
+    $("#taskshow").change(function () {
+        reloadTable();
+    });
+
+</script>
+
+

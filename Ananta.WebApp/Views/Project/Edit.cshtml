@@ -1,0 +1,498 @@
+﻿@model Ananta.Models.ProjectModel
+
+<script type="text/javascript">
+    $(function () {
+        $hs("#PeopleName").autocomplete({
+            //  appendTo: "#GRModal",
+            source: function (request, response) {
+                $hs.ajax({
+                    url: '/Getdata/Person',
+                    type: "POST",
+                    dataType: "json",
+                    data: { prefix: request.term },
+                    success: function (data) {
+                        //console.log(data);
+                        $hs("#PeopleID").val("");
+                        if (data.length > 0) {
+                            response($hs.map(data, function (item) {
+                                return { label: item.Name, value: item.Name, val: item.ID };
+                            }))
+                        }
+                        else {
+                            response([{ label: 'No results found.', val: "" }]);
+                            $hs("#PeopleName").val("");
+                            $hs("#PeopleID").val("");
+                        }
+
+                    }
+                })
+            },
+            select: function (event, ui) {
+                //console.log(ui.item.val)
+
+                $hs("#PeopleID").val(ui.item.val);
+
+            },
+            messages: {
+                noResults: '',
+                results: function (resultsCount) { }
+            },
+            search: function (e, u) {
+                $hs(this).addClass('autoloader');
+            },
+            response: function (e, u) {
+                $hs(this).removeClass('autoloader');
+            }
+        });
+
+    });
+</script>
+
+@{
+    ViewBag.Title = "Project Edit : " + Model.ProjectName;
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.js"></script>
+<script src="~/Scripts/Custom/DateValidation.js"></script>
+<link href="~/Theme/Content/admin/assets/libs/toastr/build/toastr.min.css" rel="stylesheet" />
+<script src="~/Theme/Content/admin/assets/libs/toastr/build/toastr.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css" rel="stylesheet" />
+<link href="~/Theme/css/PlaceHolderDesign.css" rel="stylesheet" />
+<div class="container-fluid">
+    @*<div class="text-right">
+            @if (Request.UrlReferrer != null)
+            {
+                <a href="@Request.UrlReferrer.AbsoluteUri" class="btn btn-default">Back to List</a>
+            }
+            else
+            {
+                @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-default" })
+            }
+        </div>*@
+    <div class="card mt-0">
+        <div class="card-body">
+            <ul class="menunav nav nav-tabs">
+                <li class="active"><a data-toggle="tab" class="active" href="#home">Details</a></li>
+                <li><a data-toggle="tab" href="#menu1">Follow Up details</a></li>
+                <li><a data-toggle="tab" href="#menu2">Document Uploads</a></li>
+            </ul>
+            <div class="tab-content">
+                <div id="home" class="tab-pane fade in active show">
+                    <br />
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        @Html.HiddenFor(model => model.ID)
+                        @Html.Hidden("Updateandview")
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Person Name</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.PeopleName, new { htmlAttributes = new { @class = "form-control focused-in form-control", autocomplete = "off" } })
+                                        @Html.HiddenFor(model => model.PeopleID)
+                                        @Html.ValidationMessageFor(model => model.PeopleID, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Project Name</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.ProjectName, new { htmlAttributes = new { @class = "form-control", @maxlength = "200" } })
+                                        @Html.ValidationMessageFor(model => model.ProjectName, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Project Type</label>
+                                    <div class="">
+                                        @Html.DropDownListFor(model => model.ProjectTypeID, new SelectList(ViewBag.ProjectType, "ID", "TypeName"), "Select Project Type", new { @class = "text-box form-control" })
+                                        @Html.ValidationMessageFor(model => model.ProjectTypeID, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Start Date <span data-toggle="tooltip" data-placement="left" title="Start Date"><i class="zmdi zmdi-info"></i></span> </label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "form-control datepicker isdate" } })
+                                        @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>End Date <span data-toggle="tooltip" data-placement="left" title="End Date"><i class="zmdi zmdi-info"></i></span> </label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "form-control datepicker isdate" } })
+                                        @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label " })
+                                    <div class="">
+                                        @Html.EditorFor(model => model.Amount, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <div class="">
+                                        @Html.DropDownListFor(model => model.Status, new SelectList(Model.StatusDDL, "ID", "Status"), "Select Status", new { @class = "text-box form-control" })
+                                        @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Remarks</label>
+                                    <div class="">
+                                        @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control width100", @maxlength = "450" })
+                                        @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Select People</label>
+                                    <div class="">
+                                        @Html.DropDownList("multname", new SelectList(" "), "---Select---", new { @class = "form-control select_two2 no-dl", @name = "Leads[]", @multiple = "multiple" })
+                                        @Html.HiddenFor(model => model.MultPeople)
+                                    </div>
+                                </div>
+                            </div>
+                            .
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label>Description <span data-toggle="tooltip" data-placement="left" title="Detailed Description about the Project"><i class="zmdi zmdi-info"></i></span> </label>
+                                    <div class="">
+                                        @Html.TextAreaFor(model => model.Description)
+                                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="btn-cover">
+                                    <a class="btn btn-primary btn-flat" href="/project/Index">Cancel<div class="ripple-container"></div></a>
+                                    <input type="submit" value="Save" class="btn btn-green" />
+                                    <input type="submit" value="Save & View" id="viewwithsave" class="btn btn-gray" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div id="menu2" class="tab-pane fade in">
+                    <br />
+                    @Html.EditorFor(m => m.DocumentUpload)
+                </div>
+                <div id="menu1" class="tab-pane fade in">
+                    <br />
+                    <div class="rb-table">
+                        <div class="tools" style="display:flex">
+                            <div class="extools">
+                            </div>
+                            <div class="searchtools"></div>
+                            <div class="pagination"></div>
+                        </div>
+                        <table data-dishide="4" class="table striped dt-none">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Date
+                                    </th>
+                                    <th>
+                                        Follow up Date
+                                    </th>
+                                    <th>
+                                        Follow up Type
+                                    </th>
+                                    <th>
+                                        Remarks
+                                    </th>
+                                    <th>
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    if (ViewBag.ProjectFollowUp != null)
+                                    {
+
+
+                                        foreach (var data in ViewBag.ProjectFollowUp)
+                                        {
+                                            <tr>
+                                                <td>
+
+                                                    @if (data.Date != null)
+                                                    {
+                                                        @data.Date.ToString("dd/MM/yyyy");
+                                                    }
+                                                    else
+                                                    {
+
+                                                    }
+                                                </td>
+                                                <td class="edit" data-value="@if (data.FollowUpDate != null){@data.FollowUpDate.ToString("dd/MM/yyyy");}">
+                                                    @if (data.FollowUpDate != null)
+                                                    {
+                                                        @data.FollowUpDate.ToString("dd/MM/yyyy");
+                                                    }
+
+                                                </td>
+                                                <td>@data.Name</td>
+                                                <td>
+                                                    <div class="eltext edit etext" data-value="@data.Remarks">
+                                                        @data.Remarks
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <a class="editFollow" href="javascript:void(0)" title="Edit"><i class='fas fa-edit'></i></a>
+                                                    <div class="update-box n">
+                                                        <button type="button" data-id="@data.ID" class="btn btn-success btn-update">Update</button>
+                                                        <input type="submit" class="btn btn-danger btn-cancel" value="Cancel">
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/ckeditor/ckeditor.js"></script>
+<script src="/ckeditor/adapters/jquery.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".btn-update").hide();
+        $(".btn-cancel").hide();
+        $(document).on("click", ".editFollow", function () {
+            $(this).parents("tr").find(".btn-update").show();
+            $(this).parents("tr").find(".btn-cancel").show();
+            var elm = $(this).parents("tr");
+            $(this).hide();
+            $(this).next().removeClass("n");
+            $(elm).find(".edit").each(function () {
+                if ($(this).hasClass("etext")) {
+                    $(this).removeClass("eltext");
+                    $(this).empty();
+                    $(this).append('<textarea id="remarks" name="remarks" class="form-control rem">' + $(this).data("value") + '</textarea>')
+                }
+                else {
+                    $(this).empty();
+                    $(this).append('<input type="text" id="followdate" name="followdate" value="' + $(this).data("value") + '" class="form-control datepickermin">')
+                }
+            })
+            $('.datepickermin').datepicker({
+                dateFormat: "dd/mm/yy",
+                changeMonth: true,
+                numberOfMonths: 1,
+                minDate: new Date()
+            })
+            $(elm).find("#followdate").focus()
+        })
+        $(document).on("click", ".btn-update", function () {
+            $(this).attr("disabled", "disabled");
+            $(this).text("Please wait..");
+            var ID = $(this).data("id");
+            var followDate = $(this).parents("tr").find("#followdate");
+            var remarks = $(this).parents("tr").find("#remarks");
+
+            var FDate = followDate.val().split('/');
+            var systemdate = new Date().toJSON().slice(0, 10)
+            var FFDate = FDate[2] + '-' + FDate[1] + '-' + FDate[0];
+
+            if (ID == "") {
+                Notify.alert("Not found");
+                $(this).text("Update");
+                $(this).removeAttr("disabled");
+            }
+            else if (FFDate < systemdate) {
+                Notify.alert("Follow up date should be today or after today");
+                $(this).text("Update");
+                $(this).removeAttr("disabled");
+            }
+            else {
+                var btn = $(this);
+                var xhr = $.ajax({
+                    type: "POST",
+                    url: "/Project/UpdateFollowUp",
+                    data: {
+                        "ID": ID,
+                        "FollowUpDate": followDate.val(),
+                        "Remarks": remarks.val()
+                    },
+                    success: function (msg) {
+                        if (msg == "1") {
+                            Notify.alert("Follow up Update successfully.");
+                            $(btn).text("Update");
+                            $(btn).removeAttr("disabled");
+                            $(remarks).parent(".edit").data("value", $(remarks).val());
+                            $(followDate).parent(".edit").data("value", $(followDate).val());
+                            $(".btn-update").hide();
+                            $(".btn-cancel").hide();
+                            resetFollow(btn)
+                        }
+                        else {
+                            Notify.alert("Failed to Update Follow up added.");
+                            $(btn).text("Update");
+                            $(btn).removeAttr("disabled");
+                        }
+
+                    },
+                    error: function () {
+
+                        $(btn).text("Update");
+                        $(btn).removeAttr("disabled");
+                    }
+                });
+            }
+        })
+        $(document).on("click", ".btn-cancel", function () {
+            resetFollow(this)
+            $(".btn-update").hide();
+            $(".btn-cancel").hide();
+        })
+
+    })
+    function resetFollow(take) {
+        $(take).prev().text("Update");
+        $(take).prev().removeAttr("disabled");
+        $(take).parent().addClass("n");
+        $(take).parent().prev().show();
+        var elm = $(take).parents("tr");
+        $(elm).find(".edit").each(function () {
+            if ($(this).hasClass("etext")) {
+                $(this).addClass("eltext");
+                $(this).empty();
+                $(this).html($(this).data("value"))
+            }
+            else {
+                $(this).empty();
+                $(this).html($(this).data("value"))
+            }
+        })
+    }
+</script>
+<script>
+    $('#Description').ckeditor();
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var peopleid = $("#PeopleID").val();
+        $.ajax({
+            url: '/Project/GetProjectPersonsbyOrganizationID',
+            type: "POST",
+            dataType: "json",
+            data: { peopleid: peopleid },
+            success: function (data) {
+                $("#multname").empty();
+                $.each(data, function (index, row) {
+                    $("#multname").append("<option value='" + row.ID + "'>" + row.PeopleName + "</option>");
+                });
+
+                //console.log($('#Multvalue').val())
+                if ($('#MultPeople').val() != "") {
+                    var array = $('#MultPeople').val().split(",");
+                    $.each(array, function (i) {
+                        $("#multname option[value=" + array[i] + "]").prop("selected", "selected");
+                    });
+                }
+                else {
+                    $('.select_two2').select2();
+                }
+
+            }
+        });
+
+        $("#PeopleName").change(function () {
+            var peopleid = $("#PeopleID").val();
+            $.ajax({
+                url: '/Project/GetProjectPersonsbyOrganizationID',
+                type: "POST",
+                dataType: "json",
+                data: { peopleid: peopleid },
+                success: function (data) {
+                    $("#multname").empty();
+                    //console.log(data);
+                    $.each(data, function (index, row) {
+                        $("#multname").append("<option value='" + row.ID + "'>" + row.PeopleName + "</option>");
+                    });
+
+                    if ($('#MultPeople').val() != "") {
+                        var array = $('#MultPeople').val().split(",");
+                        $.each(array, function (i) {
+                            $("#multname option[value=" + array[i] + "]").prop("selected", "selected");
+                        });
+                    }
+                    else {
+                        $('.select_two2').select2();
+                    }
+                }
+            });
+        });
+
+        $('.select_two2').on('change', function () {
+            var item = $hs('#multname').val();
+
+            $("#MultPeople").val(item);
+
+            var data = $(".select2 option:selected").val();
+            //alert(data);
+            $("#test").val(data);
+        })
+        $('.select_two2').select2();
+
+        var items = "";
+        $(".select_two2").on("select2:select,select2:unselect", function (e) {
+            //this returns all the selected item
+            items = $('.select_two2').val();
+            //alert(items);
+            $("#MultPeople").val(items);
+        });
+    });
+
+    //Update With View
+    $(document).on("click", "#viewwithsave", function () {
+        $("#Updateandview").val(1);
+    });
+</script>
+
+@{
+
+    string data2 = (TempData["d"] == null) ? "0" : TempData["d"].ToString();
+    string data1 = (TempData["Sendtojobbers"] == null) ? "0" : TempData["Sendtojobbers"].ToString();
+    string isCreated = TempData["IsCreated"] == null ? "0" : TempData["IsCreated"].ToString();
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+
+            }
+            if (@data1 == 1) {
+                toastr.success("Send to Jobber Save Successfully ");
+            }
+            if (@isCreated == 1) {
+                //console.log("aaaaa");
+                toastr.success("Lead Created Successfully");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

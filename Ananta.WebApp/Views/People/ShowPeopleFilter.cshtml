@@ -1,0 +1,201 @@
+﻿@model IEnumerable<Ananta.Models.GetAllPeople_Result>
+@using Ananta.Models;
+@using Anantaa.Utils.Classes;
+@using Anantaa.Utils
+@{
+    Layout = null;
+}
+<style>
+    .notify_confirm[notify] {
+        width: 500px;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $(".click-tr td:not('.c')").click(function () {
+            var host = window.location.origin;
+            window.open(host + "/People/Details/" + $(this).parent("tr").eq(0).data("id"));
+        })
+    });
+</script>
+<link href="~/Scripts/Togglekeydashboarddesign.css" rel="stylesheet" />
+@*<div id="peopleDetail">*@
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div style="display:flex;justify-content:flex-end">
+                <ul>
+                    @if (PageAccess.HasShowAllAccess("people/showall") == "allow-showall")
+                    {
+                        if (ViewBag.Role == "Admin")
+                        {
+                            <li class="dashboard-action">
+                                <label>All Users</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="allpeople" checked="checked">
+                                    <span class="slider round"></span>
+                                </label>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="dashboard-action">
+                                <label>All Users</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="allpeople">
+                                    <span class="slider round"></span>
+                                </label>
+                            </li>
+                        }
+                    }
+                </ul>
+            </div>
+            <br />
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table @*data-hide="8,9,10,11"*@ data-dishide="10" class="table @PageAccess.HasExportAccess("people/export") table-hover tablehover striped tblhover dt-none flwdel">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Organization</th>
+                            <th>Designation</th>
+                            <th>Department</th>
+                            <th>Contacts</th>
+                            <th>Referral Source</th>
+                            <th>Is Prospect</th>
+                            <th>Project Type</th>
+                            <th class="order-asc">Created On</th>
+                            @if (CurrentUser.ClientID == 31)
+                            {
+                                <th>Lead Owner</th>
+                            }
+                            else
+                            {
+                                <th>Created By</th>
+                            }
+                            <th class="noExport disable-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="click-tr" data-id="@item.ID">
+
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Image))
+                                    {
+                                        <img src="@Url.Content(item.Image)" alt="Image" height="30" width="30" />
+                                    }
+                                    else
+                                    {
+                                        <img src="~/Theme/Images/NoImage.jpg" alt="Image" height="30" width="30" />
+                                    }&nbsp;@item.Name
+                                </td>
+                                <td>@item.OrganizationName</td>
+                                <td>@item.Designation</td>
+                                <td>@item.DepartmentName</td>
+                                <td class="c">
+                                    @if (!String.IsNullOrEmpty(item.Mobile1))
+                                    {
+                                        <a href="tel:@item.Mobile1" title="@item.Mobile1"><i class="fa fa-phone"></i></a>
+                                    }
+                                    @if (!String.IsNullOrEmpty(item.WorkEmail))
+                                    {
+                                        <a href="mailto:@item.WorkEmail" title="@item.WorkEmail"><i class="far fa-envelope"></i></a>
+                                    }
+                                </td>
+                                <td>@item.ReferralSource</td>
+                                <td>
+                                    @if (item.IsProspect == true)
+                                    {
+                                        <input type="checkbox" checked disabled />
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" disabled />
+                                    }
+
+                                </td>
+                                <td>@item.ProjectType</td>
+                                <td>
+
+                                    @if (item.CreatedOn.Value != null)
+                                    {
+
+                                        @item.CreatedOn.Value.ToString("dd/MM/yyyy")
+                                    }
+
+                                </td>
+                                <td>@item.CreatedBy</td>
+
+                                <td class="white-space c">
+                                    <div class="action-icons">
+                                        <a href="/Project/Create/@item.ID" target="_blank" title="Add Project"><i class="fa fa-plus-square"></i></a>
+                                        <a href="/People/Edit/@item.ID" title="Edit"><i class='fas fa-edit'></i></a>
+                                        <div class="action">
+                                            <a href="javascript:void(0)">
+                                                <i class="zmdi zmdi-more-vert"></i>
+                                            </a>
+                                            <div class="action-lnk">
+                                                <a href="/Project/Index/?peopleID=@item.ID" target="_blank" title="View All Projects">
+                                                    <i class="fa fa-sticky-note-o"></i>
+                                                    <strong>View All Projects</strong>
+                                                </a>
+                                                <a href="/Project/SendEmail/@item.ID" target="_blank" title="Send Email">
+                                                    <i class="fas fa-paper-plane"></i>
+                                                    <strong>Send Email</strong>
+                                                </a>
+                                                @*<a href="/People/Delete/@item.ID" class="@PageAccess.HasAccess("people/delete")" title="Delete People" onclick="Notify.confirm({ 'title': 'All the data associated with this people - @item.Name will be deleted from the system. This action CANNOT be UNDONE. Are You Sure?', 'href': this.href });">
+                                                        <i class='fas fa-trash'></i>
+                                                        <strong>Delete People</strong>
+                                                    </a>*@
+                                                <a href="javascript:void(0)" data-id="@item.ID" data-name="@item.Name" class="@PageAccess.HasAccess("people/delete") deletepeopel" title="Delete People">
+                                                    <i class='fas fa-trash'></i>
+                                                    <strong>Delete Person</strong>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@*</div>*@
+<div>
+</div>
+
+<script>
+    $("#allpeople").change(function () {
+        if ($("#allpeople").is(":checked")) {
+
+            var url = "/people?pageReload=" + 1 + "&ischecked=" + true;
+            $(".card").addClass("loader-box");
+            $("#peopleDetail").load(url, function () {
+                //console.log($('.table'))
+                restdtTable();
+                $(".card").removeClass("loader-box");
+            });
+        } else {
+
+            var url = "/people?pageReload=" + 1 + "&ischecked=" + false;
+            $(".card").addClass("loader-box");
+            $("#peopleDetail").load(url, function () {
+                //console.log($('.table'))
+                restdtTable();
+                $(".card").removeClass("loader-box");
+            });
+        }
+    });
+
+</script>
+

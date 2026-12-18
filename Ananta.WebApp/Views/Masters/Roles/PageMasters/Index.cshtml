@@ -1,0 +1,70 @@
+﻿@model Ananta.Models.RoleAccess
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Page Master";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a href="/pageMasters/Create" class="btn bg-green mr-b-10">Add New</a>
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table data-dishide="0,1,2,3,4" class="table striped tblhover  dt-none">
+                    <thead>
+                        <tr>
+                            <th>Group Name</th>
+                            <th>Access Name</th>
+                            <th>Page Access URL</th>
+                            <th class="disable-sort">To validate</th>
+                            <th class="noExport disable-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.access)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GroupName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AccessName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PageAccess_URL)
+                                </td>
+                                <td>@Html.CheckBoxFor(modelItem => item.ToValidate, new { @disabled = !item.ToValidate })</td>
+                                <td>
+                                    <div class="action-icons">
+                                        <a href="/PageMasters/Edit/@item.ID" title="Edit Project"><i class='fas fa-edit'></i></a>
+                                        <a href="/PageMasters/Delete/@item.ID" class="@PageAccess.HasAccess("pagemasters/delete")" title="Delete Project" onclick="Notify.confirm({ 'title': 'Are you sure you want to delete Url - @item.PageAccess_URL?', 'href': this.href });"><i class='fas fa-trash'></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{
+    string data2 = (TempData["Delete"] == null) ? "0" : TempData["Delete"].ToString();
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Page Master Deleted Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

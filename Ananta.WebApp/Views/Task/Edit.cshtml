@@ -1,0 +1,212 @@
+﻿@model Ananta.Models.TaskModal
+
+<script type="text/javascript">
+    $(function () {
+        $hs("#ProjectName").autocomplete({
+            //  appendTo: "#GRModal",
+            source: function (request, response) {
+                $hs.ajax({
+                    url: '/Getdata/Project',
+                    type: "POST",
+                    dataType: "json",
+                    data: { prefix: request.term },
+                    success: function (data) {
+                        //console.log(data);
+                        $hs("#ProjectID").val("");
+                        if (data.length > 0) {
+                            response($hs.map(data, function (item) {
+                                return { label: item.Name, value: item.Name, val: item.ID };
+                            }))
+                        }
+                        else {
+                            response([{ label: 'No results found.', val: "" }]);
+                            $hs("#ProjectName").val("");
+                            $hs("#ProjectID").val("");
+                        }
+
+                    }
+                })
+            },
+            select: function (event, ui) {
+                //console.log(ui.item.val)
+
+                $hs("#ProjectID").val(ui.item.val);
+
+            },
+            messages: {
+                noResults: '',
+                results: function (resultsCount) { }
+            },
+            search: function (e, u) {
+                $hs(this).addClass('autoloader');
+            },
+            response: function (e, u) {
+                $hs(this).removeClass('autoloader');
+            }
+        });
+
+    });
+</script>
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<link href="~/Theme/css/PlaceHolderDesign.css" rel="stylesheet" />
+<div class="container-fluid"></div>
+
+<div class="card mt-0">
+    <div class="card-body ">
+        @using (Html.BeginForm("Edit", "Task", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.ID)
+
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Description</label>
+                    <div class="">
+                        @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control text-box focused-in", @maxlength = "250" } })
+                        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Remark</label>
+                    <div class="">
+                        @Html.EditorFor(model => model.Remark, new { htmlAttributes = new { @class = "form-control text-box", @maxlength = "250" } })
+                        @Html.ValidationMessageFor(model => model.Remark, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Task Date</label>
+                    <div class="">
+                        @Html.EditorFor(model => model.TaskDateTime, new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate" } })
+                        @Html.ValidationMessageFor(model => model.TaskDateTime, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Title</label>
+                    <div class="">
+                        @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "15" } })
+                        @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Priority </label>
+                    <div class="">
+                        @Html.DropDownListFor(m => m.PriorityID, new SelectList(Anantaa.Utils.DropDownList.GetPriority(), "ID", "Priority", Model.PriorityID), "Select User Type", new { @class = "text-box form-control" })
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="col-sm-4">
+                <div class="form-group">
+                    <label>Priority1 </label>
+                    <div class="">
+                        @Html.DropDownListFor(m => m.PriorityID, new SelectList(Anantaa.Utils.DropDownList.GetPriority1(), "ID", "Priority", Model.PriorityID), "", new { @class = "text-box form-control" })
+                    </div>
+                </div>
+            </div>*@
+
+
+            @*<div class="col-sm-4">
+                <div class="form-group">
+                    <label>Priority</label>
+                    <div class="">
+                        @Html.EditorFor(model => model.PriorityID, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "15" } })
+                        @Html.ValidationMessageFor(model => model.PriorityID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>*@
+
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <div class="">
+                        @Html.EditorFor(model => model.ProjectName, new { htmlAttributes = new { @class = "form-control focused-in form-control", autocomplete = "off" } })
+                        @Html.HiddenFor(model => model.ProjectID)
+                        @Html.ValidationMessageFor(model => model.ProjectID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="col-sm-4">
+                <div class="form-group">
+                    <label>Project</label>
+                    <div class="">
+                        @Html.EditorFor(model => model.ProjectName, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "15" } })
+                        @Html.ValidationMessageFor(model => model.ProjectID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>*@
+
+            @*<div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Fax, htmlAttributes: new { @class = "control-label " })
+                    <div class="">
+                        @Html.EditorFor(model => model.Fax, new { htmlAttributes = new { @class = "form-control text-box", @maxlength = "15" } })
+                        @Html.ValidationMessageFor(model => model.Fax, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label>Primary Email</label>
+                    <div class="">
+                        @Html.EditorFor(model => model.PrimaryEmail, new { htmlAttributes = new { @class = "form-control text-box", @maxlength = "99" } })
+                        @Html.ValidationMessageFor(model => model.PrimaryEmail, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>*@
+
+
+
+
+            <div class="btn-cover">
+                <a class="btn btn-primary btn-flat" href="/organizations/">Cancel<div class="ripple-container"></div></a>
+                <input type="submit" value="Save" class="btn btn-green" />
+            </div>
+        }
+
+    </div>
+    <script>
+        $(document).ready(function () {
+            $("#lblmsg10").hide();
+        });
+    </script>
+    @{
+        string data2 = (TempData["Error"] == null) ? "0" : TempData["Error"].ToString();
+        string data1 = (TempData["Sendtojobbers"] == null) ? "0" : TempData["Sendtojobbers"].ToString();
+
+    }
+    <script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                $("#lblmsg10").show();
+            }
+            if (@data1 == 1) {
+                toastr.success("Send to Jobber Save Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+    </script>
+
+    @Scripts.Render("~/bundles/jqueryval")
+</div>

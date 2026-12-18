@@ -1,0 +1,96 @@
+﻿@model IEnumerable<Ananta.Models.PageGroupMaster>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Page Group Master";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<script src="~/Scripts/Custom/AllAddModelShowEntireProject.js"></script>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a href="javascript:void(0)" data-toggle="modal" onclick="addStatusModal()" class="btn bg-green mr-b-10">Add New</a>
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table data-dishide="0,1" class="table striped tblhover  dt-none">
+                    <thead>
+                        <tr>
+                            <th>Group Name</th>
+                            <th class="noExport disable-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GroupName)
+                                </td>
+                                <td>
+                                    <div class="action-icons">
+                                        <a href="/PageGroupMasters/Edit/@item.ID" title="Edit Project"><i class='fas fa-edit'></i></a>
+                                        <a href="/PageGroupMasters/Delete/@item.ID" class="@PageAccess.HasAccess("pagegroupmasters/delete")" title="Delete Project" onclick="Notify.confirm({ 'title': 'Are you sure you want to delete group - @item.GroupName?', 'href': this.href });"><i class='fas fa-trash'></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="addStatusMaster" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Add Page Group Name
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form action="/PageGroupMasters/Create" method="post">
+                <div class="modal-body">.
+                    <div class="container">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label>
+                                    Group Name
+                                </label>
+                                <div class="">
+                                    @Html.Editor("GroupName", new { htmlAttributes = new { @class = "text-box form-control", @required = "required" } })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-primary btn">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@{
+    string data2 = (TempData["Delete"] == null) ? "0" : TempData["Delete"].ToString();
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Project Deleted Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>
+

@@ -1,0 +1,438 @@
+﻿@model Ananta.Models.UserPreferenceModal
+
+@{
+    ViewBag.Title = "User Preferences";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div id="content" class="container-fluid">
+
+    <div id="content_type" class="leftnav_v1">
+        <div class="content-body">
+            <div class="row">
+                <div class="col-xs-2 leftnav-col-wrapper">
+                    <aside id="leftnav" class="scrollbar mCustomScrollbar _mCS_2 mCS-autoHide mCS_no_scrollbar" style="overflow: visible;">
+                        <div id="mCSB_2" class="mCustomScrollBox mCS-minimal-dark mCSB_vertical mCSB_outside" style="max-height: none;" tabindex="0">
+                            <div id="mCSB_2_container" class="mCSB_container mCS_y_hidden mCS_no_scrollbar_y" style="position:relative; top:0; left:0;" dir="ltr">
+                                <div class="card alt-card">
+                                    <div class="card-body">
+                                        <ul class="nav nav-pills nav-stacked" role="tablist">
+                                            @if (Anantaa.Utils.Classes.CurrentUser.ClientID == 31)
+                                            {
+                                                <li role="presentation" class="active"><a href="#sidenav1" aria-controls="sidenav1" role="tab" data-toggle="tab">Quotation</a></li>
+                                            }
+                                            <li role="presentation" class="emailsetng"><a href="#sidenav2" aria-controls="sidenav2" role="tab" data-toggle="tab">Email Settings</a></li>
+                                            @*<li role="presentation"><a href="#sidenav3" aria-controls="sidenav3" role="tab" data-toggle="tab">Sidenav item 3</a></li>
+                                                <li role="presentation"><a href="#sidenav4" aria-controls="sidenav4" role="tab" data-toggle="tab">Sidenav item 4</a></li>
+                                                <li role="presentation"><a href="#sidenav5" aria-controls="sidenav5" role="tab" data-toggle="tab">Sidenav item 5</a></li>
+                                                <li role="presentation"><a href="#sidenav6" aria-controls="sidenav6" role="tab" data-toggle="tab">Sidenav item 6</a></li>
+                                                <li role="presentation"><a href="#sidenav7" aria-controls="sidenav7" role="tab" data-toggle="tab">Sidenav item 7</a></li>
+                                                <li role="presentation"><a href="#sidenav8" aria-controls="sidenav8" role="tab" data-toggle="tab">Sidenav item 8</a></li>
+                                                <li role="presentation"><a href="#sidenav9" aria-controls="sidenav9" role="tab" data-toggle="tab">Sidenav item 9</a></li>
+                                                <li role="presentation"><a href="#sidenav10" aria-controls="sidenav10" role="tab" data-toggle="tab">Sidenav item 10</a></li>*@
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><div id="mCSB_2_scrollbar_vertical" class="mCSB_scrollTools mCSB_2_scrollbar mCS-minimal-dark mCSB_scrollTools_vertical" style="display: none;"><div class="mCSB_draggerContainer"><div id="mCSB_2_dragger_vertical" class="mCSB_dragger" style="position: absolute; min-height: 50px; height: 0px; top: 0px;"><div class="mCSB_dragger_bar" style="line-height: 50px;"></div></div><div class="mCSB_draggerRail"></div></div></div>
+                    </aside>
+                </div>
+
+                <div class="col-xs-10 content-col-wrapper">
+                    <div class="row">
+                        <div class="col-xs-12" role="main">
+                            <!-- Tab panes -->
+                            <div class="tab-content">
+                                @if (Anantaa.Utils.Classes.CurrentUser.ClientID == 31)
+                                {
+                                    <section role="tabpanel" class="tab-pane active" id="sidenav1">
+
+                                        <div class="card">
+                                            @using (Html.BeginForm("Quotation", "UserPreferences", FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+                                            {
+
+                                                <ul class="menunav nav nav-tabs">
+                                                    <li class="active"><a data-toggle="tab" class="active" href="#home">Cover Letter</a></li>
+                                                    <li><a data-toggle="tab" href="#menu1">Terms and Conditions</a></li>
+                                                    <li><a data-toggle="tab" href="#menu2">Header Image</a></li>
+                                                </ul>
+                                                <div class="card-body">
+                                                    <div class="tab-content">
+                                                        <div id="home" class="tab-pane fade in active show">
+                                                            <div class="row">
+                                                                <div class="col-sm-12">
+                                                                    <div class="form-group">
+                                                                        <label>Cover Letter</label>
+                                                                        <br />
+                                                                        <br />
+                                                                        <div class="">
+                                                                            @Html.TextAreaFor(model => model.QuotationCoverletter)
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div id="menu1" class="tab-pane fade in">
+                                                            <div class="row">
+                                                                <div class="col-sm-12">
+                                                                    <div class="form-group">
+                                                                        <label>Terms and Conditions</label>
+                                                                        <br />
+                                                                        <br />
+                                                                        <div class="">
+                                                                            @Html.TextAreaFor(model => model.QuotationTnC)
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div id="menu2" class="tab-pane fade in">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <div class="">
+                                                                        <label>
+                                                                            Select File
+                                                                        </label><br />
+                                                                        <input type="file" class="form-control" name="file" id="file" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <br />
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-12">
+                                                            <div class="">
+                                                                <input type="submit" value="Save Changes" class="btn btn-success" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </section>
+                                }
+                                <section role="tabpanel" class="emailsetng tab-pane" id="sidenav2">
+                                    <div class="card">
+                                        @using (Html.BeginForm("EmailSetting", "UserPreferences", FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+                                        {
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Email Settings</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label>Host Name</label>
+                                                            <div class="">
+                                                                @Html.EditorFor(model => model.HostName, new { htmlAttributes = new { @class = "text-box form-control ", @maxlength = "250" } })
+                                                                @Html.ValidationMessageFor(model => model.HostName, "", new { @class = "text-danger" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label>Port</label>
+                                                            <div class="">
+                                                                @Html.EditorFor(model => model.Port, new { htmlAttributes = new { @class = "text-box form-control ", @maxlength = "3" } })
+                                                                @Html.ValidationMessageFor(model => model.Port, "", new { @class = "text-danger" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label>User Name</label>
+                                                            <div class="">
+                                                                @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "text-box form-control ", @maxlength = "250", @required = "required" } })
+                                                                @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                            <label>Password</label>
+                                                            <div class="">
+                                                                @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @type = "password", @class = "text-box form-control ", @maxlength = "250", @required = "required" } })
+                                                                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <div class="">
+                                                            <input type="submit" value="Send Test Email" class="btn btn-success" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </section>
+
+                                @*<section role="tabpanel" class="tab-pane" id="sidenav3">
+                                        <div class="card">
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Card Title 3</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <img src="assets/img/headers/header-md-03.jpg" class="m-b-30" alt="">
+                                                <p>
+                                                    Deep v ex celiac twee. Reprehenderit affogato chia, roof party heirloom literally esse sartorial godard ennui. Enim lo-fi everyday carry, normcore anim ugh PBR&amp;B sartorial sunt fashion axe delectus. Assumenda vegan celiac taxidermy
+                                                    incididunt. Flannel shabby chic before they sold out tilde, helvetica echo park pop-up gluten-free consequat 3 wolf moon sriracha knausgaard. Celiac culpa bicycle rights, bespoke street art wolf fanny pack et irony cillum in. Thundercats
+                                                    vinyl green juice celiac whatever excepteur proident locavore elit, dolor ea viral twee four loko disrupt.
+                                                </p>
+                                                <p>
+                                                    Fashion axe kitsch marfa, art party gluten-free beard meditation lumbersexual pinterest sapiente. Aute portland nostrud four dollar toast, organic typewriter cold-pressed wolf do chartreuse godard. Before they sold out consequat voluptate man bun, craft
+                                                    beer ullamco mlkshk quis health goth cold-pressed yuccie pork belly. Biodiesel tilde ethical, delectus fap marfa four dollar toast thundercats. Photo booth ad flannel, tempor locavore adipisicing distillery forage venmo sed chillwave chia
+                                                    whatever bitters. Helvetica listicle hella deep v ugh. Kickstarter pop-up plaid, selfies street art health goth tempor celiac occupy knausgaard.
+                                                </p>
+                                                <p>
+                                                    Celiac tilde commodo four dollar toast. Scenester kale chips roof party PBR&amp;B, organic everyday carry cornhole tumblr kickstarter marfa salvia photo booth voluptate gastropub ennui. Austin craft beer next level whatever beard. Leggings tote bag taxidermy
+                                                    occupy, heirloom deep v exercitation ea normcore irure banh mi hella fashion axe et. Mumblecore intelligentsia mustache, id photo booth tofu est. In kale chips voluptate literally, gastropub YOLO consequat fugiat swag gochujang sint est
+                                                    ugh 90's. Sriracha bitters meh fanny pack try-hard readymade, stumptown street art blue bottle.
+                                                </p>
+                                                <p>
+                                                    Paleo flexitarian bushwick letterpress, ea migas yr adipisicing. Man bun tacos tumblr kombucha, yuccie banjo affogato dolore gentrify retro chartreuse. Anim austin tempor ethical, sapiente food truck fanny pack farm-to-table. Culpa keytar esse tilde hoodie,
+                                                    art party nostrud messenger bag authentic helvetica kinfolk cred eu affogato forage. Biodiesel vero proident scenester, normcore mustache umami sint. Echo park adipisicing portland, ethical et hammock exercitation etsy labore health goth
+                                                    enim velit green juice jean shorts esse. Lo-fi pinterest accusamus cardigan lumbersexual tempor in pitchfork, four loko narwhal.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section role="tabpanel" class="tab-pane" id="sidenav4">
+                                        <div class="card">
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Card Title 4</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <img src="assets/img/headers/header-md-04.jpg" class="m-b-30" alt="">
+                                                <p>
+                                                    Deep v ex celiac twee. Reprehenderit affogato chia, roof party heirloom literally esse sartorial godard ennui. Enim lo-fi everyday carry, normcore anim ugh PBR&amp;B sartorial sunt fashion axe delectus. Assumenda vegan celiac taxidermy
+                                                    incididunt. Flannel shabby chic before they sold out tilde, helvetica echo park pop-up gluten-free consequat 3 wolf moon sriracha knausgaard. Celiac culpa bicycle rights, bespoke street art wolf fanny pack et irony cillum in. Thundercats
+                                                    vinyl green juice celiac whatever excepteur proident locavore elit, dolor ea viral twee four loko disrupt.
+                                                </p>
+                                                <p>
+                                                    Fashion axe kitsch marfa, art party gluten-free beard meditation lumbersexual pinterest sapiente. Aute portland nostrud four dollar toast, organic typewriter cold-pressed wolf do chartreuse godard. Before they sold out consequat voluptate man bun, craft
+                                                    beer ullamco mlkshk quis health goth cold-pressed yuccie pork belly. Biodiesel tilde ethical, delectus fap marfa four dollar toast thundercats. Photo booth ad flannel, tempor locavore adipisicing distillery forage venmo sed chillwave chia
+                                                    whatever bitters. Helvetica listicle hella deep v ugh. Kickstarter pop-up plaid, selfies street art health goth tempor celiac occupy knausgaard.
+                                                </p>
+                                                <p>
+                                                    Celiac tilde commodo four dollar toast. Scenester kale chips roof party PBR&amp;B, organic everyday carry cornhole tumblr kickstarter marfa salvia photo booth voluptate gastropub ennui. Austin craft beer next level whatever beard. Leggings tote bag taxidermy
+                                                    occupy, heirloom deep v exercitation ea normcore irure banh mi hella fashion axe et. Mumblecore intelligentsia mustache, id photo booth tofu est. In kale chips voluptate literally, gastropub YOLO consequat fugiat swag gochujang sint est
+                                                    ugh 90's. Sriracha bitters meh fanny pack try-hard readymade, stumptown street art blue bottle.
+                                                </p>
+                                                <p>
+                                                    Paleo flexitarian bushwick letterpress, ea migas yr adipisicing. Man bun tacos tumblr kombucha, yuccie banjo affogato dolore gentrify retro chartreuse. Anim austin tempor ethical, sapiente food truck fanny pack farm-to-table. Culpa keytar esse tilde hoodie,
+                                                    art party nostrud messenger bag authentic helvetica kinfolk cred eu affogato forage. Biodiesel vero proident scenester, normcore mustache umami sint. Echo park adipisicing portland, ethical et hammock exercitation etsy labore health goth
+                                                    enim velit green juice jean shorts esse. Lo-fi pinterest accusamus cardigan lumbersexual tempor in pitchfork, four loko narwhal.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section role="tabpanel" class="tab-pane" id="sidenav5">
+                                        <div class="card">
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Card Title 5</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <img src="assets/img/headers/header-md-05.jpg" class="m-b-30" alt="">
+                                                <p>
+                                                    Deep v ex celiac twee. Reprehenderit affogato chia, roof party heirloom literally esse sartorial godard ennui. Enim lo-fi everyday carry, normcore anim ugh PBR&amp;B sartorial sunt fashion axe delectus. Assumenda vegan celiac taxidermy
+                                                    incididunt. Flannel shabby chic before they sold out tilde, helvetica echo park pop-up gluten-free consequat 3 wolf moon sriracha knausgaard. Celiac culpa bicycle rights, bespoke street art wolf fanny pack et irony cillum in. Thundercats
+                                                    vinyl green juice celiac whatever excepteur proident locavore elit, dolor ea viral twee four loko disrupt.
+                                                </p>
+                                                <p>
+                                                    Fashion axe kitsch marfa, art party gluten-free beard meditation lumbersexual pinterest sapiente. Aute portland nostrud four dollar toast, organic typewriter cold-pressed wolf do chartreuse godard. Before they sold out consequat voluptate man bun, craft
+                                                    beer ullamco mlkshk quis health goth cold-pressed yuccie pork belly. Biodiesel tilde ethical, delectus fap marfa four dollar toast thundercats. Photo booth ad flannel, tempor locavore adipisicing distillery forage venmo sed chillwave chia
+                                                    whatever bitters. Helvetica listicle hella deep v ugh. Kickstarter pop-up plaid, selfies street art health goth tempor celiac occupy knausgaard.
+                                                </p>
+                                                <p>
+                                                    Celiac tilde commodo four dollar toast. Scenester kale chips roof party PBR&amp;B, organic everyday carry cornhole tumblr kickstarter marfa salvia photo booth voluptate gastropub ennui. Austin craft beer next level whatever beard. Leggings tote bag taxidermy
+                                                    occupy, heirloom deep v exercitation ea normcore irure banh mi hella fashion axe et. Mumblecore intelligentsia mustache, id photo booth tofu est. In kale chips voluptate literally, gastropub YOLO consequat fugiat swag gochujang sint est
+                                                    ugh 90's. Sriracha bitters meh fanny pack try-hard readymade, stumptown street art blue bottle.
+                                                </p>
+                                                <p>
+                                                    Paleo flexitarian bushwick letterpress, ea migas yr adipisicing. Man bun tacos tumblr kombucha, yuccie banjo affogato dolore gentrify retro chartreuse. Anim austin tempor ethical, sapiente food truck fanny pack farm-to-table. Culpa keytar esse tilde hoodie,
+                                                    art party nostrud messenger bag authentic helvetica kinfolk cred eu affogato forage. Biodiesel vero proident scenester, normcore mustache umami sint. Echo park adipisicing portland, ethical et hammock exercitation etsy labore health goth
+                                                    enim velit green juice jean shorts esse. Lo-fi pinterest accusamus cardigan lumbersexual tempor in pitchfork, four loko narwhal.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section role="tabpanel" class="tab-pane" id="sidenav6">
+                                        <div class="card">
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Card Title 6</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <img src="assets/img/headers/header-md-06.jpg" class="m-b-30" alt="">
+                                                <p>
+                                                    Deep v ex celiac twee. Reprehenderit affogato chia, roof party heirloom literally esse sartorial godard ennui. Enim lo-fi everyday carry, normcore anim ugh PBR&amp;B sartorial sunt fashion axe delectus. Assumenda vegan celiac taxidermy
+                                                    incididunt. Flannel shabby chic before they sold out tilde, helvetica echo park pop-up gluten-free consequat 3 wolf moon sriracha knausgaard. Celiac culpa bicycle rights, bespoke street art wolf fanny pack et irony cillum in. Thundercats
+                                                    vinyl green juice celiac whatever excepteur proident locavore elit, dolor ea viral twee four loko disrupt.
+                                                </p>
+                                                <p>
+                                                    Fashion axe kitsch marfa, art party gluten-free beard meditation lumbersexual pinterest sapiente. Aute portland nostrud four dollar toast, organic typewriter cold-pressed wolf do chartreuse godard. Before they sold out consequat voluptate man bun, craft
+                                                    beer ullamco mlkshk quis health goth cold-pressed yuccie pork belly. Biodiesel tilde ethical, delectus fap marfa four dollar toast thundercats. Photo booth ad flannel, tempor locavore adipisicing distillery forage venmo sed chillwave chia
+                                                    whatever bitters. Helvetica listicle hella deep v ugh. Kickstarter pop-up plaid, selfies street art health goth tempor celiac occupy knausgaard.
+                                                </p>
+                                                <p>
+                                                    Celiac tilde commodo four dollar toast. Scenester kale chips roof party PBR&amp;B, organic everyday carry cornhole tumblr kickstarter marfa salvia photo booth voluptate gastropub ennui. Austin craft beer next level whatever beard. Leggings tote bag taxidermy
+                                                    occupy, heirloom deep v exercitation ea normcore irure banh mi hella fashion axe et. Mumblecore intelligentsia mustache, id photo booth tofu est. In kale chips voluptate literally, gastropub YOLO consequat fugiat swag gochujang sint est
+                                                    ugh 90's. Sriracha bitters meh fanny pack try-hard readymade, stumptown street art blue bottle.
+                                                </p>
+                                                <p>
+                                                    Paleo flexitarian bushwick letterpress, ea migas yr adipisicing. Man bun tacos tumblr kombucha, yuccie banjo affogato dolore gentrify retro chartreuse. Anim austin tempor ethical, sapiente food truck fanny pack farm-to-table. Culpa keytar esse tilde hoodie,
+                                                    art party nostrud messenger bag authentic helvetica kinfolk cred eu affogato forage. Biodiesel vero proident scenester, normcore mustache umami sint. Echo park adipisicing portland, ethical et hammock exercitation etsy labore health goth
+                                                    enim velit green juice jean shorts esse. Lo-fi pinterest accusamus cardigan lumbersexual tempor in pitchfork, four loko narwhal.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section role="tabpanel" class="tab-pane" id="sidenav7">
+                                        <div class="card">
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Card Title 7</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <img src="assets/img/headers/header-md-07.jpg" class="m-b-30" alt="">
+                                                <p>
+                                                    Deep v ex celiac twee. Reprehenderit affogato chia, roof party heirloom literally esse sartorial godard ennui. Enim lo-fi everyday carry, normcore anim ugh PBR&amp;B sartorial sunt fashion axe delectus. Assumenda vegan celiac taxidermy
+                                                    incididunt. Flannel shabby chic before they sold out tilde, helvetica echo park pop-up gluten-free consequat 3 wolf moon sriracha knausgaard. Celiac culpa bicycle rights, bespoke street art wolf fanny pack et irony cillum in. Thundercats
+                                                    vinyl green juice celiac whatever excepteur proident locavore elit, dolor ea viral twee four loko disrupt.
+                                                </p>
+                                                <p>
+                                                    Fashion axe kitsch marfa, art party gluten-free beard meditation lumbersexual pinterest sapiente. Aute portland nostrud four dollar toast, organic typewriter cold-pressed wolf do chartreuse godard. Before they sold out consequat voluptate man bun, craft
+                                                    beer ullamco mlkshk quis health goth cold-pressed yuccie pork belly. Biodiesel tilde ethical, delectus fap marfa four dollar toast thundercats. Photo booth ad flannel, tempor locavore adipisicing distillery forage venmo sed chillwave chia
+                                                    whatever bitters. Helvetica listicle hella deep v ugh. Kickstarter pop-up plaid, selfies street art health goth tempor celiac occupy knausgaard.
+                                                </p>
+                                                <p>
+                                                    Celiac tilde commodo four dollar toast. Scenester kale chips roof party PBR&amp;B, organic everyday carry cornhole tumblr kickstarter marfa salvia photo booth voluptate gastropub ennui. Austin craft beer next level whatever beard. Leggings tote bag taxidermy
+                                                    occupy, heirloom deep v exercitation ea normcore irure banh mi hella fashion axe et. Mumblecore intelligentsia mustache, id photo booth tofu est. In kale chips voluptate literally, gastropub YOLO consequat fugiat swag gochujang sint est
+                                                    ugh 90's. Sriracha bitters meh fanny pack try-hard readymade, stumptown street art blue bottle.
+                                                </p>
+                                                <p>
+                                                    Paleo flexitarian bushwick letterpress, ea migas yr adipisicing. Man bun tacos tumblr kombucha, yuccie banjo affogato dolore gentrify retro chartreuse. Anim austin tempor ethical, sapiente food truck fanny pack farm-to-table. Culpa keytar esse tilde hoodie,
+                                                    art party nostrud messenger bag authentic helvetica kinfolk cred eu affogato forage. Biodiesel vero proident scenester, normcore mustache umami sint. Echo park adipisicing portland, ethical et hammock exercitation etsy labore health goth
+                                                    enim velit green juice jean shorts esse. Lo-fi pinterest accusamus cardigan lumbersexual tempor in pitchfork, four loko narwhal.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section role="tabpanel" class="tab-pane" id="sidenav8">
+                                        <div class="card">
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Card Title 8</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <img src="assets/img/headers/header-md-08.jpg" class="m-b-30" alt="">
+                                                <p>
+                                                    Deep v ex celiac twee. Reprehenderit affogato chia, roof party heirloom literally esse sartorial godard ennui. Enim lo-fi everyday carry, normcore anim ugh PBR&amp;B sartorial sunt fashion axe delectus. Assumenda vegan celiac taxidermy
+                                                    incididunt. Flannel shabby chic before they sold out tilde, helvetica echo park pop-up gluten-free consequat 3 wolf moon sriracha knausgaard. Celiac culpa bicycle rights, bespoke street art wolf fanny pack et irony cillum in. Thundercats
+                                                    vinyl green juice celiac whatever excepteur proident locavore elit, dolor ea viral twee four loko disrupt.
+                                                </p>
+                                                <p>
+                                                    Fashion axe kitsch marfa, art party gluten-free beard meditation lumbersexual pinterest sapiente. Aute portland nostrud four dollar toast, organic typewriter cold-pressed wolf do chartreuse godard. Before they sold out consequat voluptate man bun, craft
+                                                    beer ullamco mlkshk quis health goth cold-pressed yuccie pork belly. Biodiesel tilde ethical, delectus fap marfa four dollar toast thundercats. Photo booth ad flannel, tempor locavore adipisicing distillery forage venmo sed chillwave chia
+                                                    whatever bitters. Helvetica listicle hella deep v ugh. Kickstarter pop-up plaid, selfies street art health goth tempor celiac occupy knausgaard.
+                                                </p>
+                                                <p>
+                                                    Celiac tilde commodo four dollar toast. Scenester kale chips roof party PBR&amp;B, organic everyday carry cornhole tumblr kickstarter marfa salvia photo booth voluptate gastropub ennui. Austin craft beer next level whatever beard. Leggings tote bag taxidermy
+                                                    occupy, heirloom deep v exercitation ea normcore irure banh mi hella fashion axe et. Mumblecore intelligentsia mustache, id photo booth tofu est. In kale chips voluptate literally, gastropub YOLO consequat fugiat swag gochujang sint est
+                                                    ugh 90's. Sriracha bitters meh fanny pack try-hard readymade, stumptown street art blue bottle.
+                                                </p>
+                                                <p>
+                                                    Paleo flexitarian bushwick letterpress, ea migas yr adipisicing. Man bun tacos tumblr kombucha, yuccie banjo affogato dolore gentrify retro chartreuse. Anim austin tempor ethical, sapiente food truck fanny pack farm-to-table. Culpa keytar esse tilde hoodie,
+                                                    art party nostrud messenger bag authentic helvetica kinfolk cred eu affogato forage. Biodiesel vero proident scenester, normcore mustache umami sint. Echo park adipisicing portland, ethical et hammock exercitation etsy labore health goth
+                                                    enim velit green juice jean shorts esse. Lo-fi pinterest accusamus cardigan lumbersexual tempor in pitchfork, four loko narwhal.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section role="tabpanel" class="tab-pane" id="sidenav9">
+                                        <div class="card">
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Card Title 9</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <img src="assets/img/headers/header-md-09.jpg" class="m-b-30" alt="">
+                                                <p>
+                                                    Deep v ex celiac twee. Reprehenderit affogato chia, roof party heirloom literally esse sartorial godard ennui. Enim lo-fi everyday carry, normcore anim ugh PBR&amp;B sartorial sunt fashion axe delectus. Assumenda vegan celiac taxidermy
+                                                    incididunt. Flannel shabby chic before they sold out tilde, helvetica echo park pop-up gluten-free consequat 3 wolf moon sriracha knausgaard. Celiac culpa bicycle rights, bespoke street art wolf fanny pack et irony cillum in. Thundercats
+                                                    vinyl green juice celiac whatever excepteur proident locavore elit, dolor ea viral twee four loko disrupt.
+                                                </p>
+                                                <p>
+                                                    Fashion axe kitsch marfa, art party gluten-free beard meditation lumbersexual pinterest sapiente. Aute portland nostrud four dollar toast, organic typewriter cold-pressed wolf do chartreuse godard. Before they sold out consequat voluptate man bun, craft
+                                                    beer ullamco mlkshk quis health goth cold-pressed yuccie pork belly. Biodiesel tilde ethical, delectus fap marfa four dollar toast thundercats. Photo booth ad flannel, tempor locavore adipisicing distillery forage venmo sed chillwave chia
+                                                    whatever bitters. Helvetica listicle hella deep v ugh. Kickstarter pop-up plaid, selfies street art health goth tempor celiac occupy knausgaard.
+                                                </p>
+                                                <p>
+                                                    Celiac tilde commodo four dollar toast. Scenester kale chips roof party PBR&amp;B, organic everyday carry cornhole tumblr kickstarter marfa salvia photo booth voluptate gastropub ennui. Austin craft beer next level whatever beard. Leggings tote bag taxidermy
+                                                    occupy, heirloom deep v exercitation ea normcore irure banh mi hella fashion axe et. Mumblecore intelligentsia mustache, id photo booth tofu est. In kale chips voluptate literally, gastropub YOLO consequat fugiat swag gochujang sint est
+                                                    ugh 90's. Sriracha bitters meh fanny pack try-hard readymade, stumptown street art blue bottle.
+                                                </p>
+                                                <p>
+                                                    Paleo flexitarian bushwick letterpress, ea migas yr adipisicing. Man bun tacos tumblr kombucha, yuccie banjo affogato dolore gentrify retro chartreuse. Anim austin tempor ethical, sapiente food truck fanny pack farm-to-table. Culpa keytar esse tilde hoodie,
+                                                    art party nostrud messenger bag authentic helvetica kinfolk cred eu affogato forage. Biodiesel vero proident scenester, normcore mustache umami sint. Echo park adipisicing portland, ethical et hammock exercitation etsy labore health goth
+                                                    enim velit green juice jean shorts esse. Lo-fi pinterest accusamus cardigan lumbersexual tempor in pitchfork, four loko narwhal.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section role="tabpanel" class="tab-pane" id="sidenav10">
+                                        <div class="card">
+                                            <header class="card-heading">
+                                                <h2 class="card-title">Card Title 10</h2>
+                                            </header>
+                                            <div class="card-body">
+                                                <img src="assets/img/headers/header-md-10.jpg" class="m-b-30" alt="">
+                                                <p>
+                                                    Deep v ex celiac twee. Reprehenderit affogato chia, roof party heirloom literally esse sartorial godard ennui. Enim lo-fi everyday carry, normcore anim ugh PBR&amp;B sartorial sunt fashion axe delectus. Assumenda vegan celiac taxidermy
+                                                    incididunt. Flannel shabby chic before they sold out tilde, helvetica echo park pop-up gluten-free consequat 3 wolf moon sriracha knausgaard. Celiac culpa bicycle rights, bespoke street art wolf fanny pack et irony cillum in. Thundercats
+                                                    vinyl green juice celiac whatever excepteur proident locavore elit, dolor ea viral twee four loko disrupt.
+                                                </p>
+                                                <p>
+                                                    Fashion axe kitsch marfa, art party gluten-free beard meditation lumbersexual pinterest sapiente. Aute portland nostrud four dollar toast, organic typewriter cold-pressed wolf do chartreuse godard. Before they sold out consequat voluptate man bun, craft
+                                                    beer ullamco mlkshk quis health goth cold-pressed yuccie pork belly. Biodiesel tilde ethical, delectus fap marfa four dollar toast thundercats. Photo booth ad flannel, tempor locavore adipisicing distillery forage venmo sed chillwave chia
+                                                    whatever bitters. Helvetica listicle hella deep v ugh. Kickstarter pop-up plaid, selfies street art health goth tempor celiac occupy knausgaard.
+                                                </p>
+                                                <p>
+                                                    Celiac tilde commodo four dollar toast. Scenester kale chips roof party PBR&amp;B, organic everyday carry cornhole tumblr kickstarter marfa salvia photo booth voluptate gastropub ennui. Austin craft beer next level whatever beard. Leggings tote bag taxidermy
+                                                    occupy, heirloom deep v exercitation ea normcore irure banh mi hella fashion axe et. Mumblecore intelligentsia mustache, id photo booth tofu est. In kale chips voluptate literally, gastropub YOLO consequat fugiat swag gochujang sint est
+                                                    ugh 90's. Sriracha bitters meh fanny pack try-hard readymade, stumptown street art blue bottle.
+                                                </p>
+                                                <p>
+                                                    Paleo flexitarian bushwick letterpress, ea migas yr adipisicing. Man bun tacos tumblr kombucha, yuccie banjo affogato dolore gentrify retro chartreuse. Anim austin tempor ethical, sapiente food truck fanny pack farm-to-table. Culpa keytar esse tilde hoodie,
+                                                    art party nostrud messenger bag authentic helvetica kinfolk cred eu affogato forage. Biodiesel vero proident scenester, normcore mustache umami sint. Echo park adipisicing portland, ethical et hammock exercitation etsy labore health goth
+                                                    enim velit green juice jean shorts esse. Lo-fi pinterest accusamus cardigan lumbersexual tempor in pitchfork, four loko narwhal.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </section>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="/ckeditor/ckeditor.js"></script>
+<script src="/ckeditor/adapters/jquery.js"></script>
+<script>
+    $('#QuotationCoverletter').ckeditor();
+    $('#QuotationTnC').ckeditor();
+</script>
+@if (Anantaa.Utils.Classes.CurrentUser.ClientID != 31)
+{
+    <script>
+        $(".emailsetng").addClass("active");
+    </script>
+}

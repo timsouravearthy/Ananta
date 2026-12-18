@@ -1,0 +1,14 @@
+﻿/*our custom css*/
+.max-h-360 {
+    max-height: 350px !important;
+}
+.disabledbtn {
+    cursor: not-allowed !important;
+    opacity: .7;
+}
+
+    .disabledbtn img {
+        margin-left: 10px;
+        max-width: initial !important;
+        height: 15px;
+    }

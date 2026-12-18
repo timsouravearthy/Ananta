@@ -1,0 +1,139 @@
+﻿@model Ananta.Models.ItemGroupPropertiesModal
+
+@{
+    ViewBag.Title = "Item Group";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model => model.ID)
+    <div class="container-fluid">
+        <div class="card mt-0">
+            <div class="card-body">
+                <ul class="menunav nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" class="active" href="#home">Item Group</a></li>
+                    <li><a data-toggle="tab" href="#menu1">Properties</a></li>
+                </ul>
+                <br />
+                <div class="tab-content">
+                    <div id="home" class="tab-pane fade in active show">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Item Group</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.ItemGroup, new { htmlAttributes = new { @class = "form-control focused-in Name", @required = "required" } })
+                                            @Html.ValidationMessageFor(model => model.ItemGroup, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Sort No</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Sortno, new { htmlAttributes = new { @class = "form-control focused-in Name", @required = "required",@type="numeric" } })
+                                            @Html.ValidationMessageFor(model => model.ItemGroup, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="btn-cover">
+                                        <a class="btn btn-primary btn-flat" href="/itemgroupmaster/">Cancel<div class="ripple-container"></div></a>
+                                        <input type="submit" value="Save" class="btn btn-green" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="menu1" class="tab-pane fade in">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Property Name</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control focused-in Name" } })
+                                            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Property Name 2</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control focused-in Name" } })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Property Name 3</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control focused-in Name" } })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Property Name 4</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control focused-in Name" } })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Property Name 5</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control focused-in Name" } })
+
+                                        </div>
+
+                                    </div>
+                                    <br />
+                                    <br />
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="col-sm-4">
+                                        <ul class="list-group">
+                                            @if (Model.GetItemGroupProperties != null)
+                                            {
+                                                foreach (var x in Model.GetItemGroupProperties.Where(x => x.ItemGroupID == Model.ID).ToList())
+                                                {
+                                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                        @x.Property
+                                                        <div style="float:right">
+                                                            <a href="/ItemGroupMaster/DeleteProperty/@x.ID" title="Delete Attribute" onclick="Notify.confirm({ 'title': 'Are you sure you want to Delete this Property @x.Property ?', 'href': this.href });"><i class="fas fa-trash-alt"></i></a>
+                                                        </div>
+                                                    </li>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <li class="list-group-item">No data</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <div class="">
+                                            <input type="submit" style="background-color:#28bebd !important;" class="btn btn-green" value="Add" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,70 @@
+﻿@model CRM.API.Models.ReportRegisterPaymentModel
+@using Anantaa.Utils
+<div class="rb-table">
+    <div class="tools" style="display:flex">
+        <div class="extools">
+        </div>
+        <div class="searchtools"></div>
+        <div class="pagination"></div>
+    </div>
+    <table @*data-hide="8,9,10,11"*@ data-dishide="7" class="table striped dt-none">
+        <thead>
+            <tr>
+                <th>Payment ID</th>
+                <th>Payment Name</th>
+                <th>Mobile</th>
+                <th>Amount</th>
+                <th>Payment Type</th>
+                <th>TransactionID</th>
+                <th>Payment Date</th>
+                <th>UHID</th>
+                <th>Patient No</th>
+                <th>Patient Name</th>
+                <th>Test Type</th>
+                <th>Test Date</th>
+                <th>Hostipal</th>
+                <th>Machine</th>
+                <th>Operated By</th>
+                <th>Created No</th>
+                @*<th>Active</th>
+                    <th class="noExport disable-sort">
+                        Actions
+                    </th>*@
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model.DetailsView)
+            {
+                <tr>
+                    <td>@item.PaymentNo</td>
+                    <td>@item.PaymentName</td>
+                    <td>@item.Mobile</td>
+                    <td>@item.Amount.Value.ToString("0.00")</td>
+                    <td>@item.PayType</td>
+                    <td>@item.TransactionID</td>
+                    <td>@item.PaymentDate.Value.ToString("dd/MM/yyyy  h:mm tt")</td>
+                    <td>@item.UHID</td>
+                    <td>@item.PatientID</td>
+                    <td>@item.PatientName</td>
+                    <td>@item.TestType</td>
+                    <td>
+                        @if (item.TestDate != null)
+                        {
+                            @item.TestDate.Value.ToString("dd/MM/yyyy  h:mm tt")
+                        }
+                    </td>
+                    <td>@item.Hospital</td>
+                    <td>@item.MachineName</td>
+                    <td>@item.CreatedName</td>
+                    <td>@item.CreatedOn.Value.ToString("dd/MM/yyyy h:mm tt")</td>
+                    @*<td>
+                            <a href="/Machine/AddEdit/@item.ID" title="Edit"><i class='fas fa-edit'></i></a>
+                            @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                            @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+                        </td>*@
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

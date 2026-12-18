@@ -1,0 +1,70 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34221.43
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ananta", "Ananta\Ananta.csproj", "{7406FB6A-D274-4737-9A04-82EC943F04C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnantaServices", "AnantaServices\AnantaServices.csproj", "{435FC731-533A-4B6E-B3AA-64D6BB1709BD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ananta.WebApp", "Ananta.WebApp\Ananta.WebApp.csproj", "{E832EA64-3BDB-4BCD-B85D-FE1B0A29BCD7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ananta.Models", "Ananta.Models\Ananta.Models.csproj", "{815945F4-CDAC-4763-942F-3E6D7E2D0842}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Anantaa.Utils", "Anantaa.Utils\Anantaa.Utils.csproj", "{65ADFFDF-ABAE-4716-8857-D3EAC7BF7F14}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7406FB6A-D274-4737-9A04-82EC943F04C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7406FB6A-D274-4737-9A04-82EC943F04C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7406FB6A-D274-4737-9A04-82EC943F04C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7406FB6A-D274-4737-9A04-82EC943F04C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{435FC731-533A-4B6E-B3AA-64D6BB1709BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{435FC731-533A-4B6E-B3AA-64D6BB1709BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{435FC731-533A-4B6E-B3AA-64D6BB1709BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{435FC731-533A-4B6E-B3AA-64D6BB1709BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E832EA64-3BDB-4BCD-B85D-FE1B0A29BCD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E832EA64-3BDB-4BCD-B85D-FE1B0A29BCD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E832EA64-3BDB-4BCD-B85D-FE1B0A29BCD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E832EA64-3BDB-4BCD-B85D-FE1B0A29BCD7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{815945F4-CDAC-4763-942F-3E6D7E2D0842}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{815945F4-CDAC-4763-942F-3E6D7E2D0842}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{815945F4-CDAC-4763-942F-3E6D7E2D0842}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{815945F4-CDAC-4763-942F-3E6D7E2D0842}.Release|Any CPU.Build.0 = Release|Any CPU
+		{65ADFFDF-ABAE-4716-8857-D3EAC7BF7F14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65ADFFDF-ABAE-4716-8857-D3EAC7BF7F14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65ADFFDF-ABAE-4716-8857-D3EAC7BF7F14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{65ADFFDF-ABAE-4716-8857-D3EAC7BF7F14}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7538275D-E710-4F8D-917F-E01E7B6D2C6B}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://rebin-team2.visualstudio.com/
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Ananta\\Ananta.csproj
+		SccProjectName1 = Ananta
+		SccLocalPath1 = Ananta
+		SccProjectUniqueName2 = AnantaServices\\AnantaServices.csproj
+		SccProjectName2 = AnantaServices
+		SccLocalPath2 = AnantaServices
+		SccProjectUniqueName3 = Ananta.Models\\Ananta.Models.csproj
+		SccProjectName3 = Ananta.Models
+		SccLocalPath3 = Ananta.Models
+		SccProjectUniqueName4 = Ananta.WebApp\\Ananta.WebApp.csproj
+		SccProjectName4 = Ananta.WebApp
+		SccLocalPath4 = Ananta.WebApp
+		SccProjectUniqueName5 = Anantaa.Utils\\Anantaa.Utils.csproj
+		SccProjectName5 = Anantaa.Utils
+		SccLocalPath5 = Anantaa.Utils
+	EndGlobalSection
+EndGlobal

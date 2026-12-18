@@ -1,0 +1,175 @@
+﻿@model IEnumerable<Ananta.Models.GetFollowUpDashboard_Result>
+@using RBSCore.Extensions;
+@using Anantaa.Utils
+@{
+    Layout = null;
+}
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                    <table @*data-hide="8,9,10,11"*@ data-dishide="9" class="table @PageAccess.HasExportAccess("dashboard/export") striped dt-none">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Organization
+                                </th>
+                                <th>
+                                    Person
+                                </th>
+                                <th>
+                                    Project
+                                </th>
+                                <th>
+                                    Last Follow Up
+                                </th>
+                                <th>
+                                    Next Follow Up
+                                </th>
+                                <th>
+                                    Follow up Type
+                                </th>
+                                <th>
+                                    Created By
+                                </th>
+                                <th>
+                                    Remarks
+                                </th>
+                                <th>
+                                    Lead Owner
+                                </th>
+                                <th>
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                foreach (var data in Model)
+                                {
+                                    <tr class="tr-date" data-projecttype="@data.ProjectType">
+                                        <td>
+                                            <a href="/Organizations/Details/@data.CompanyID" target="_blank" title="View @data.CompanyName Organization"> @data.CompanyName</a>
+
+                                        </td>
+                                        <td class="pname">
+                                            @if (data.PeopleID != null)
+                                            {
+                                                <a href="/People/Edit/@data.PeopleID" class="tablePEdit"><i class="fas fa-edit"></i></a>
+                                            }
+                                            <a href="/People/Details/@data.PeopleID" target="_blank" title="View @data.PeopleName People"> @data.PeopleName</a>
+                                        </td>
+                                        <td class="pjname">
+                                            <a href="/Project/Details/@data.ProjectID" target="_blank" title="View @data.ProjectName Project"> @data.ProjectName</a>
+                                        </td>
+                                        <td>
+
+                                            @if (data.Date != null)
+                                            {
+                                                {
+                                                    String[] splitString = data.Date.Value.ToString("dd/MM/yyyy").Split('/');
+                                                    <span class="none-span">
+                                                        @splitString[2]@splitString[1]@splitString[0]
+                                                    </span>
+                                                }
+                                                @data.Date.Value.ToString("dd/MM/yyyy");
+                                            }
+                                            else
+                                            {
+
+                                            }
+                                        </td>
+                                        <td class="fdate">
+
+                                            @if (data.FollowUpDate != null)
+                                            {
+
+                                                @data.FollowUpDate.Value.ToString("dd/MM/yyyy");
+
+                                            }
+                                            else
+                                            {
+                                                @data.FollowUpDate.Value;
+                                            }
+                                        </td>
+                                        <td>@data.Name</td>
+                                        <td>@data.Createdbyname</td>
+                                        <td>
+                                            <div class="text" title="@data.Remarks">
+                                                @data.Remarks
+                                            </div>
+                                        </td>
+                                        <td>@data.LeadownerName</td>
+                                        <td>
+
+                                            <div class="action-icons">
+                                                <a href="/Project/SendEmail/@data.PeopleID?ProjectID=@data.ProjectID" target="_blank" title="Send Email"><i class="fas fa-paper-plane"></i></a>
+                                                <div class="action">
+                                                    <a href="javascript:void(0)" title="Follow Up">
+                                                        <i class="fa fa-calendar"></i>
+                                                    </a>
+                                                    <div class="action-lnk">
+                                                        @{
+                                                            foreach (var ico in ViewBag.followIcon)
+                                                            {
+                                                                <a href="javascript:void(0)" class="icons-popop" title="@ico.Name" data-pid="@data.ProjectID" data-name="@ico.Name" data-mainpeople="@data.PeopleID" data-id="@ico.ID">
+                                                                    @Html.Raw(ico.Icon) <strong>@ico.Name</strong>
+                                                                </a>
+                                                            }
+                                                        }
+                                                    </div>
+                                                </div>
+
+                                              
+
+
+
+
+
+                                                @*<a href="/Project/Closefollowup/@data.ProjectID?FollowTypeID=@data.ID" title="Close Follow up"><i class="fas fa-minus-circle"></i></a>*@
+
+                                                <a href="javascript:void(0)" data-id="@data.ProjectID" data-followuptypeid="@data.ID" data-title="@data.ProjectName" title="Close Follow up" Onclick='Closefollowup(this)'><i class='fas fa-minus-circle'></i></a>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    try {
+        $hs(".tr-date").each(function () {
+            var tdData = $hs(this).find(".fdate").clone();
+            $hs(tdData).find("span").remove();
+            var fdate = $hs.trim($(tdData).text());
+            var days = datediff(parseDate(getTodayString()), parseDate(fdate))
+            if (days > 0 && days <= 5) {
+                $hs(this).addClass("amber-tr");
+            }
+            if (days < 0) {
+                $hs(this).addClass("red-tr");
+            }
+            if (days == 0) {
+                $hs(this).addClass("green-tr");
+            }
+        })
+    }
+    catch (Ex) { }
+</script>
+
+
+
+
+

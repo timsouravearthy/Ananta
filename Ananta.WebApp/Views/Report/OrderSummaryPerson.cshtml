@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Ananta.Models.rpt_OrderDetailsByPeople_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Order Details - " + ViewBag.Person;
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<div class="container-fluid">
+    <a href="/Report/OrderSummary" title="Back" class="frm-back"><i class="zmdi zmdi-long-arrow-left"></i></a>
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                    <table class="table @PageAccess.HasExportAccess("report/export") striped dt-none">
+                        <thead>
+                            <tr>
+                                <th>CompanyName</th>
+                                <th>Name</th>
+                                <th>Mobile1</th>
+                                <th>Mobile2</th>
+                                <th>Project Name</th>
+                                <th>Project Type</th>
+                                <th>Order Date</th>
+                                <th>Order Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.CompanyName</td>
+                                    <td>@item.Title @item.FirstName @item.LastName</td>
+                                    <td>@item.Mobile1</td>
+                                    <td>@item.Mobile2</td>
+                                    <td>@item.ProjectName</td>
+                                    <td>@item.ProjectType</td>
+                                    <td>
+                                        @if (item.OrderDate != null)
+                                        {
+                                            {
+                                                String[] splitString = item.OrderDate.Value.ToString("dd/MM/yyyy").Split('/');
+                                                <span class="none-span">
+                                                    @splitString[2]@splitString[1]@splitString[0]
+                                                </span>
+                                            }
+                                            @item.OrderDate.Value.ToString("dd/MM/yyyy");
+                                        }
+                                    </td>
+                                    <td>@item.OrderValue</td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+            </div>

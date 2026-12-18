@@ -1,0 +1,46 @@
+﻿@model CRM.API.Models.ReportRegisterPaymentModel
+@using Anantaa.Utils
+@{
+    decimal? Total = 0;
+}
+<div class="rb-table">
+    <div class="tools" style="display:flex">
+        <div class="extools">
+        </div>
+        <div class="searchtools"></div>
+        <div class="pagination"></div>
+    </div>
+    <table @*data-hide="8,9,10,11"*@ data-dishide="7" class="table striped dt-none">
+        <thead>
+            <tr>
+                <th>Hostipal</th>
+                <th>Machine</th>
+                <th>Test Type</th>
+                <th>Amount</th>
+                <th>Created By</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.SummaryView)
+            {
+                Total += item.Amount;
+                <tr>
+                    <td>@item.Hospital</td>
+                    <td>@item.MachineName</td>
+                    <td>@item.TestType</td>
+                    <td>@item.Amount</td>
+                    <td>@item.CreatedName</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td></td>
+                <td></td>
+                <td><b>Total</b></td>
+                <td><b>@Total</b></td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>

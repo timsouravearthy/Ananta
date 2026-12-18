@@ -1,0 +1,350 @@
+﻿@model IEnumerable<Ananta.Models.GetAllProject_Result>
+@using RBSCore.Extensions;
+@using Anantaa.Utils
+@{
+    if (ViewBag.Project == "MyProject")
+    {
+        ViewBag.Title = ViewBag.Username + "'s Projects";
+    }
+    else
+    {
+        ViewBag.Title = "Projects";
+    }
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<style>
+    .notify_confirm[notify] {
+        width: 500px;
+    }
+    .m-w-15{
+        min-width:15px !important;
+    }
+</style>
+
+
+<div id="projectDetail">
+    @Html.Partial("reload_AllProject")
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(".ico").hide();
+        $(document).on("click",".click-tr td:not('.c')",function () {
+            var host = window.location.origin;
+            window.open(host + "/Project/Details/" + $(this).parent("tr").eq(0).data("id"));
+        })
+        $(document).on("focus", ".paging_input input", function () {
+            $(this).select();
+        });
+        let date = new Date();
+        let day = date.getDate();
+        let month = date.getMonth() + 1;
+        let year = date.getFullYear();
+
+        $("#date").val(day.toString().toString().padStart(2, 0) + "/" + month.toString().toString().padStart(2, 0) + "/" + year);
+        var xhr;
+        $(document).on("click", ".icons-popop", function () {
+            if (xhr != null) {
+                xhr.abort();
+            }
+            var Followupby = $(this).data("name");
+            var projectID = $(this).data("pid");
+            var primarypeople = $(this).data("mainpeople");
+            $('#peopleID').empty();
+            $('#peopleID').append("<option value=0>Select</option>)");
+            $("#remarks").val("").focus();
+            $("#followdate").val("");
+            $("#followtype").val($(this).data("id"));
+            $("#projectID").val($(this).data("pid"));
+            //alert($(this).parents("tr")[0].rowIndex);
+           // var x=$(this).parents("tr")[0].rowIndex;
+            //console.log($(".dataTable tbody tr").eq(x - 1).find("td").eq(10).html());
+            //console.log($(".dataTable tbody tr").eq(x - 1).find("td").eq(11).html());
+            //var lastfollowdt=$(".dataTable tbody tr").eq(x - 1).find("td").eq(10).html();
+            $("#tabledataindex").val($(this).parents("tr")[0].rowIndex);
+            //$("#nextfollowdt").val($(".dataTable tbody tr").eq(x-1).find("td").eq(11).html());
+            $("#followupmodalTitle").text("Follow up by " + Followupby);
+            $.ajax({
+                type: "POST",
+                url: "/Project/GetProjectPersonsbyProjectid",
+                data: { projectID: projectID },
+                success: function (data) {
+                    if (data != null) {
+                        $(data.ID).each(function (index, row) {
+                            if (data.ID[index] == primarypeople) {
+                                $('#peopleID').append("<option value='" + data.ID[index] + "'selected>" + data.Name[index] + "</option>")
+                            }
+                            else {
+                                $('#peopleID').append("<option value='" + data.ID[index] + "'>" + data.Name[index] + "</option>")
+                            }
+                        });
+                    }
+                    showModal("#followupmodal");
+                },
+                error: function () {
+
+
+                }
+            });
+            //$("#follownmae").text(peoplename);
+            $("#btnfollw").text("Save changes");
+            $("#btnfollw").removeAttr("disabled");
+
+            $("#remarks").focus();
+        })
+        $("#frmfollow").submit(function () {
+            event.preventDefault();
+            var GDate = $('#date').val().split('/');
+            var FDate = $('#followdate').val().split('/');
+            var sysdate = $('#Sysdatetime').val().split('/');
+            var systemdate = sysdate[2] + '-' + sysdate[1] + '-' + sysdate[0];
+            var GGDate = GDate[2] + '-' + GDate[1] + '-' + GDate[0];
+            var FFDate = FDate[2] + '-' + FDate[1] + '-' + FDate[0];
+
+            var folowdte = $('#followdate').val();
+            var datefollowedon = $('#date').val();
+            var tableindexdt = $('#tabledataindex').val();
+            //console.log(folowdte);
+            //console.log(datefollowedon);
+            var remrk = $('#remarks').val();
+            var userid = $('#peopleID').val();
+            if (userid == "" || userid == "0") {
+                Notify.alert("Select People Name");
+                CloseEvent();
+                return null;
+            }
+            if (folowdte == "" || folowdte == null) {
+                Notify.alert("Select Next Follow up Date");
+                CloseEvent();
+                return null;
+            }
+            if (remrk == "" || remrk == null) {
+                Notify.alert("Enter Remarks");
+                CloseEvent();
+                return null;
+            }
+
+            $("#btnfollw").attr("disabled", "disabled");
+            $("#btnfollw").text("Please wait..");
+            if ($("#projectID").val() == "" || $("#followtype").val() == "") {
+                alert("Pls. Add Properly");
+                $("#btnfollw").text("Save changes");
+                $("#btnfollw").removeAttr("disabled");
+            }
+            else if (GGDate > systemdate) {
+                Notify.alert("Date should be today or before today");
+                $("#btnfollw").text("Save changes");
+                $("#btnfollw").removeAttr("disabled");
+            }
+            else if (FFDate < systemdate) {
+                Notify.alert("Follow up date should be today or after today");
+                $("#btnfollw").text("Save changes");
+                $("#btnfollw").removeAttr("disabled");
+            }
+            else {
+                xhr = $.ajax({
+                    type: "POST",
+                    url: "/Project/CreateFollowUp",
+                    data: $("#frmfollow").serialize(),
+                    success: function (msg) {
+                        if (msg == "success") {
+                            Notify.alert("Follow up added successfully.");
+                            $("#btnfollw").text("Save changes");
+                            $("#btnfollw").removeAttr("disabled");
+                            $(".dataTable tbody tr").eq(tableindexdt - 1).find("td").eq(10).html(datefollowedon);
+                            $(".dataTable tbody tr").eq(tableindexdt - 1).find("td").eq(11).html(folowdte);
+                            hideModal("#followupmodal");
+                            $('#peopleID').empty();
+                        }
+                        else {
+                            Notify.alert("Failed to added Follow up added.");
+                            $("#btnfollw").text("Save changes");
+                            $("#btnfollw").removeAttr("disabled");
+                        }
+
+                    },
+                    error: function () {
+
+                        $("#btnfollw").text("Save changes");
+                        $("#btnfollw").removeAttr("disabled");
+                    }
+                });
+            }
+
+        })
+    })
+</script>
+
+<script>
+    function changeImage(take) {
+        var src = $(take).attr("src");
+        var id = $(take).attr("data-favid");
+        if (src == "/Theme/img/fillstar.png") {
+            $(take).attr("src", "/Theme/img/unfillstar.png");
+            $.ajax({
+                url: '/Project/Isfav',
+                type: "POST",
+                data: { ID: id, isfav: "false" },
+                //contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (d) {
+
+                    if (d == "Success") {
+
+                    }
+                },
+                error: function (d) {
+                    //console.log(d);
+                }
+            });
+
+        }
+        else {
+            var id = $(take).attr("data-favid");
+            $(take).attr("src", "/Theme/img/fillstar.png");
+            $.ajax({
+                url: '/Project/Isfav',
+                type: "POST",
+                data: { ID: id, isfav: "true" },
+                //contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (d) {
+
+                    if (d == "Success") {
+
+                    }
+                },
+                error: function (d) {
+                    //console.log(d);
+                }
+            });
+        }
+    }
+</script>
+<!-- Modal -->
+<div class="modal fade" id="followupmodal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="followupmodalTitle"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form name="frmfollow" id="frmfollow">
+                <div class="modal-body">
+                    <input type="hidden" id="followtype" name="followtype" />
+                    <input type="hidden" id="projectID" name="projectID" />
+                    <input type="hidden" id="tabledataindex" name="tabledataindex" />
+                    <div class="container">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label>People Name:</label>
+                                <div>
+                                    <select id="peopleID" name="peopleID" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Date Followed On</label>
+                                <div class="">
+                                    <input type="text" id="date" name="date" class="form-control datepickermax" required />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Next Follow up Date</label>
+                                <div class="">
+                                    <input type="text" id="followdate" name="followdate" class="form-control datepickermin" />
+                                    <input type="hidden" id="Sysdatetime" value="@DateTime.Now.ToIndianDateTime().ToString("dd/MM/yyyy")" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Remarks</label>
+                                <div class="">
+                                    <textarea type="text" id="remarks" name="remarks" class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cy btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-primary btn" id="btnfollw"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@*NoteModel*@
+<div class="modal fade" id="projectnotemodal" tabindex="-1" role="dialog" aria-labelledby="projectnotemodalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="projectnotemodalLabel">Add Project Note</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="prjctid" />
+                <textarea placeholder="Write..." class="form-control" rows="3" cols="3" id="notetext" style="resize:none;"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick='hideModal("#projectnotemodal")'>Close</button>
+                <button type="button" class="btn btn-primary abcx" id="Saveprojectnote">Add</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function Shownote(id) {
+        $("#prjctid").val(id);
+        $("#notetext").val("");
+        showModal("#projectnotemodal");
+    }
+    function Shownote(id) {
+        $("#prjctid").val(id);
+        $("#notetext").val("");
+        showModal("#projectnotemodal");
+    }
+</script>
+<script>
+    $("#Saveprojectnote").click(function () {
+        var textval = $("#notetext").val();
+        var id = $("#prjctid").val();
+
+        $.ajax({
+            type: "POST",
+            url: '/Project/Addnote',
+            data: { "id": id, "textval": textval },
+            dataType: "JSON",
+            success: function (d) {
+                if (d == "Success") {
+                    hideModal("#projectnotemodal")
+                    Notify.alert("Notes Added Successfully");
+                }
+            },
+            error: function () {
+
+            }
+        })
+
+    });
+</script>
+@{
+    string data2 = (TempData["Delete"] == null) ? "0" : TempData["Delete"].ToString();
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Project Deleted Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

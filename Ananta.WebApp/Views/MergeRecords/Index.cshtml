@@ -1,0 +1,185 @@
+﻿@model Ananta.Models.MergeRecordsModel
+@{
+    string isSuccess = TempData["Successful"] == null ? "0" : TempData["Successful"].ToString();
+    ViewBag.Title = "Merge Record";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+    <div class="container-fluid">
+
+        <div class="card mt-0">
+            <div class="card-body">
+                @using (Html.BeginForm("Merge", "MergeRecords", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>Select People/Organization</label>
+                            <div class="form-group">
+                                <div class="">
+                                    @Html.DropDownListFor(model => model.TableName, new List<SelectListItem>
+                                    {
+                                   new SelectListItem { Value = "0", Text = "--Select--", },
+                                    new SelectListItem { Value = "Organization/CompanyName", Text = "Organization", },
+                                    new SelectListItem { Value = "People/WorkEmail", Text = "People", },
+                                    new SelectListItem { Value = "ProjectType/TypeName", Text = "Project Type", },
+                                    new SelectListItem { Value = "DepartmentMaster/DepartmentName", Text = "Department", },
+                                    new SelectListItem { Value = "Project/ProjectName", Text = "Project", },
+                               },
+                        new { @class = "form-control show-tick", @id = "TableName", @required = "required", @data_live_search = "true", })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>From</label>
+                                <div class="">
+                                    @Html.Editor("fromname", new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off" } })
+                                    @Html.HiddenFor(model => model.from)
+                                    @Html.ValidationMessageFor(model => model.from, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>To</label>
+                                <div class="">
+                                    @Html.Editor("toname", new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off" } })
+                                    @Html.HiddenFor(model => model.to)
+                                    @Html.ValidationMessageFor(model => model.to, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-cover">
+                        <a class="btn btn-primary btn-flat" href="/dashboard/Index">Cancel<div class="ripple-container"></div></a>
+                        <input type="submit" id="btnMarge" value="Merge" class="btn btn-green" />
+                    </div>
+                    @*<input type="submit" value="Merge" class="btn btn-success" id="btnMarge" />*@
+                }
+            </div>
+        </div>
+    </div>
+
+        <script>
+            $hs(function () {
+                $hs("#toname").autocomplete({
+                    source: function (request, response) {
+                        $hs.ajax({
+                            url: '/MergeRecords/Todata',
+                            type: "POST",
+                            dataType: "json",
+                            data: { prefix: request.term, tablename: $hs("#TableName").val(), from: $hs("#from").val() },
+                            success: function (data) {
+                                $hs("#to").val("");
+                                if (data.length > 0) {
+                                    response($hs.map(data, function (item) {
+                                        return { label: item.Name, value: item.Name, val: item.ID }
+                                    }))
+                                }
+                                else {
+                                    response([{ label: 'No results found.', val: "" }]);
+                                    $hs("#toname").val("");
+                                    $hs("#to").val("");
+                                }
+                            }
+                        })
+                    },
+                    select: function (event, ui) {
+                        $hs("#to").val(ui.item.val);
+                    },
+                    messages: {
+                        noResults: '',
+                        results: function (resultsCount) { }
+                    },
+                    search: function (e, u) {
+                        $hs(this).addClass('autoloader');
+                    },
+                    response: function (e, u) {
+                        $hs(this).removeClass('autoloader');
+                    }
+                });
+            });
+
+        </script>
+        <script>
+            $hs(function () {
+                $hs("#fromname").autocomplete({
+                    source: function (request, response) {
+                        $hs.ajax({
+                            url: '/MergeRecords/Fromdata',
+                            type: "POST",
+                            dataType: "json",
+                            data: { prefix: request.term, tablename: $hs("#TableName").val() },
+                            success: function (data) {
+                                $hs("#from").val("");
+                                if (data.length > 0) {
+                                    response($hs.map(data, function (item) {
+                                        return { label: item.Name, value: item.Name, val: item.ID }
+                                    }))
+                                }
+                                else {
+                                    response([{ label: 'No results found.', val: "" }]);
+                                    $hs("#fromname").val("");
+                                    $hs("#from").val("");
+                                }
+                            }
+                        })
+                    },
+                    select: function (event, ui) {
+                        $hs("#from").val(ui.item.val);
+                    },
+                    messages: {
+                        noResults: '',
+                        results: function (resultsCount) { }
+                    },
+                    search: function (e, u) {
+                        $hs(this).addClass('autoloader');
+                    },
+                    response: function (e, u) {
+                        $hs(this).removeClass('autoloader');
+                    }
+                });
+            });
+        </script>
+        <script>
+            $hs(document).ready(function () {
+                $hs("#tblMsg").hide();
+                $hs("#tblMsg1").hide();
+                $hs("#tblMsg2").hide();
+                if (@isSuccess == 1) {
+                    toastr.success("Merge Successful");
+                }
+            });
+        </script>
+        <script>
+            $hs(document).on("click", "#btnMarge", function () {
+                var return1;
+                var t_Name = $hs("#TableName").val();
+                var from = $hs("#from").val();
+                var to = $hs("#to").val();
+                if (t_Name == "0") {
+                    $hs("#tblMsg").show();
+                    return1 = false;
+                }
+                else {
+                    $hs("#tblMsg").hide();
+                }
+                if (from == "0" || from == "SELECT") {
+                    $hs("#tblMsg1").show();
+                    return1 = false;
+                }
+                else {
+                    $hs("#tblMsg1").hide();
+                }
+                if (to == "0" || to == "SELECT" || to == null) {
+                    $hs("#tblMsg2").show();
+                    return1 = false;
+                }
+                else {
+                    $hs("#tblMsg2").hide();
+                }
+                if (return1 == false) {
+                    return false;
+                }
+            });
+        </script>

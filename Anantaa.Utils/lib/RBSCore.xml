@@ -1,0 +1,357 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RBSCore</name>
+    </assembly>
+    <members>
+        <member name="T:RBSCore.Classes.SMS">
+            <summary>
+            Parent SMS Class
+            </summary>
+        </member>
+        <member name="T:RBSCore.Classes.SMSSettings_BZI">
+            <summary>
+            SMS Settings Class for BZI Panel
+            </summary>
+        </member>
+        <member name="P:RBSCore.Classes.SMSSettings_OneX.Username">
+            <summary>
+            Username Received
+            </summary>
+        </member>
+        <member name="P:RBSCore.Classes.SMSSettings_OneX.Password">
+            <summary>
+            Password Received
+            </summary>
+        </member>
+        <member name="P:RBSCore.Classes.SMSSettings_OneX.From">
+            <summary>
+            SenderID Received
+            </summary>
+        </member>
+        <member name="T:RBSCore.EmailHandler">
+            <summary>
+            Class for handing Email functions
+            </summary>
+        </member>
+        <member name="M:RBSCore.EmailHandler.SendEmail(RBSCore.Classes.EmailSettings)">
+            <summary>
+            Sends Email. Ensure Less Secure Apps are enabled at Gmail A/c if SendVia=GMAIL.
+            </summary>
+            <param name="settings"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.EmailHandler.SendExceptionEmail(RBSCore.Classes.ExceptionEmailSettings)">
+            <summary>
+            Sends Exception Email. All functionality encapsulated within.
+            </summary>
+            <param name="settings"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RBSCore.Extensions.DateTimeExtensions">
+            <summary>
+            Extensions For DateTime
+            </summary>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.Format(System.DateTime)">
+            <summary>
+            Formats date in dd/MM/yyyy format
+            </summary>
+            <param name="date"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.ToStringDDMMYY(System.DateTime)">
+            <summary>
+            Formats date in dd/MM/yy format
+            </summary>
+            <param name="date"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.ToStringMMDDYYYY(System.DateTime)">
+            <summary>
+            Formats date in MM/dd/yyyy format
+            </summary>
+            <param name="date"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.TimeAgo(System.DateTime)">
+            <summary>
+            Gets the date data in "6 months ago" format
+            </summary>
+            <param name="dt">DateTime</param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.TimeFromNow(System.DateTime)">
+            <summary>
+            Gets the date data in "6 months from now" format
+            </summary>
+            <param name="dt">DateTime</param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.DateTimeToUnixTimestamp(System.DateTime)">
+            <summary>
+            Converts DateTime to UnixTimeStamp
+            </summary>
+            <param name="dateTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.UnixTimeStampToDateTime(System.Double)">
+            <summary>
+            Converts TimeStamp to DateTime
+            </summary>
+            <param name="unixTimeStamp"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.StartOfWeek(System.DateTime,System.DayOfWeek)">
+            <summary>
+            Gets the start date for the current week
+            </summary>
+            <param name="dt"></param>
+            <param name="startOfWeek">Day of the week to be considered as StartOf the Week</param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.StartOfMonth(System.DateTime)">
+            <summary>
+            Get the 1st date of the month of the given date
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.EndOfMonth(System.DateTime)">
+            <summary>
+            Get last date for the month of the date 
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Extensions.DateTimeExtensions.ToIndianDateTime(System.DateTime)">
+            <summary>
+            Converts any date into equivalent Indian Time.
+            </summary>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RBSCore.Extensions.ListExtensions">
+            <summary>
+            Extensions For List
+            </summary>
+        </member>
+        <member name="M:RBSCore.Extensions.ListExtensions.DistinctBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})">
+            <summary>
+            Enumerates a List and returns Distinct results
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="TKey"></typeparam>
+            <param name="items"></param>
+            <param name="property"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RBSCore.Extensions.RequestExtensions">
+            <summary>
+            Extensions For HttpRequest
+            </summary>
+        </member>
+        <member name="M:RBSCore.Extensions.RequestExtensions.GetIPAddress(System.Web.HttpRequest)">
+            <summary>
+            Gets IP Address for the current Request
+            </summary>
+            <param name="Request"></param>
+            <returns></returns>
+        </member>
+        <member name="T:RBSCore.ImageHandler">
+            <summary>
+            Handler Class for Image Operations
+            </summary>
+        </member>
+        <member name="M:RBSCore.ImageHandler.ResizeAndSaveImage(System.Int32,System.Int32,System.String,System.String,System.String)">
+            <summary>
+            Resizes the image and saves at newFilePath location
+            </summary>
+            <param name="maxWidth">Maximum Width of Final Image</param>
+            <param name="maxHeight">Maximum Height of Final Image</param>
+            <param name="filePath">Absolute Path of Existing File</param>
+            <param name="newFilePath">Absolute Path of Final Destination File</param>
+            <param name="ext">Extension of File</param>
+        </member>
+        <member name="M:RBSCore.ImageHandler.ResizeImage(System.Int32,System.Int32,System.String)">
+            <summary>
+            Resizes the image and returns the new resized image
+            </summary>
+            <param name="maxWidth">Maximum Width of Final Image</param>
+            <param name="maxHeight">Maximum Height of Final Image</param>
+            <param name="filePath">Absolute Path of Existing File</param>
+        </member>
+        <member name="M:RBSCore.ImageHandler.ResizeImage(System.Int32,System.Int32,System.Web.HttpPostedFile)">
+            <summary>
+            Resizes the image and returns the new resized image
+            </summary>
+            <param name="maxWidth">Maximum Width of Final Image</param>
+            <param name="maxHeight">Maximum Height of Final Image</param>
+            <param name="file">Actual Files Posted on Server</param>
+        </member>
+        <member name="M:RBSCore.ImageHandler.ResizeImage(System.Int32,System.Int32,System.Web.HttpPostedFileBase)">
+            <summary>
+            Resizes the image and returns the new resized image
+            </summary>
+            <param name="maxWidth">Maximum Width of Final Image</param>
+            <param name="maxHeight">Maximum Height of Final Image</param>
+            <param name="file">Actual Files Posted on Server, specific to MVC</param>
+        </member>
+        <member name="M:RBSCore.ImageHandler.SaveImageFile(System.Drawing.Image,System.String,System.String)">
+            <summary>
+            Saves the resized image to a new location
+            </summary>
+            <param name="img"></param>
+            <param name="filename"></param>
+            <param name="ext"></param>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:RBSCore.Security.Encryption.Encrypt(System.String)" -->
+        <member name="M:RBSCore.Security.Encryption.Encrypt(System.String,System.String,System.String,System.String,System.Int32,System.String,System.Int32)">
+            <summary>
+            Encrypts specified plaintext using Rijndael symmetric key algorithm
+            and returns a base64-encoded result.
+            </summary>
+            <param name="plainText">
+            Plaintext value to be encrypted.
+            </param>
+            <param name="passPhrase">
+            Passphrase from which a pseudo-random password will be derived. The
+            derived password will be used to generate the encryption key.
+            Passphrase can be any string. In this example we assume that this
+            passphrase is an ASCII string.
+            </param>
+            <param name="saltValue">
+            Salt value used along with passphrase to generate password. Salt can
+            be any string. In this example we assume that salt is an ASCII string.
+            </param>
+            <param name="hashAlgorithm">
+            Hash algorithm used to generate password. Allowed values are: "MD5" and
+            "SHA1". SHA1 hashes are a bit slower, but more secure than MD5 hashes.
+            </param>
+            <param name="passwordIterations">
+            Number of iterations used to generate password. One or two iterations
+            should be enough.
+            </param>
+            <param name="initVector">
+            Initialization vector (or IV). This value is required to encrypt the
+            first block of plaintext data. For RijndaelManaged class IV must be 
+            exactly 16 ASCII characters long.
+            </param>
+            <param name="keySize">
+            Size of encryption key in bits. Allowed values are: 128, 192, and 256. 
+            Longer keys are more secure than shorter keys.
+            </param>
+            <returns>
+            Encrypted value formatted as a base64-encoded string.
+            </returns>
+        </member>
+        <member name="M:RBSCore.Security.Encryption.Decrypt(System.String)">
+            <summary>
+            Decrypt the value passed in to the function 
+            </summary>
+            <param name="cipherText"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Security.Encryption.Decrypt(System.String,System.String,System.String,System.String,System.Int32,System.String,System.Int32)">
+            <summary>
+            Decrypts specified ciphertext using Rijndael symmetric key algorithm.
+            </summary>
+            <param name="cipherText">
+            Base64-formatted ciphertext value.
+            </param>
+            <param name="passPhrase">
+            Passphrase from which a pseudo-random password will be derived. The
+            derived password will be used to generate the encryption key.
+            Passphrase can be any string. In this example we assume that this
+            passphrase is an ASCII string.
+            </param>
+            <param name="saltValue">
+            Salt value used along with passphrase to generate password. Salt can
+            be any string. In this example we assume that salt is an ASCII string.
+            </param>
+            <param name="hashAlgorithm">
+            Hash algorithm used to generate password. Allowed values are: "MD5" and
+            "SHA1". SHA1 hashes are a bit slower, but more secure than MD5 hashes.
+            </param>
+            <param name="passwordIterations">
+            Number of iterations used to generate password. One or two iterations
+            should be enough.
+            </param>
+            <param name="initVector">
+            Initialization vector (or IV). This value is required to encrypt the
+            first block of plaintext data. For RijndaelManaged class IV must be
+            exactly 16 ASCII characters long.
+            </param>
+            <param name="keySize">
+            Size of encryption key in bits. Allowed values are: 128, 192, and 256.
+            Longer keys are more secure than shorter keys.
+            </param>
+            <returns>
+            Decrypted string value.
+            </returns>
+            <remarks>
+            Most of the logic in this function is similar to the Encrypt
+            logic. In order for decryption to work, all parameters of this function
+            - except cipherText value - must match the corresponding parameters of
+            the Encrypt function which was called to generate the
+            ciphertext.
+            </remarks>
+        </member>
+        <member name="T:RBSCore.SMSHandler">
+            <summary>
+            Handler Class for SMS Operations
+            </summary>
+        </member>
+        <member name="M:RBSCore.SMSHandler.SendSMS_BZI(RBSCore.Classes.SMSSettings_BZI)">
+            <summary>
+            Send SMS via BZI Panel
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.SMSHandler.SendSMS_BZI_OTP(RBSCore.Classes.SMSSettings_BZI_OTP,System.String@)">
+            <summary>
+            Send SMS via BZI Panel using OTP Route
+            </summary>
+            <param name="data"></param>
+            <param name="responseString">Returns the Message form API</param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.SMSHandler.SendSMS_Kaleyra(RBSCore.Classes.SMSSettings_Kaleyra,System.String@)">
+            <summary>
+            Send SMS via Kaleyra Panel using OTP Route
+            </summary>
+            <param name="data"></param>
+            <param name="responseString">Returns the Message form API</param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.SMSHandler.SendSMS_OneX(RBSCore.Classes.SMSSettings_OneX)">
+            <summary>
+            Send SMS via ONEX Panel
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Validators.ValidateEmail(System.String)">
+            <summary>
+            Validates if an Email Address is correct or not
+            </summary>
+            <param name="emailAddress"></param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Validators.IsSpamContent(System.String)">
+            <summary>
+            Validates if content has SPAM text. Good for validating email content
+            </summary>
+            <param name="content">Text to be validated for SPAM</param>
+            <returns></returns>
+        </member>
+        <member name="M:RBSCore.Validators.SpamSender(System.String)">
+            <summary>
+            Validates if sender is a SPAM person. Updated over years.
+            </summary>
+            <param name="emailFrom">Text to be validated for SPAM</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

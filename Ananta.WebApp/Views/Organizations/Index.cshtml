@@ -1,0 +1,22 @@
+﻿@model IEnumerable<Ananta.Models.GetAllOrganization_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Organizations";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<div id="organizationDetail">
+    @Html.Partial("ShowOrganizationByID")
+</div>
+@{
+    string data2 = (TempData["Delete"] == null) ? "0" : TempData["Delete"].ToString();
+ }
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Organization Deleted Successfully ");
+            }
+        }
+        catch (ex) { }
+    });
+</script>

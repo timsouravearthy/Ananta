@@ -1,0 +1,91 @@
+﻿@model IEnumerable<Ananta.Models.PatientList_WebApp_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = " Patients List";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label>Hospital</label>
+                            <div class="">
+                                @Html.DropDownList("HospitalID", new SelectList(Anantaa.Utils.DropDownList.GetHospital(), "ID", "Name"), "Select Hospital", new { @class = "text-box form-control " })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label>Machine</label>
+                            <div class="">
+                                @Html.DropDownList("MachineID", new SelectList(Anantaa.Utils.DropDownList.GetMachine(), "ID", "Name"), "Select Machine", new { @class = "text-box form-control " })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <div class="">
+                                @Html.Editor("StartDate", new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate" } })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <div class="">
+                                @Html.Editor("EndDate", new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate" } })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-1">
+                            <div class="">
+                                <div class="btn-cover" style="background: transparent; border-top:none; ">
+                                    <button type="submit" id="btn-Search"  value="Save" class="btn btn-green">Search</button>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+                </div>
+                <div id="DetailsPartial">
+                    @Html.Partial("PartialViewPatients")
+                </div>
+                </div>
+     </div>
+</div>
+
+
+@{
+
+    string data2 = (TempData["Saveuser"] == null) ? "0" : TempData["Saveuser"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Update User Successfully ");
+            }
+        }
+        catch (ex) { }
+        $("#btn-Search").click(function () {
+            var HospitalID = $('#HospitalID').val();
+            var MachineID = $('#MachineID').val();
+            //openL();
+            var FromDate = $("#StartDate").val();
+            var ToDate = $("#EndDate").val();
+            var url = "/Patients/search?HospitalID=" + HospitalID + "&MachineID=" + MachineID + "&Startdate=" + FromDate + "&Enddate=" + ToDate;
+           
+            $("#DetailsPartial").load(url, function () {
+                restdtTable();
+                // closeL();
+
+            })
+        });
+    });
+
+</script>

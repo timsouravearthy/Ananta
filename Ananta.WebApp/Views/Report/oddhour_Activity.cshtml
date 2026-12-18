@@ -1,0 +1,106 @@
+﻿@model IEnumerable<Ananta.Models.GetAuditTrail_OddHour_Activity_Result>
+@using Anantaa.Utils
+@{
+    Layout = null;
+}
+<link href="~/Scripts/Togglekeydashboarddesign.css" rel="stylesheet" />
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div style="display:flex;justify-content:flex-end">
+                <ul>
+                    @if (PageAccess.HasShowAllAccess("people/showall") == "allow-showall")
+                    {
+                        <li class="dashboard-action">
+                            <label>Show Odd Hour</label>
+                            <label class="switch">
+                                <input type="checkbox" id="activityshow" checked="checked">
+                                <span class="slider round"></span>
+                            </label>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <br />
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table @*data-hide="8,9,10,11"*@ data-dishide="6" class="table @PageAccess.HasExportAccess("report/export") striped dt-none">
+                    <thead>
+                        <tr>
+                            <th width="300px">
+                                @Html.DisplayNameFor(model => model.Description)
+                            </th>
+                            <th width="300px">
+                                User
+                            </th>
+                            <th width="300px">
+                                Recorded Date
+                            </th>
+                            <th width="300px">
+                                IP Address
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td width="300px">
+                                    @Html.DisplayFor(modelItem => item.Description)
+                                </td>
+                                <td width="300px">
+                                    @Html.DisplayFor(modelItem => item.Email)
+                                </td>
+                                <td width="300px">
+                                    @if (item.RecordedDate != null)
+                                    {
+                                        {
+                                            String[] splitString = item.RecordedDate.Value.ToString("dd/MM/yyyy").Split('/');
+                                            <span class="none-span">
+                                                @splitString[2]@splitString[1]@splitString[0]
+                                            </span>
+                                        }
+                                        @item.RecordedDate.Value.ToString("dd/MM/yyyy hh:mm:tt")
+                                    }
+                                </td>
+                                <td width="300px">
+                                    @Html.DisplayFor(modelItem => item.IPADDRESS)
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+
+    $("#activityshow").change(function () {
+        if ($("#activityshow").is(":checked")) {
+            var url = "/report/activity?pageReload=" + 1 + "&ischecked=" + true;
+            $(".card").addClass("loader-box");
+            $("#activityDetail").load(url, function () {
+                restdtTable();
+                $(".card").removeClass("loader-box");
+            });
+        } else {
+
+            var url = "/report/activity?pageReload=" + 1 + "&ischecked=" + false;
+            $(".card").addClass("loader-box");
+            $("#activityDetail").load(url, function () {
+
+                restdtTable();
+                $(".card").removeClass("loader-box");
+            });
+        }
+    });
+
+</script>

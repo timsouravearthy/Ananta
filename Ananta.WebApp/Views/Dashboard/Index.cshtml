@@ -1,0 +1,262 @@
+﻿@model Ananta.Models.DashboardModal
+@using RBSCore.Extensions;
+@{
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+    ViewBag.Title = "Dashboard";
+    var currentuserid = Anantaa.Utils.Classes.CurrentUser.ID;
+}
+<link rel="stylesheet" href="https://www.cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.1.0/raphael-min.js"></script>
+<script src="https://code.jquery.com/jquery-1.8.2.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.min.js"></script>
+<style>
+    #contextMenu {
+        display: none !important
+    }
+
+    .morris-hover {
+        position: absolute;
+        z-index: 1000;
+    }
+
+        .morris-hover.morris-default-style {
+            border-radius: 10px;
+            padding: 6px;
+            color: #666;
+            background: rgba(255, 255, 255, 0.8);
+            border: solid 2px rgba(230, 230, 230, 0.8);
+            font-family: sans-serif;
+            font-size: 12px;
+            text-align: center;
+        }
+
+            .morris-hover.morris-default-style .morris-hover-row-label {
+                font-weight: bold;
+                margin: 0.25em 0;
+            }
+
+            .morris-hover.morris-default-style .morris-hover-point {
+                white-space: nowrap;
+                margin: 0.1em 0;
+            }
+
+    svg {
+        width: 100%;
+    }
+    .morris-hover-point::after {
+        content: "";
+        width: 12px;
+        height: 12px;
+        background-color: red;
+        position: absolute;
+        top: 5px;
+        left: -15px;
+        border-radius: 50%;
+    }
+    .morris-hover-point:nth-child(3)::after {
+        background-color: #0000ff;
+    }
+    .morris-hover-point:nth-child(4)::after {
+        background-color: #023602;
+    }
+    .morris-hover-point:nth-child(5)::after {
+        background-color: #721919;
+    }
+    .morris-hover-point:nth-child(6)::after {
+        background-color: #0a62c1;
+    }
+    .morris-hover-point:nth-child(7)::after {
+        background-color: #a7540b;
+    }
+    .morris-hover-point:nth-child(8)::after {
+        background-color: #870587;
+    }
+    .morris-hover-point {
+        position: relative;
+        text-align: right;
+    }
+    .morris-hover.morris-default-style {
+        padding-left: 20px;
+    }
+    
+</style>
+<link href="~/Scripts/Togglekeydashboarddesign.css" rel="stylesheet" />
+<script src="~/Scripts/Custom/ShowAllFunctionsforAdmin.js"></script>
+<div class="container-fluid">
+    <div class="content-body">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card min-h" style="min-height: 404px;">
+                    <header class="card-heading">
+                        <h2 class="card-title">Machine Sales Distribution by Zone</h2>
+                    </header>
+                    <div id="area-chart"></div>
+                </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card min-h loader-box " style="min-height: 404px;">
+                        <header class="card-heading">
+                            <h2 class="card-title">Top 10 Test Generating Hospitals</h2>
+                        </header>
+                        <div class="card-body scrollbar max-h-250">
+                            <div class="table-responsive">
+                                <table class="table no-wrap no-export" id="tasktable">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                Hospital Name
+                                            </th>
+                                            <th>
+                                                Hospital Code
+                                            </th>
+                                            <th>
+                                                State
+                                            </th>
+                                            <th>
+                                                Test Number
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card min-h m-t loader-box">
+                        <header class="card-heading">
+                            <h2 class="card-title">Top Sold/Rented Machines</h2>
+                        </header>
+                        <div class="card-body scrollbar max-h-500">
+                            <div class="table-responsive ">
+                                <table class="table no-wrap no-export" id="TotalMachine">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                Machine Name
+                                            </th>
+                                            <th>
+                                                Machine Code
+                                            </th>
+                                            <th>Hospital Name</th>
+                                            <th>State</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+ </div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        //barChart();
+        //lineChart();
+
+        //donutChart();
+        $.ajax({
+            type: "POST",
+            url: '/Dashboard/GetRegionMachineReport',
+            data: {},
+            async: false,
+            dataType: "JSON",
+            success: function (data) {
+                areaChart(data);
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+
+            }
+        })
+        TopHospitalList();
+        TopMachineUsed();
+        $(window).resize(function () {
+            //window.barChart.redraw();
+            //window.lineChart.redraw();
+            window.areaChart.redraw();
+            //window.donutChart.redraw();
+        });
+    });
+    function areaChart(data) {
+        window.areaChart = Morris.Area({
+            element: 'area-chart',
+            data: [
+                { y: '' + data[6].Year + '', a: data[6].NorthCount, b: data[6].EastCount, c: data[6].WestCount, d: data[6].SouthCount, e: data[6].CentralCount, f: data[6].NorthEastCount, g: data[6].NorthWestCount },
+                { y: '' + data[5].Year + '', a: data[5].NorthCount, b: data[5].EastCount, c: data[5].WestCount, d: data[5].SouthCount, e: data[5].CentralCount, f: data[5].NorthEastCount, g: data[5].NorthWestCount },
+                { y: '' + data[4].Year + '', a: data[4].NorthCount, b: data[4].EastCount, c: data[4].WestCount, d: data[4].SouthCount, e: data[4].CentralCount, f: data[4].NorthEastCount, g: data[4].NorthWestCount },
+                { y: '' + data[3].Year + '', a: data[3].NorthCount, b: data[3].EastCount, c: data[3].WestCount, d: data[3].SouthCount, e: data[3].CentralCount, f: data[3].NorthEastCount, g: data[3].NorthWestCount },
+                { y: '' + data[2].Year + '', a: data[2].NorthCount, b: data[2].EastCount, c: data[2].WestCount, d: data[2].SouthCount, e: data[2].CentralCount, f: data[2].NorthEastCount, g: data[2].NorthWestCount },
+                { y: '' + data[1].Year + '', a: data[1].NorthCount, b: data[1].EastCount, c: data[1].WestCount, d: data[1].SouthCount, e: data[1].CentralCount, f: data[1].NorthEastCount, g: data[1].NorthWestCount },
+                { y: '' + data[0].Year + '', a: data[0].NorthCount, b: data[0].EastCount, c: data[0].WestCount, d: data[0].SouthCount, e: data[0].CentralCount, f: data[0].NorthEastCount, g: data[0].NorthWestCount }
+            ],
+            xkey: 'y',
+            ykeys: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+            labels: ['North', 'East', 'West', 'South', 'Central', 'North East', 'North West'],
+            lineColors: ['#ff0000', '#0000ff', '#023602', '#721919', '#0a62c1', '#a7540b', '#870587'],
+            lineWidth: '3px',
+            resize: true,
+            redraw: true
+        });
+    }
+    function TopHospitalList() {
+        if ($("#taskDetail").is(":checked")) {
+            var showall = true;
+        }
+        else {
+            var showall = false;
+        }
+        $("#tasktable tbody").empty();
+        $("#tasktable").parents(".card").eq(0).addClass("loader-box")
+        $.ajax({
+            type: "POST",
+            url: '/Dashboard/GeTopHospitalList',
+            data: {},
+            dataType: "JSON",
+            success: function (data) {
+                $(data).each(function (index, row) {
+                    
+                    var newRowContent = "<tr><td>" + row.HospitalName + "</td><td>" + row.Code + "</td><td>" + row.StateName + "</td><td>" + row.TestCount + "</td></tr>";
+                        $("#tasktable tbody").append(newRowContent);
+                    
+                });
+                $("#tasktable").parents(".card").eq(0).removeClass("loader-box")
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+
+            }
+        })
+    }
+    function TopMachineUsed() {
+        if ($("#taskDetail").is(":checked")) {
+            var showall = true;
+        }
+        else {
+            var showall = false;
+        }
+        $("#TotalMachine tbody").empty();
+        $("#TotalMachine").parents(".card").eq(0).addClass("loader-box")
+        $.ajax({
+            type: "POST",
+            url: '/Dashboard/GetTopMachineUsed',
+            data: {},
+            dataType: "JSON",
+            success: function (data) {
+                $(data).each(function (index, row) {
+
+                    var newRowContent = "<tr><td>" + row.MachineName + "</td><td>" + row.MachineNo + "</td><td>" + row.HospitalName + "</td><td>" + row.StateName + "</td></tr>";
+                    $("#TotalMachine tbody").append(newRowContent);
+
+                });
+                $("#TotalMachine").parents(".card").eq(0).removeClass("loader-box")
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+
+            }
+        })
+    }
+</script>
+                        

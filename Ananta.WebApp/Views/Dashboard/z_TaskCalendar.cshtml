@@ -1,0 +1,1127 @@
+﻿@{
+    ViewBag.Title = "z_Task Calendar";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<link href="//cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.min.css" rel="stylesheet" />
+<link href="//cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.print.css" rel="stylesheet" media="print" />
+<script src="//cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
+<style>
+    .popover {
+        max-width: 400px;
+        box-shadow: 0 5px 10px rgba(175,188,206,.6);
+        border: 1px solid rgba(175,188,206,.3);
+        border-radius: 15px 15px 10px 10px;
+    }
+
+    .fc-button-group {
+        background: none
+    }
+
+    .fc-toolbar .fc-state-active, .fc-toolbar .ui-state-active {
+        border-color: #1e88e5 !important;
+        background: #fff;
+        color: #1e88e5 !important;
+    }
+
+    .fc-left .fc-button-group button, .fc-right .fc-button-group button {
+        display: inline-block;
+        padding: 4px 18px;
+        margin-bottom: 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.42857143;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        -ms-touch-action: manipulation;
+        touch-action: manipulation;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        background-image: none;
+        border: 1px solid transparent;
+        border-radius: 25px !important;
+        border-color: #ddd;
+        margin-right: 5px !important;
+        text-transform: capitalize !important;
+        opacity: 1 !important;
+        color: #4b4d4f;
+    }
+
+        .fc-left .fc-button-group button:hover, .fc-right .fc-button-group button:hover {
+            box-shadow: none !important;
+            border: 1px solid #1e88e6 !important;
+            color: #1e88e6 !important;
+            background: #fff !important;
+        }
+
+        .fc-left .fc-button-group button:nth-child(2), .fc-left .fc-button-group button:nth-child(3) {
+            height: 30px;
+            width: 30px;
+            display: flex !important;
+            padding: 0 !important;
+            justify-content: center;
+            padding-top: 8px !important;
+        }
+
+    .fc-state-active, .fc-state-down {
+        box-shadow: none !important;
+        border: 1px solid #1e88e6 !important;
+        color: #1e88e6 !important;
+    }
+
+    .fc-toolbar h2 {
+        color: #424242 !important;
+        font-size: 17px;
+        padding-top: 5px;
+        padding-left: 5px;
+    }
+
+    .fc-view-container th {
+        font-weight: 900 !important;
+        color: #4d4d4d !important;
+        font-size: 12px;
+        text-transform: capitalize !important;
+        border-color: transparent !important;
+        text-align: left !important;
+        padding: 6px 10px !important;
+    }
+
+    .fc-day-top {
+        padding: 6px !important;
+    }
+
+    .fc-unthemed .fc-content, .fc-unthemed .fc-divider, .fc-unthemed .fc-list-heading td, .fc-unthemed .fc-list-view, .fc-unthemed .fc-popover, .fc-unthemed .fc-row, .fc-unthemed tbody, .fc-unthemed td, .fc-unthemed th, .fc-unthemed thead {
+        border-color: #e5e5e5 !important;
+    }
+
+        .fc-unthemed td.fc-today {
+            background: #ececec !important;
+            color: #1e88e5 !important;
+            font-weight: bold !important;
+        }
+
+    .popover.show {
+        opacity: 1 !important;
+    }
+
+    .event-popup {
+        position: fixed;
+        z-index: 9999999999999999;
+        background: #fff;
+        box-shadow: 0px 3px 6px #6f6b6b;
+        border-radius: 5px;
+        border: 1px solid #1e88e5;
+    }
+
+    .fc-day-grid-event,.fc-event {
+        border: none !important;
+    }
+        .fc-day-grid-event .fc-time {
+            background: none !important
+        }
+
+        .fc-day-grid-event {
+           
+            padding: 1px 5px;
+            background: #222f3c;
+            color: #fff;
+            border-radius: 4px;
+            box-shadow: 1px 2px 3px #e1dede;
+            border-left: 4px solid rgba(1,1,1,.25) !important;
+            margin: 0 8px 10px;
+        }
+            .fc-day-grid-event .fc-content {
+                display: flex;
+            }
+            .fc-day-grid-event .fc-content span {
+                display: block;
+            }
+
+                .fc-day-grid-event .fc-content span:nth-child(1) {
+                    font-weight: bold;
+                    font-size: 14px;
+                    padding-left: 0;
+                    text-transform: uppercase;
+                }
+
+                .fc-day-grid-event .fc-content span:nth-child(2) {
+                    font-size: 12px;
+                    padding: 3px 0px 0px;
+                    line-height: 15px;
+                    white-space: nowrap;
+                    width: 158px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+    .fc-event-container {
+        position: relative;
+    }
+
+    .fc-more {
+        position: relative;
+        top: 0;
+        right: 0;
+        background: #e60c0c;
+        height: 31px;
+        width: 32px;
+        display: flex;
+        text-align: center;
+        border-radius: 50%;
+        color: #fff !important;
+        font-size: 12px !important;
+        font-weight: 900;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer !important;
+        margin-left: auto !important;
+        text-decoration: none !important;
+    }
+
+    .fc-today.fc-state-highlight span {
+        color: #fff;
+        font-weight: bold;
+        background: #1e88e5;
+        border-radius: 50%;
+        height: 20px;
+        width: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+    }
+
+    .fc-day-top .fc-day-number {
+        float: left !important
+    }
+
+    .fc table tr > td:first-child {
+        border-right-width: 0;
+    }
+
+    .fc-center {
+        text-align: left !important;
+        display: flex !important;
+    }
+
+    .wraper-loader {
+        position: relative;
+        display: inline-block;
+    }
+
+    .loader-cont {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.7);
+        z-index: 9;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        left: 0;
+        right: 0;
+        user-select: none !important;
+    }
+
+        .loader-cont img {
+            user-select: none !important;
+        }
+
+    .popover-header {
+        background: #516073 !important;
+        margin: 0 !important;
+        color: #fff !important;
+        padding: 13px 10px !important;
+        letter-spacing: .5px;
+        font-size: 13px;
+        text-transform: uppercase;
+        border-radius: 10px 10px 0 0;
+        margin-bottom: 19px !important;
+    }
+
+    .cal-des {
+        font-weight: 400;
+        font-size: 12px;
+        font-family: 'Roboto', sans-serif;
+        padding: 0 9px;
+        word-break: break-word;
+    }
+
+        .cal-des b {
+            display: inline-block;
+            margin-right: 10px;
+            min-width: 80px;
+            font-size: 12px;
+            letter-spacing: .5px
+        }
+
+        .cal-des hr {
+            margin: 20px 0;
+        }
+
+        .cal-des.b-l {
+            margin-bottom: 10px;
+        }
+
+            .cal-des.b-l b {
+                display: block;
+                margin-bottom: 5px;
+            }
+
+    .bs-popover-bottom .tui-full-calendar-popup-arrow-fill {
+        border: 10px solid transparent;
+        border-top: none;
+        border-bottom: 10px solid #516073;
+        left: 0;
+        top: -9px;
+        position: absolute;
+        width: 14px;
+        margin: 0 auto;
+        right: 0;
+    }
+
+    .cal-date {
+        background: #1e88e5;
+        color: #fff;
+        display: inline-block;
+        padding: 0 14px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-family: 'Roboto', sans-serif;
+        margin-top: 11px;
+    }
+
+    .bs-popover-top {
+        margin-bottom: 10px !important;
+    }
+
+    .bs-popover-bottom {
+        margin-top: 10px !important;
+    }
+
+    .bs-popover-top .tui-full-calendar-popup-arrow-fill {
+        border: 10px solid transparent;
+        border-top: none;
+        border-bottom: 10px solid #fff;
+        left: 0;
+        bottom: -10px;
+        position: absolute;
+        width: 14px;
+        margin: 0 auto;
+        transform: rotate(-180deg);
+        right: 0;
+    }
+
+    #contextMenu {
+        position: absolute;
+        display: none;
+        z-index: 2;
+    }
+
+        #contextMenu .dropdown-menu {
+            background: #fff;
+            border: none;
+        }
+
+            #contextMenu .dropdown-menu a:hover {
+                background: #1c4d7d;
+                color: #fff;
+            }
+
+            #contextMenu .dropdown-menu a {
+                color: #1c4d7d
+            }
+
+    select.form-control {
+        -webkit-appearance: textfield;
+        -moz-appearance: textfield;
+        appearance: textfield;
+        cursor: pointer;
+    }
+
+    .form-group div {
+        position: relative;
+    }
+
+    select.form-control + .caret {
+        position: absolute;
+        right: 5px;
+        top: 15px;
+    }
+
+    .color-ddl button {
+        background: no-repeat;
+        border: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        font-size: 14px;
+        border-bottom: 1px solid rgba(165,181,203,.6);
+        height: 36px;
+        padding: 7px 6px 7px 0;
+        color: #5e5959;
+    }
+
+    .color-ddl placeholder {
+        display: flex;
+        align-items: center;
+    }
+
+    .color-ddl .color {
+        display: inline-block;
+        height: 15px;
+        width: 15px;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+
+    .color-ddl .dropdown-menu li {
+        padding: 5px 10px;
+        display: flex;
+        align-items: center;
+        color: #424242;
+        font-size: 13px;
+    }
+
+        .color-ddl .dropdown-menu li:hover {
+            background: #eeeeee;
+            cursor: pointer;
+        }
+
+    .p-reletive {
+        position: relative;
+    }
+
+    .calendar-filter {
+        display: flex;
+        padding: 15px 15px 5px 25px;
+        /*justify-content: center;*/
+        background: #fff;
+        border-bottom: 1px solid #e1e1e1;
+    }
+
+        .calendar-filter > * {
+            margin-right: 15px;
+        }
+
+    .filter-btn .dropdown-toggle {
+        border-bottom: none !important;
+        border-bottom: 1px solid #d7d9db !important;
+        border-top: 1px solid #d7d9db !important;
+        padding: 7px 10px 7px 0 !important;
+        color: #464646;
+    }
+
+        .filter-btn .dropdown-toggle placeholder {
+            margin-right: 10px;
+        }
+
+    .bold-btn {
+        background: none !important;
+        border-top: 1px solid #d7d9db !important;
+        border-bottom: 1px solid #d7d9db !important;
+        padding: 7px 15px 5px 0 !important;
+        color: #464646;
+    }
+    .swal2-modal .swal2-title{
+        margin-bottom:30px;
+    }
+</style>
+<div id="contextMenu" class="dropdown clearfix">
+
+</div>
+<div class="calendar-filter">
+    <div class="dropdown color-ddl filter-btn">
+        <button class="dropdown-toggle bold-btn" data-calendar="true" id="filterTaskPriority" type="button" data-value="" data-color="" data-toggle="dropdown">
+            <b>Filter by &nbsp;&nbsp;&nbsp;</b> <placeholder data-placeholder="Priority">Priority</placeholder>
+            <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu">
+            <li data-value="" data-color=""><span class="color" style="background: #ffffff;box-shadow:0 0 0 1px #000"></span> Clear Filter</li>
+            <li data-value="1" data-color="#9e5fff"><span class="color" style="background: #9e5fff"></span> Low </li>
+            <li data-value="2" data-color="#00a9ff"><span class="color" style="background: #00a9ff"></span> Medium </li>
+            <li data-value="3" data-color="#03bd9e"><span class="color" style="background: #03bd9e"></span> Normal </li>
+            <li data-value="4" data-color="#bbdc00"><span class="color" style="background: #bbdc00"></span> Easy </li>
+            <li data-value="5" data-color="#ffbb3b"><span class="color" style="background: #ffbb3b"></span> High </li>
+            <li data-value="6" data-color="#ff5583"><span class="color" style="background: #ff5583"></span> Critical </li>
+        </ul>
+    </div>
+    <div class="form-group">
+        <div>
+            <select id="filterUserName" placeholder="Select" class="form-control bold-btn filter-change">
+                <option value="0">User Name</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <div>
+            <select id="filterProjectName" placeholder="Select" class="form-control bold-btn filter-change">
+                <option value="0">Project Name</option>
+            </select>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="content-body">
+
+        <div class="row">
+            <div class="card">
+                <div class="card-body">
+
+                    <div class="wraper-loader">
+                        <div class="loader-cont" id="cal-loader">
+                            <img src="~/Theme/img/loader.svg" />
+                        </div>
+                        <div id="calender">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADD EVENT MODAL -->
+
+<div class="modal fade" id="newEventModal" tabindex="-1" role="dialog" aria-labelledby="toolabr_modal">
+    <div class="modal-dialog" role="document" style="max-width:600px">
+        <div class="modal-content">
+            <div class="card m-0">
+                <header class="card-heading p-b-20">
+                    <h2 class="card-title" id="taskHeading">Add Task</h2>
+                    <ul class="card-actions icons right-top">
+
+                        <li>
+                            <a href="javascript:void(0)" onclick='hideModal("#newEventModal")' aria-label="Close">
+                                <i class="zmdi zmdi-close"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </header>
+            </div>
+            <div class="modal-body">
+                <div class="continer">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>User Name:</label>
+                                <div>
+                                    <select id="userName" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Project Name :</label>
+                                <div>
+                                    <select id="projectName" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Task Priority</label>
+                                <div class="dropdown color-ddl">
+                                    <button class="dropdown-toggle" id="taskPriority" type="button" data-value="" data-color="" data-toggle="dropdown">
+                                        <placeholder data-placeholder="Select Priority">Select Priority</placeholder>
+                                        <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li data-value="1" data-color="#9e5fff"><span class="color" style="background: #9e5fff"></span> Low </li>
+                                        <li data-value="2" data-color="#00a9ff"><span class="color" style="background: #00a9ff"></span> Medium </li>
+                                        <li data-value="3" data-color="#03bd9e"><span class="color" style="background: #03bd9e"></span> Normal </li>
+                                        <li data-value="4" data-color="#bbdc00"><span class="color" style="background: #bbdc00"></span> Easy </li>
+                                        <li data-value="5" data-color="#ffbb3b"><span class="color" style="background: #ffbb3b"></span> High </li>
+                                        <li data-value="6" data-color="#ff5583"><span class="color" style="background: #ff5583"></span> Critical </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Task Date</label>
+                                <div class="">
+                                    <input type="text" id="taskStartDate" name="taskStartDate" class="form-control datetime" required="required" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <div class="">
+                                    <input type="text" id="taskTitle" name="taskTitle" class="form-control" maxlength="450" required="required" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <div class="">
+                                    <textarea type="text" id="taskDescription" name="taskDescription" class="form-control" maxlength="450" required="required"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default btn-flat" onclick='hideModal("#newEventModal")'>Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnEventAdd">Add</button>
+                <button type="button" class="btn btn-danger" id="btnDeleteEvent" style="display:none">Delete</button>
+                <button type="button" class="btn btn-primary" id="btnEventUpdate" style="display:none">Update</button>
+            </div>
+        </div>
+        <!-- modal-content -->
+    </div>
+    <!-- modal-dialog -->
+</div>
+<script>
+    var newEvent;
+    var editEvent;
+    var events = [];
+    var calendar;
+    $(document).ready(function () {
+        GenerateCalender();
+        function GenerateCalender() {
+            calendar = $('#calender').fullCalendar({
+                eventRender: function (event, element, view) {
+                    var startTimeEventInfo = moment(event.start).format('HH:mm');
+                    var endTimeEventInfo = moment(event.end).format('HH:mm');
+
+                    let stime = (event.start == null) ? "" : moment(event.start).format('ddd DD MMM YYYY HH:mm a');
+                    let userNme = (event.userName == null) ? "" : event.userName;
+                    let projectNme = (event.projectName == null) ? "" : event.projectName;
+                    let des = (event.description == null) ? "" : event.description;
+                    let poopupBody = '<div class="popoverInfoCalendar"> <div class="tui-full-calendar-popup-arrow-fill"></div>';
+                    if (stime != "") {
+                        poopupBody += '<div class="cal-des"><b>Start Time</b>' + stime + '</div>';
+                    }
+                    if (userNme != "") {
+                        poopupBody += '<div class="cal-des"><b>User Name</b>' + userNme + '</div>';
+                    }
+                    if (projectNme != "") {
+                        poopupBody += '<div class="cal-des"><b>Project Name</b>' + projectNme + '</div>';
+                    }
+                    if (des != "") {
+                        poopupBody += '<div class="cal-des b-l"><hr/><b><i class="zmdi zmdi-comment-text"></i> Description</b>' + des + '</div>';
+                    }
+                    poopupBody += '</div>';
+
+                    element.popover({
+                        title: '<div class=""cal-title">' + event.title + '</div>',
+                        content: poopupBody,
+                        delay: {
+                            show: "0",
+                            hide: "0"
+                        },
+                        trigger: 'hover',
+                        placement: 'top',
+                        html: true,
+                        container: 'body'
+                    });
+
+                    if (event.priorityColor != "") {
+                        element.css('background-color', event.priorityColor);
+                    }
+                    else {
+                        element.css('background-color', "#516073");
+                    }
+
+                    let filter = $("#filterTaskPriority").data("value");
+
+                    let returnFilter = true;
+                    if (filter != event.priorityId) {
+                        returnFilter = false;
+                    }
+                    if (filter == "") {
+                        returnFilter = true;
+                    }
+
+                    let returnProject = true;
+                    if ($("#filterProjectName").val() != event.projectId) {
+                        returnProject = false;
+                    }
+                    if ($("#filterProjectName").val() == 0) {
+                        returnProject = true;
+                    }
+
+                    let returnUserName = true;
+                    if ($("#filterUserName").val() != event.userId) {
+                        returnUserName = false;
+                    }
+                    if ($("#filterUserName").val() == 0) {
+                        returnUserName = true;
+                    }
+
+                    return returnFilter && returnProject && returnUserName;
+
+                },
+                header: {
+                    left: 'today,prev,next,printButton',
+                    center: 'title',
+                    right: 'month,basicWeek,basicDay,agenda'
+                },
+                eventLimit: true,
+                eventLimitText: "",
+                views: {
+                    month: {
+                        columnFormat: 'dddd',
+                        eventLimit: 4
+                    },
+                    agendaWeek: {
+                        columnFormat: 'ddd D/M',
+                        eventLimit: false
+                    },
+                    agendaDay: {
+                        columnFormat: 'dddd',
+                        eventLimit: false
+                    },
+                    listWeek: {
+                        columnFormat: ''
+                    }
+                },
+
+                loading: function (bool) {
+                    if (bool) {
+                        $("#cal-loader").show().css("display", "flex");
+                    }
+                    else {
+                        $("#cal-loader").hide();
+                    }
+                },
+                eventAfterAllRender: function (view) {
+                    if (view.name == "month") {
+                        $(".fc-content").css('height', 'auto');
+                    }
+                },
+                eventLimitClick: function (cellInfo, event) {
+                },
+                eventResize: function (event, delta, revertFunc, jsEvent, ui, view) {
+                    $('.popover.fade.top').remove();
+                },
+                eventDragStart: function (event, jsEvent, ui, view) {
+                    var draggedEventIsAllDay;
+                    draggedEventIsAllDay = event.allDay;
+                },
+                eventDrop: function (event, delta, revertFunc, jsEvent, ui, view) {
+                    $('.popover.fade.top').remove();
+                },
+                unselect: function (jsEvent, view) {
+                },
+                dayClick: function (startDate, jsEvent, view) {
+                },
+                select: function (startDate, endDate, jsEvent, view) {
+
+                    var today = moment();
+                    var startDate;
+                    var endDate;
+
+                    if (view.name == "month") {
+                        startDate.set({ hours: today.hours(), minute: today.minutes() });
+                        startDate = moment(startDate).format('ddd DD MMM YYYY HH:mm');
+                        endDate = moment(endDate).subtract('days', 1);
+                        endDate.set({ hours: today.hours() + 1, minute: today.minutes() });
+                        endDate = moment(endDate).format('ddd DD MMM YYYY HH:mm');
+                    } else {
+                        startDate = moment(startDate).format('ddd DD MMM YYYY HH:mm');
+                        endDate = moment(endDate).format('ddd DD MMM YYYY HH:mm');
+                    }
+
+                    var $contextMenu = $("#contextMenu");
+
+                    var HTMLContent = '<ul class="dropdown-menu dropNewEvent" role="menu" aria-labelledby="dropdownMenu" style="display:block;position:static;margin-bottom:5px;">' +
+                        '<li onclick=\'newEvent("' + startDate + '","' + endDate + '","' + "Task" + '")\'> <a tabindex="-1" href="#">Add New Task on ' + moment(startDate).format("D/M/Y") + '</a></li>' +
+                        '<li><a tabindex="-1" class="contex-close" href="javascript:void(0)">Close</a></li>' +
+                        '</ul>';
+
+                    $(".fc-body").unbind('click');
+                    $(".fc-body").on('click', 'td', function (e) {
+
+                        document.getElementById('contextMenu').innerHTML = (HTMLContent);
+                        $(document).on("click", "#contextMenu a", function () {
+                            $(this).parents("#contextMenu").html('');
+                        })
+                        $contextMenu.addClass("contextOpened show");
+                        $contextMenu.css({
+                            display: "block",
+                            left: e.pageX - 50,
+                            top: e.pageY
+                        });
+                        return false;
+
+                    });
+
+                    $contextMenu.on("click", "a", function (e) {
+                        e.preventDefault();
+                        $contextMenu.removeClass("contextOpened");
+                        $contextMenu.hide();
+                    });
+
+                    $('body').on('click', function () {
+                        $contextMenu.hide();
+                        $contextMenu.removeClass("contextOpened");
+                    });
+
+                    //newEvent(startDate, endDate);
+
+                },
+                eventClick: function (event, jsEvent, view) {
+                    editEvent(event);
+                },
+                locale: 'en-GB',
+                timezone: "local",
+                selectable: true,
+                weekNumberCalculation: "ISO",
+                eventLimit: true,
+                eventLimitClick: 'week',
+                defaultDate: new Date(),
+                timeFormat: 'h(:mm)a',
+                weekends: true,
+                nowIndicator: true,
+                dayPopoverFormat: 'dddd DD/MM',
+                //events: "/Dashboard/GetcalendarEvent/",
+                events: [
+                    {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/15 03:05"),
+                        end: null,
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#9e5fff",
+                        priorityId: 1,
+                    },
+                    {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/15 03:05"),
+                        end: null,
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: null,
+                        priorityId: null,
+
+                    },
+                    {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/15 03:05"),
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#ff5583",
+                        priorityId: 6,
+                    }, {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/16 10:05"),
+                        end: null,
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#00a9ff",
+                        priorityId: 2,
+                    }, {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/18 13:05"),
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#ff5583",
+                        priorityId: 6,
+                    }, {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/14 03:05"),
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#bbdc00",
+                        priorityId: 4,
+                    }, {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/05/10 16:05"),
+                        end: null,
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#bbdc00",
+                        priorityId: 4,
+                    }, {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/14 03:05"),
+                        end: null,
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#ffbb3b",
+                        priorityId: 5,
+                    }, {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/8 03:05"),
+                        end: null,
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#03bd9e",
+                        priorityId: 3,
+                    }, {
+                        title: "Meeting With Google",
+                        description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.It has survived not only five centuries",
+                        start: moment("2020/07/11 03:05"),
+                        end: null,
+                        userName: 'Arun Kumar',
+                        userId: 8,
+                        projectName: "CRM",
+                        projectId: 43,
+                        priorityColor: "#03bd9e",
+                        priorityId: 3,
+                    }
+
+                ]
+            });
+            newEvent = function (start, end, eventType) {
+                $("#taskHeading").text("Add Task");
+                $("#taskTitle").val("");
+                $("#taskDescription").val("");
+                $("#taskStartDate").val(moment(start).format('YYYY/MM/DD h:mm'));
+                $("#userName").val("");
+                $("#projectName").val("");
+                updateColorddl(true, "#taskPriority");
+                $("#btnEventAdd").show();
+                $("#btnEventUpdate").hide();
+                $("#btnDeleteEvent").hide();
+                showModal("#newEventModal");
+                $('#btnEventAdd').unbind();
+                $('#btnEventAdd').on('click', function () {
+                    var eventData = {
+                        title: $("#taskTitle").val(),
+                        description: $("#taskDescription").val(),
+                        start: moment($("#taskStartDate").val()),
+                        end: null,
+                        userName: $("#userName option").eq($("#userName")[0].selectedIndex).text(),
+                        projectName: $("#projectName option").eq($("#projectName")[0].selectedIndex).text(),
+                        priorityColor: $("#taskPriority").data("color"),
+                        userId: $("#userName").val(),
+                        projectId: $("#projectName").val(),
+                        priorityColor: $("#taskPriority").data("color"),
+                        priorityId: $("#taskPriority").data("value"),
+                    };
+
+                    if ($.trim($("#taskTitle").val()) == "" || $.trim($("#taskDescription").val()) == "" || $.trim($("#taskStartDate").val()) == "" || $.trim($("#userName").val()) == 0) {
+                        //toastr.error("Title, Description, Task Date and User Name are mandatory");
+                        return false;
+                    }
+
+
+                    $("#calender").fullCalendar('renderEvent', eventData);
+                    $("#taskTitle").val();
+                    $("#taskDescription").val();
+                    $("#taskStartDate").val();
+                    $("#projectName").val();
+                    updateColorddl(true, "#taskPriority");
+
+                    $(".contex-close").eq(0).click();
+                    hideModal("#newEventModal");
+                })
+            }
+            editEvent = function (event, element, view) {
+                setTimeout(function () {
+                    $(".contex-close").eq(0).click();
+                }, 500)
+
+                $('.popover.fade.top').remove();
+                $(element).popover("hide");
+
+                
+
+                $("#taskTitle").val(event.title);
+                $("#taskDescription").val(event.description);
+                $("#taskStartDate").val(moment(event.start).format('YYYY/MM/DD h:mm'));
+                $("#userName").val(event.userId);
+                $("#projectName").val(event.projectId);
+                $("#taskPriority").data("value", event.priorityId == null ? "":event.priorityId);
+                $("#taskPriority").data("color", event.priorityColor == null ? "" : event.priorityColor);
+                $("#taskHeading").text("Edit Task");
+                updateColorddl(false, "#taskPriority");
+                $("#btnEventAdd").hide()
+                $("#btnEventUpdate").show();
+                $("#btnDeleteEvent").show();
+                showModal("#newEventModal");
+                $('#btnEventUpdate').unbind();
+                $('#btnEventUpdate').on('click', function () {
+
+                    if ($.trim($("#taskTitle").val()) == "" || $.trim($("#taskDescription").val()) == "" || $.trim($("#taskStartDate").val()) == "" || $.trim($("#userName").val()) == 0) {
+                        //toastr.error("Title, Description, Task Date and User Name are mandatory");
+                        return false;
+                    }
+
+                    event.title = $("#taskTitle").val();
+                    event.description = $("#taskDescription").val();
+                    event.start = moment($("#taskStartDate").val());
+                    event.end = null;
+                    event.userName = $("#userName option").eq($("#userName")[0].selectedIndex).text();
+                    event.projectName = $("#projectName option").eq($("#projectName")[0].selectedIndex).text();
+                    event.priorityColor = $("#taskPriority").data("color");
+                    event.userId = $("#userName").val();
+                    event.projectId = $("#projectName").val();
+                    event.priorityColor = $("#taskPriority").data("color");
+                    event.priorityId = $("#taskPriority").data("value");
+
+
+                    $("#calender").fullCalendar('updateEvent', event);
+                    hideModal("#newEventModal");
+                })
+                $('#btnDeleteEvent').unbind();
+                $('#btnDeleteEvent').on('click', function () {
+                    swal({
+                        title: "Are you sure to Delete This Task?",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonColor: "#DD6B55",
+                        confirmButtonText: "Yes, do it!",
+                        cancelButtonText: "No, cancel please!",
+                        closeOnConfirm: false,
+                        closeOnCancel: false
+                    }).then(function () {
+                        if (event._id.includes("_fc")) {
+                            $("#calender").fullCalendar('removeEvents', [event._id]);
+                        } else {
+                            $("#calender").fullCalendar('removeEvents', [event._id]);
+                        }
+                        hideModal("#newEventModal");
+                        swal('Task has been deleted!','','success');
+                    })
+                });
+            }
+        }
+        fillTaskDDL();
+    });
+
+    $(document).on("click", ".color-ddl .dropdown-menu li", function () {
+        if ($(this).data("value") != "") {
+            $(this).parents(".color-ddl").removeClass("open show");
+            $(this).parents(".dropdown-menu").removeClass("show");
+            $(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("value", $(this).data("value"));
+            $(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("color", $(this).data("color"));
+            $(this).parents(".color-ddl").find(".dropdown-toggle placeholder").eq(0).html($(this).html());
+        }
+        else {
+            let $this = $(this).parents(".color-ddl").eq(0);
+            let plc = $($this).find(".dropdown-toggle placeholder").eq(0);
+            $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+            $(plc).html($(plc).data("placeholder"));
+        }
+        if ($(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("calendar") != "") {
+            $(this).parents(".color-ddl").removeClass("open show");
+            $(this).parents(".dropdown-menu").removeClass("show");
+            $('#calender').fullCalendar('rerenderEvents');
+        }
+    })
+    function updateColorddl(reset, elm) {
+        let $this = $(elm).parents(".color-ddl").eq(0);
+        if ($($this).find(".dropdown-toggle").eq(0).data("value") != "") {
+            let ddlVal = $($this).find(".dropdown-toggle").eq(0).data("value");
+            let color = $($this).find(".dropdown-menu li[data-value='" + ddlVal + "']").eq(0).html();
+            $($this).find(".dropdown-toggle placeholder").eq(0).html(color != "" ? color : "");
+        }
+        else {
+            let plc = $($this).find(".dropdown-toggle placeholder").eq(0);
+            $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+            $(plc).html($(plc).data("placeholder"));
+        }
+        if (reset) {
+            let plc2 = $($this).find(".dropdown-toggle placeholder").eq(0);
+            $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+            $(plc2).html($(plc2).data("placeholder"));
+        }
+
+    }
+    $(document).ready(function () {
+        $("select.form-control").each(function () {
+            $('<span class="caret"></span>').insertAfter(this)
+        })
+        $(".filter-change").on("change", function () {
+            $('#calender').fullCalendar('rerenderEvents');
+        })
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": true,
+            "positionClass": "toast-top-center",
+            "preventDuplicates": true,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    })
+    function fillTaskDDL() {
+
+        $('#projectName').html("");
+        $('#userName').html("");
+        $('#projectName').append("<option value='0' selected>Select</option>");
+        $('#userName').append("<option value='0' selected>Select</option>");
+
+        $('#filterProjectName').html("");
+        $('#filterUserName').html("");
+        $('#filterProjectName').append("<option value='0' selected>Select Project</option>");
+        $('#filterUserName').append("<option value='0' selected>Select Uesr</option>");
+
+        $.ajax({
+            type: "POST",
+            url: '/Getdata/Project',
+            data: "",
+            dataType: "JSON",
+            success: function (data) {
+                $(data.Name).each(function (index, row) {
+                    $('#projectName').append("<option value='" + data.ID[index] + "'>" + data.Name[index] + "</option>")
+                    $('#filterProjectName').append("<option value='" + data.ID[index] + "'>" + data.Name[index] + "</option>")
+                });
+                $(data.userName).each(function (index, row) {
+                    $('#userName').append("<option value='" + data.userID[index] + "'>" + data.userName[index] + "</option>")
+                    $('#filterUserName').append("<option value='" + data.userID[index] + "'>" + data.userName[index] + "</option>")
+                });
+                $('#projectName')[0].selectedIndex = 0;
+                $('#userName')[0].selectedIndex = 0;
+            },
+            error: function () {
+            }
+        })
+    }
+</script>
+
+

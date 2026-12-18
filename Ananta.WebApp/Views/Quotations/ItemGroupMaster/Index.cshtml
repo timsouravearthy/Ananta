@@ -1,0 +1,107 @@
+﻿@model IEnumerable<Ananta.Models.GetItemGroupMaster_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Item Groups";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<script src="~/Scripts/Custom/AllAddModelShowEntireProject.js"></script>
+<div class="container-fluid">
+    <div class="text-right">
+        
+    </div>
+    <div class="container-fluid">
+        <div class="card mt-0">
+            <div class="card-body">
+                <div class="rb-table">
+                    <div class="tools" style="display:flex">                       
+                        <div class="extools">
+                            <a href="javascript:void(0)" data-toggle="modal" onclick="ShowCreateitemgroupModal()" class="btn bg-green mr-b-10">Add New</a>
+                        </div>
+                        <div class="searchtools"></div>
+                        <div class="pagination"></div>
+                    </div>
+                    <table data-dishide="3" class="table @PageAccess.HasExportAccess("itemgroupmaster/export") striped dt-none">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Group Name
+                                </th>
+                                <th>
+                                    No. Of Property
+                                </th>
+                                <th>
+                                    Sort No.
+                                </th>
+                                <th class="noExport">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ItemGroup)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Propertycount)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.SortNo)
+                                    </td>
+                                    <td>
+                                        <a href="/ItemGroupMaster/Edit/@item.ID" title="Edit Group Item"><i class='fas fa-edit'></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="modal fade" id="CreateitemgroupModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Add Item Group
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form action="/ItemGroupMaster/Create" method="post">
+                <div class="modal-body">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label>
+                                Item Group
+                            </label>
+                            <div class="">
+                                @Html.Editor("itemgroup", new { htmlAttributes = new { @class = "text-box form-control", @required = "required", @maxlength = "250" } })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-cy btn">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@{
+    string data1 = (TempData["Create"] == null) ? "0" : TempData["Create"].ToString();
+}
+<script>
+    $(document).ready(function () {
+        try {
+           
+            if (@data1 == 1) {
+                toastr.success("Item Group Created Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

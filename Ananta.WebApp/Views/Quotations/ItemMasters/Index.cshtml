@@ -1,0 +1,199 @@
+﻿@model IEnumerable<Ananta.Models.ItemMaster>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Items";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<style>
+    .notify_confirm[notify] {
+        width: 500px;
+    }
+
+    .file-drop-area {
+        position: relative;
+        display: -webkit-box;
+        display: flex;
+        -webkit-box-align: center;
+        align-items: center;
+        width: 450px;
+        max-width: 100%;
+        padding: 25px;
+        border: 1px dashed rgba(1, 1, 1, 0.4);
+        border-radius: 3px;
+        -webkit-transition: 0.2s;
+        transition: 0.2s;
+        margin: 0 auto 20px;
+    }
+
+        .file-drop-area.is-active {
+            background-color: rgba(1, 1, 1, 0.05);
+        }
+
+    .fake-btn {
+        flex-shrink: 0;
+        background-color: rgba(1, 1, 1, 0.04);
+        border: 1px solid rgba(1, 1, 1, 0.1);
+        border-radius: 3px;
+        padding: 8px 15px;
+        margin-right: 10px;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+
+    .file-msg {
+        font-size: small;
+        font-weight: 300;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .file-input {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        cursor: pointer;
+        opacity: 0;
+    }
+
+        .file-input:focus {
+            outline: none;
+        }
+
+    .footerborder {
+        border-top: 1px solid #eaeaea;
+    }
+</style>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a href="/ItemMasters/create/" data-toggle="modal" class="btn bg-green mr-b-10">Add New</a>
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table data-dishide="3" class="table @PageAccess.HasImportAccess("itemmasters/importitem") @PageAccess.HasExportAccess("itemmasters/export") striped dt-none">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Item)
+                            </th>
+                            <th>
+                                Group Name
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Price)
+                            </th>
+                            <th>
+                                Price Validty
+                            </th>
+
+                            <th class="noExport  disable-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Item)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ItemGroupMaster.ItemGroup)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Price)
+                                </td>
+                                <td>
+                                    @if (item.Pricedate != null && item.Pricedate != DateTime.MinValue)
+                                    {
+                                        string date = item.Pricedate.Value.ToString("dd/MM/yyyy");
+                                        @Html.DisplayFor(modelItem => date);
+                                    }
+                                </td>
+                                <td>
+                                    <a href="/ItemMasters/Edit/@item.ID" title="Edit Item Master">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="/ItemMasters/CloneItem/?itemid=@item.ID" title="Clone Item">
+                                        <i class="fas fa-clone"></i>
+                                    </a>
+                                    <a href="/ItemMasters/Delete/@item.ID" class="@PageAccess.HasAccess("itemmasters/delete")" title="Delete Item Master" onclick="Notify.confirm({ 'title': 'All the data associated with this item - @item.Item will be deleted from the system. This action CANNOT be UNDONE.Are You Sure?', 'href': this.href });"><i class='fas fa-trash'></i></a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@*ImportitemModel*@
+<div class="modal fade" id="importitemmodal" tabindex="-1" role="dialog" aria-labelledby="importitemmodalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document" style="max-width: 500px;">
+        <div class="modal-content">
+            @using (Html.BeginForm("ImportItem", "ItemMasters", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <div class="modal-header">
+                    <h5 class="modal-title" id="importitemmodalLabel" style="height:39px; display:flex;align-items:center;justify-content:space-between">
+                        Import Items
+                        <a href="~/uploads/Samples/CRM_Item_Upload_Format.xlsx" class="btn btn-white" style="height:40px;width:170px;"><i class="zmdi zmdi-download"></i><span style="color:grey">Sample Excel</span></a>
+                    </h5>
+                    @*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>*@
+                </div>
+                <div class="modal-body">
+                    <div class="file-drop-area">
+                        <span class="fake-btn">Choose files</span>
+                        <span class="file-msg">or drag and drop .xlsx file here</span>
+                        @Html.TextBox("leadFile", "", new { type = "file", @class = "file-input", @name = "File", @accept = ".xlsx", @id = "assetFile" })
+                    </div>
+                    <span id="lblmsg" style="display: block;text-align: center;color: #d31111">Please Select Excel File.</span>
+                </div>
+                <div class="modal-footer footerborder">
+                    <button type="button" class="btn btn-danger" onclick='hideModal("#importitemmodal")'>Cancel</button>
+                    <Input type="submit" class="btn btn-primary abcx" id="uploadLead" value="Upload" />
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script>
+    function importitem() {
+        showModal("#importitemmodal");
+    }
+</script>
+
+@{
+    string data2 = (TempData["Delete"] == null) ? "0" : TempData["Delete"].ToString();
+    string data1 = (TempData["Create"] == null) ? "0" : TempData["Create"].ToString();
+    string data3 = (TempData["Update"] == null) ? "0" : TempData["Update"].ToString();
+    string data4 = (TempData["Error1"] == null) ? "0" : TempData["Error1"].ToString();
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Item Deleted Successfully ");
+            }
+            if (@data1 == 1) {
+                toastr.success("Item Created Successfully ");
+            }
+            if (@data3 == 1) {
+                toastr.success("Item Updated Successfully ");
+            }
+            if (@data4 == 1) {
+                Notify.alert("Please Select Excel File For Import");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

@@ -1,0 +1,87 @@
+﻿@model IEnumerable<Ananta.Models.TestReportList_WebApp_Result>
+@using Anantaa.Utils
+<style>
+    .view-icon {
+        width: 23px;
+    }
+
+    .download {
+        font-size: 22px;
+    }
+</style>
+<div class="rb-table">
+    <div class="tools" style="display:flex">
+        <div class="extools">
+        </div>
+        <div class="searchtools"></div>
+        <div class="pagination"></div>
+    </div>
+    <table @*data-hide="8,9,10,11"*@ data-dishide="7" class="table striped dt-none">
+        <thead>
+            <tr>
+                <th>UHID</th>
+                <th>Patient ID</th>
+                <th>Patient Name</th>
+                <th>Test Code</th>
+                <th>Gender</th>
+                <th>DOB</th>
+                <th>Test Type</th>
+                <th>Teat Date</th>
+                <th>Teat Time</th>
+                <th>Hostipal</th>
+                <th>Machine</th>
+                <th>Excel</th>
+                <th>Report</th>
+                <th>Created By</th>
+                <th>Created No</th>
+                @*<th>Active</th>
+                    <th class="noExport disable-sort">
+                        Actions
+                    </th>*@
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.UHID</td>
+                    <td>@item.PatientID</td>
+                    <td>
+                        @item.PatientName
+                    </td>
+                    <td>
+                        @item.TestCode
+                    </td>
+                    <td>
+                        @item.Gender
+                    </td>
+                    <td>
+                        @item.DOB
+                        @*.Value.ToString("dd/MM/yyyy")*@
+                    </td>
+                    <td>@item.TestType</td>
+                    <td>@item.TestDate.Value.ToString("dd/MM/yyyy")</td>
+                    <td>@item.TestDate.Value.ToString("h:mm tt")</td>
+                    <td>@item.Hospital</td>
+                    <td>@item.MachineName</td>
+                    <td>
+
+                        @if (item.ExcelPath != "")
+                        {
+                            <a href="#" class="download" onclick="DownloadExcel(this)" data="@Anantaa.Utils.DropDownList.GetURL()uploads/Excel/@item.ExcelPath"><i class="mdi mdi-download"></i></a>
+                        }
+                    </td>
+                    <td>
+                        @if (item.ReportPath != "")
+                        {
+                            <a href="@Anantaa.Utils.DropDownList.GetURL()uploads/Report/@item.ReportPath" target="_blank"><img class="view-icon" src="~/Images/View-Icon.png" /></a>
+                        }
+                    </td>
+                    <td>@item.CreatedName</td>
+                    <td>@item.CreatedOn.Value.ToString("dd/MM/yyyy h:mm tt")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

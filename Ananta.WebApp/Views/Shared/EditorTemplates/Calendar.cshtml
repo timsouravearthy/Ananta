@@ -1,0 +1,411 @@
+﻿@model Ananta.Models.Calendar
+@using Ananta.Models;
+@using Anantaa.Utils.Classes;
+@{
+    AnantaEntities db = new AnantaEntities();
+    int clientID = CurrentUser.ClientID;
+    var systemuser = db.SystemUsers.Where(m => m.ID == clientID).OrderBy(m=>m.Name).Distinct().ToList();
+    var project=db.GetAllProject(clientID,null).OrderBy(m=>m.ProjectName).Distinct().ToList();
+}
+<link href="//cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.min.css" rel="stylesheet" />
+<link href="//cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.4.0/fullcalendar.print.css" rel="stylesheet" media="print" />
+<script src="//cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
+<script src="/Scripts/Custom/Add_Task_from_anywhere.js"></script>
+<link href="/Scripts/Custom/addtaskstyle.css" rel="stylesheet" />
+<div id="contextMenu" class="dropdown clearfix"></div>
+<div class="calendar-filter">
+    <div class="dropdown color-ddl filter-btn">
+        <button class="dropdown-toggle bold-btn" data-calendar="true" id="filterTaskPriority" type="button" data-value="" data-color="" data-toggle="dropdown">
+            <b>Filter by &nbsp;&nbsp;&nbsp;</b> <placeholder data-placeholder="Priority">Priority</placeholder>
+            <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu">
+            <li data-value="" data-color=""><span class="color" style="background: #ffffff;box-shadow:0 0 0 1px #000"></span> Clear Filter</li>
+            
+                <li data-value="" data-color="blue"><span class="color" style="background: red"></span>item.Priority </li>
+            
+        </ul>
+    </div>
+    <div class="form-group">
+        <div>
+            <select id="filterUserName" placeholder="Select" class="form-control bold-btn filter-change">
+                <option value="0">Select</option>
+                @foreach (var item in systemuser)
+                {
+                    <option value="@item.ID">@item.Name</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <div>
+            <select id="filterProjectName" placeholder="Select" class="form-control bold-btn filter-change">
+                <option value="0">Select</option>                
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <div>
+            <label>Show Closed Tasks</label>
+            <input type="checkbox" id="showCloseTask" name="showCloseTask" />
+        </div>
+    </div>
+    </div>
+<div class="container-fluid">
+    <div class="content-body">
+
+        <div class="row">
+            <div class="">
+                <div class="card-body">
+                    <div id="calender">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADD EVENT MODAL -->
+
+<script>
+    var did = 0;
+    var newEvent;
+    var editEvent;
+    var events = [];
+    var calendar;
+    $(document).ready(function () {
+        GenerateCalender();
+        function GenerateCalender() {
+
+            let calenderSetting = {
+                eventRender: function (event, element, view) {
+                    var startTimeEventInfo = moment(event.start).format('HH:mm');
+                    var endTimeEventInfo = moment(event.end).format('HH:mm');
+
+                    let stime = (event.start == null) ? "" : moment(event.start).format('ddd DD MMM YYYY HH:mm a');
+                    let userNme = (event.userName == null) ? "" : event.userName;
+                    let projectNme = (event.projectName == null) ? "" : event.projectName;
+                    let des = (event.description == null) ? "" : event.description;
+                    let poopupBody = '<div class="popoverInfoCalendar"> <div class="tui-full-calendar-popup-arrow-fill"></div>';
+                    if (stime != "") {
+                        poopupBody += '<div class="cal-des"><b>Time</b>' + stime + '</div>';
+                    }
+                    if (userNme != "") {
+                        poopupBody += '<div class="cal-des"><b>User Name</b>' + userNme + '</div>';
+                    }
+                    if (projectNme != "") {
+                        poopupBody += '<div class="cal-des"><b>Project Name</b>' + projectNme + '</div>';
+                    }
+                    if (des != "") {
+                        poopupBody += '<div class="cal-des b-l"><hr/><b><i class="zmdi zmdi-comment-text"></i> Description</b>' + des + '</div>';
+                    }
+                    poopupBody += '</div>';
+
+                    element.popover({
+                        title: '<div class="cal-title" style="background:' + event.priorityColor+'" >' + event.title + '</div>',
+                        content: poopupBody,
+                        delay: {
+                            show: "0",
+                            hide: "0"
+                        },
+                        trigger: 'hover',
+                        placement: 'top',
+                        html: true,
+                        container: 'body'
+                    });
+                    
+                    if (event.priorityColor != "" && event.priorityColor!=null) {
+                        element.css('background', event.priorityColor);
+                    }
+                    else {
+                        element.css('background', "#222f3c");
+                    }
+
+                    let filter = $("#filterTaskPriority").data("value");
+
+                    let returnFilter = true;
+                    if (filter != event.priorityId) {
+                        returnFilter = false;
+                    }
+                    if (filter == "") {
+                        returnFilter = true;
+                    }
+
+                    let returnProject = true;
+                    if ($("#filterProjectName").val() != event.projectId) {
+                        returnProject = false;
+                    }
+                    if ($("#filterProjectName").val() == 0) {
+                        returnProject = true;
+                    }
+
+                    let returnUserName = true;
+                    if ($("#filterUserName").val() != event.userId) {
+                        returnUserName = false;
+                    }
+                    if ($("#filterUserName").val() == 0) {
+                        returnUserName = true;
+                    }
+
+                    let Isclosed = true;
+                    if ($("#showCloseTask").prop("checked") != event.Isclosed) {
+                        Isclosed = false;
+                    }
+
+                    if ($("#showCloseTask").prop("checked") ==true) {
+                        Isclosed = true;
+                    }
+
+                    return returnFilter && returnProject && returnUserName && Isclosed;
+
+                },
+                eventAfterAllRender: function (view) {
+                    if (view.name == "month") {
+                        $(".fc-content").css('height', 'auto');
+                    } 
+                },
+
+                loading: function (bool) {
+
+                    if (bool) {
+                        $("#calender").parents(".card").eq(0).addClass("loader-box");
+                    }
+                    else {
+                        $("#calender").parents(".card").eq(0).removeClass("loader-box");
+                    }
+                },
+                unselect: function (jsEvent, view) {
+                },
+                eventClick: function () {
+                },
+                eventClick: function (event, jsEvent, view) {
+                    editEvent(event);
+                },
+                eventLimit: true,
+                eventLimitText: "",
+                locale: 'en-GB',
+                timezone: "local",
+                selectable: true,
+                weekNumberCalculation: "ISO",
+                eventLimit: true,
+                eventLimitClick: 'week',
+                defaultDate: new Date(),
+                timeFormat: 'h(:mm)a',
+                weekends: true,
+                nowIndicator: true,
+                dayPopoverFormat: 'dddd DD/MM',
+                events: function(start, end, timezone, callback) {
+                    var taskStartDate = new moment(start).format('YYYY-MM-DD');
+                    var taskEndDate = new moment(end).format('YYYY-MM-DD');
+                    if ($("#showcal").is(":checked")) {
+                        showallcalendartask = true;
+                    }
+                    if ($("#showcal").is(":unchecked")) {
+                        showallcalendartask = false;
+                    }
+                    else {
+                        showallcalendartask =true;
+                    }
+                    $.ajax({
+                        type: "POST",
+                        url: '/Calendar/Events',
+                        data: { "taskStartDate": taskStartDate, "taskEndDate": taskEndDate, showallcalendartask: showallcalendartask},
+                        dataType: "JSON",
+                        success: function (doc) {
+                            //console.log(doc);
+                            var events = [];
+                            if (!!doc) {
+                                $.map(doc, function (r) {
+                                    events.push(r);
+                                });
+                            }
+                            callback(events);
+                        },
+                        error: function (xhr, ajaxOptions, thrownError) {
+
+                        }
+                    });
+                },
+
+                select: function (startDate, endDate, jsEvent, view) {
+
+                    var today = moment();
+                    var startDate;
+                    var endDate;
+
+                    if (view.name == "month") {
+                        startDate.set({ hours: today.hours(), minute: today.minutes() });
+                        startDate = moment(startDate).format('ddd DD MMM YYYY HH:mm');
+                        endDate = moment(endDate).subtract('days', 1);
+                        endDate.set({ hours: today.hours() + 1, minute: today.minutes() });
+                        endDate = moment(endDate).format('ddd DD MMM YYYY HH:mm');
+                    } else {
+                        startDate = moment(startDate).format('ddd DD MMM YYYY HH:mm');
+                        endDate = moment(endDate).format('ddd DD MMM YYYY HH:mm');
+                    }
+
+                    var $contextMenu = $("#contextMenu");
+
+                    var HTMLContent = '<ul class="dropdown-menu dropNewEvent" role="menu" aria-labelledby="dropdownMenu" style="display:block;position:static;margin-bottom:5px;">' +
+                        '<li onclick=\'newEvent("' + startDate + '","' + endDate + '","' + "Task" + '")\'> <a tabindex="-1" href="#">Add New Task on ' + moment(startDate).format("D/M/Y") + '</a></li>' +
+                        '<li><a tabindex="-1" class="contex-close" href="javascript:void(0)">Close</a></li>' +
+                        '</ul>';
+
+                    $(".fc-body").unbind('click');
+                    $(".fc-body").on('click', 'td', function (e) {
+
+                        document.getElementById('contextMenu').innerHTML = (HTMLContent);
+                        $(document).on("click", "#contextMenu a", function () {
+                            $(this).parents("#contextMenu").html('');
+                        })
+                        $contextMenu.addClass("contextOpened show");
+                        let leftX = e.pageX - 80;
+                        let topY = e.pageY - 80;
+                        if (!$("body").hasClass("app_sidebar-menu-collapsed")) {
+                            leftX -= 180;
+                            topY += 20;
+                        }
+                        $contextMenu.css({
+                            display: "block",
+                            left: leftX,
+                            top: topY
+                        });
+                        return false;
+
+                    });
+
+                    $contextMenu.on("click", "a", function (e) {
+                        e.preventDefault();
+                        $contextMenu.removeClass("contextOpened");
+                        $contextMenu.hide();
+                    });
+
+                    $('body').on('click', function () {
+                        $contextMenu.hide();
+                        $contextMenu.removeClass("contextOpened");
+                    });
+
+                    
+                },
+
+            };
+            let calenderSettings = { ...calenderSetting, ...calSetting }
+            calendar = $('#calender').fullCalendar(calenderSettings);
+            newEvent = function (start, end, eventType) {
+                $("#taskHeading").text("Add Task");
+                $("#taskTitle").val("");
+                $("#taskDescription").val("");
+                $("#taskStartDate").val(moment(start).format('DD/MM/YYYY HH:mm'));
+                $("#userName").val("");
+                $("#projectName").val("");
+                updateColorddl(true, "#taskPriority");
+                $("#btnEventAdd").show();
+                $("#btnEventUpdate").hide();
+                $("#btnDeleteEvent").hide();
+                ShowAddTaskModal();               
+                $('#btnEventAdd').unbind();
+                $('#btnEventAdd').on('click', function () {
+                    var eventData = {
+                        title: $("#taskTitle").val(),
+                        description: $("#taskDescription").val(),
+                        start: moment($("#taskStartDate").val()),
+                        end: null,
+                        userName: $("#Userid option").eq($("#Userid")[0].selectedIndex).text(),
+                        projectName: $("#Projctid").val(),
+                        priorityColor: $("#taskPriority").data("color"),
+                        userId: $("#Userid").val(),
+                        projectId: $("#Projct").val(),
+                        priorityColor: $("#taskPriority").data("color"),
+                        priorityId: $("#taskPriority").data("value"),
+                        Isclosed: false,
+                    };
+                  
+                    if ($.trim($("#taskTitle").val()) == "" || $.trim($("#taskDescription").val()) == "" || $.trim($("#taskStartDate").val()) == "" || $.trim($("#Userid").val()) == 0) {
+                        //toastr.error("Title, Description, Task Date and User Name are mandatory");
+                        return false;
+                    }
+                    
+                    $("#calender").fullCalendar('refetchEvents');
+                    $("#taskTitle").val();
+                    $("#taskDescription").val();
+                    $("#taskStartDate").val();
+                    $("#projectName").val();
+                    updateColorddl(true, "#taskPriority");
+
+                    $(".contex-close").eq(0).click();
+                    hideModal("#addtaskmodal");
+                })
+            }          
+        }
+        
+    });
+
+    $(document).on("click", ".color-ddl .dropdown-menu li", function () {
+        if ($(this).data("value") != "") {
+            $(this).parents(".color-ddl").removeClass("open show");
+            $(this).parents(".dropdown-menu").removeClass("show");
+            $(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("value", $(this).data("value"));
+            $(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("color", $(this).data("color"));
+            $(this).parents(".color-ddl").find(".dropdown-toggle placeholder").eq(0).html($(this).html());
+        }
+        else {
+            let $this = $(this).parents(".color-ddl").eq(0);
+            let plc = $($this).find(".dropdown-toggle placeholder").eq(0);
+            $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+            $(plc).html($(plc).data("placeholder"));
+        }
+        if ($(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("calendar") != "") {
+            $(this).parents(".color-ddl").removeClass("open show");
+            $(this).parents(".dropdown-menu").removeClass("show");
+            $('#calender').fullCalendar('rerenderEvents');
+        }
+    })
+    function updateColorddl(reset, elm) {
+        let $this = $(elm).parents(".color-ddl").eq(0);
+        if ($($this).find(".dropdown-toggle").eq(0).data("value") != "") {
+            let ddlVal = $($this).find(".dropdown-toggle").eq(0).data("value");
+            let color = $($this).find(".dropdown-menu li[data-value='" + ddlVal + "']").eq(0).html();
+            $($this).find(".dropdown-toggle placeholder").eq(0).html(color != "" ? color : "");
+        }
+        else {
+            let plc = $($this).find(".dropdown-toggle placeholder").eq(0);
+            $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+            $(plc).html($(plc).data("placeholder"));
+        }
+        if (reset) {
+            let plc2 = $($this).find(".dropdown-toggle placeholder").eq(0);
+            $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+            $(plc2).html($(plc2).data("placeholder"));
+        }
+
+    }
+    $(document).ready(function () {
+        $("select.form-control.no").each(function () {
+            $('<span class="caret"></span>').insertAfter(this)
+        })
+        
+        $(".filter-change,#showCloseTask").on("change", function () {
+            $('#calender').fullCalendar('rerenderEvents');
+        })
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": true,
+            "positionClass": "toast-top-center",
+            "preventDuplicates": true,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    })
+    
+</script>
+

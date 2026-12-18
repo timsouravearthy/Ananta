@@ -1,0 +1,16 @@
+﻿@model IEnumerable<Ananta.Models.GetAuditTrail_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Activity";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+ }
+@*<script src="~/Scripts/template/datatables-demo.js"></script>*@
+@*<link href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" />
+  <link href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.dataTables.min.css" rel="stylesheet" />*@
+<link href="~/Scripts/Togglekeydashboarddesign.css" rel="stylesheet" />
+
+<div id="activityDetail">
+    @Html.Partial("reload_Activity")
+</div>
+
+

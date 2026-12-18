@@ -1,0 +1,140 @@
+﻿@model CRM.API.Models.ReportRegisterPaymentModel
+@using Anantaa.Utils
+@{
+    ViewBag.Title = " Register & Payment";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label>Report Type</label>
+                            <select id="Type" name="Type" class="text-box form-control">
+                                <option value="Details View">Details View</option>
+                                <option value="Summary View">Summary View</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label>Hospital</label>
+                            <div class="">
+                                @Html.DropDownList("HospitalID", new SelectList(Anantaa.Utils.DropDownList.GetHospital(), "ID", "Name"), "Select Hospital", new { @class = "text-box form-control " })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label>Machine</label>
+                            <div class="">
+                                @Html.DropDownList("MachineID", new SelectList(Anantaa.Utils.DropDownList.GetMachine(), "ID", "Name"), "Select Machine", new { @class = "text-box form-control " })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-1">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <div class="">
+                                @Html.Editor("StartDate", new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate" } })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-1">
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <div class="">
+                                @Html.Editor("EndDate", new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate" } })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>Payment Status</label>
+                        <div class="form-group">
+                            <div class="">
+                                @Html.DropDownList("IsStatus", new List<SelectListItem>
+                                {
+                                new SelectListItem { Value = "1", Text = "Is Tested", },
+                                new SelectListItem { Value = "0", Text = "Is Not Tested", },
+                           },
+                            new { @class = "text-box form-control", @required = "required", @data_live_search = "true", })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-1">
+                        <div class="">
+                            <div class="btn-cover" style="background: transparent; border-top:none; ">
+                                <button type="submit" id="btn-Search" value="Save" class="btn btn-green">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="DetailsPartial">
+                @Html.Partial("PartialDetailsView")
+            </div>
+            <div id="SummaryPartial" style="display:none">
+                @Html.Partial("PartialSummaryView")
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@{
+
+    string data2 = (TempData["Saveuser"] == null) ? "0" : TempData["Saveuser"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Update User Successfully ");
+            }
+        }
+        catch (ex) { }
+        $("#btn-Search").click(function () {
+            var HospitalID = $('#HospitalID').val();
+            var MachineID = $('#MachineID').val();
+            var IsStatus = $('#IsStatus').val();
+            if (IsStatus == 1) {
+                IsStatus = true;
+            }
+            else if (IsStatus == 0) {
+                IsStatus = false;
+            }
+            else {
+                IsStatus = null;
+            }
+            //openL();
+            var FromDate = $("#StartDate").val();
+            var ToDate = $("#EndDate").val();            
+            var type = $("#Type").val();
+            if (type == "Summary View") {
+                var url = "/RegisterPayment/searchSummaryView?HospitalID=" + HospitalID + "&MachineID=" + MachineID + "&Startdate=" + FromDate + "&Enddate=" + ToDate + "&IsStatus=" + IsStatus;
+                $("#SummaryPartial").load(url, function () {
+                    $("#DetailsPartial").html('');
+                    restdtTable();
+                    // closeL();
+                })
+                $("#DetailsPartial").hide();
+                $("#SummaryPartial").show();
+            }
+            else {
+                var url = "/RegisterPayment/search?HospitalID=" + HospitalID + "&MachineID=" + MachineID + "&Startdate=" + FromDate + "&Enddate=" + ToDate + "&IsStatus=" + IsStatus;
+                $("#DetailsPartial").load(url, function () {
+                    $("#SummaryPartial").html('');
+                    restdtTable();
+                    // closeL();
+                })
+                $("#SummaryPartial").hide();
+                $("#DetailsPartial").show();
+            }
+        });
+    });
+
+</script>

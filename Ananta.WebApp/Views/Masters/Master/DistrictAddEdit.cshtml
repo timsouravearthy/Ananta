@@ -1,0 +1,129 @@
+﻿@model Ananta.Models.DistrictModel
+@{
+    ViewBag.Title = "District";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<style>
+    .togglebutton label input[type="checkbox"] {
+        position: initial;
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+        margin-top: -4px;
+    }
+</style>
+<div class="container-fluid">
+    @*<div class="text-right">
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-default" })
+    </div>*@
+    <div class="card mt-0">
+        <div class="card-body">
+
+            @using (Html.BeginForm("DistrictAddEdit", "Master",FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+            <div class="row">
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @Html.HiddenFor(model => model.ID)
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        @Html.Label("District", htmlAttributes: new { @class = "control-label " })
+                        <div class="">
+                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control focused-in", @required = "required" } })
+                            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        @Html.Label("State", htmlAttributes: new { @class = "control-label " })
+                        <div class="">
+                            @if (Model.StateID == 0)
+                            {
+                                @Html.DropDownListFor(model => model.StateID, new List<SelectListItem>{new SelectListItem { Value = "", Text = "Select State"}}, new { @class = "text-box form-control" })
+                            }
+                            else
+                            {
+                                @Html.DropDownListFor(model => model.StateID, new SelectList(Anantaa.Utils.DropDownList.GetState(), "ID", "Name"), "Select State", new { @class = "text-box form-control" })
+                            }
+
+                            @Html.ValidationMessageFor(model => model.StateID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        @Html.Label("Country", htmlAttributes: new { @class = "control-label " })
+                        <div class="">
+                            @Html.DropDownListFor(model => model.CountryID, new SelectList(Anantaa.Utils.DropDownList.GetCountry(), "ID", "Name"), "Select Country", new { @class = "text-box form-control" })
+                            @Html.ValidationMessageFor(model => model.CountryID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.IsActive, htmlAttributes: new { @class = "control-label " })
+                        <div class="">
+                            @Html.CheckBoxFor(model => model.IsActive, new { htmlAttributes = new { @class = "form-control focused-in", @required = "required" } })
+                            @Html.ValidationMessageFor(model => model.IsActive, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <br />
+                    <br />
+                    <div class="btn-cover">
+                        <a class="btn btn-primary btn-flat" href="/Master/District">Cancel<div class="ripple-container"></div></a>
+                        <input type="submit" value="Save" class="btn btn-green" />
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+            $(document).ready(function () {
+
+                $("#CountryID").change(function () {
+                    if ($("#CountryID").val() != null && $("#CountryID").val() != "")
+                        {
+                        $.ajax({
+                            url: "/Master/GetState",
+                            type: "POST",
+                            contentType: "application/json; charset=utf-8",
+                            dataType: "json",
+                            data: JSON.stringify({ ID: $(this).val() }),
+                            success: function (data) {
+                                //console.log(html);
+                                var dropdown = document.getElementById('StateID');
+                                dropdown.innerHTML = '';
+                                var df = document.createElement('option');
+                                df.value = 0;
+                                df.textContent = "Select State";
+                                dropdown.appendChild(df); 
+                                if (data.length > 0) {
+                                    data.forEach(function (item) {
+                                        var option = document.createElement('option');
+                                        option.value = item.ID; 
+                                        option.textContent = item.Name; 
+                                        dropdown.appendChild(option); 
+                                    });
+                                }                               
+                                
+                            },
+                            failure: function (response) {
+
+                            },
+                            async: true,
+                            processData: false
+                        });
+                    }
+                });
+            })
+</script>

@@ -1,0 +1,298 @@
+﻿@model Ananta.Models.SystemUserModel
+<script type="text/javascript">
+   
+
+</script>
+
+@{
+    var profile = (TempData["profile"] == null) ? "0" : TempData["profile"].ToString();
+     ViewBag.Title = " Update User";    
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+
+}
+<style>
+    .togglebutton label input[type="checkbox"] {
+        position: initial;
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+        margin-top: -4px;
+    }
+</style>
+<script src="~/Scripts/Custom/DateValidation.js"></script>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <ul class="menunav nav nav-tabs">
+                @*<li class="active"><a data-toggle="tab" class="active" href="#home">Profile</a></li>
+        <li><a data-toggle="tab" href="#menu3">Emergency Contacts</a></li>
+        <li><a data-toggle="tab" href="#menu1">Bank Details</a></li>
+        <li><a data-toggle="tab" href="#menu2">Documents</a></li>*@
+            </ul>
+            <div class="tab-content">
+                <div id="home" class="tab-pane fade in active show">
+                    <br />
+                    @using (Html.BeginForm())
+                    {
+                        @*@Html.AntiForgeryToken()*@
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="row">
+                    @Html.HiddenFor(model => model.ID)
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "text-box form-control  focused-in" } })
+                                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Mobile, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Mobile, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "10", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.Mobile, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "text-box form-control ", @required = "required", @type = "email" } })
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "text-box form-control ", @type = "password" } })
+                                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Role</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.RoleID, new SelectList(Anantaa.Utils.DropDownList.GetRoleMasters(), "ID", "RoleName"), "Select Role", new { @class = "text-box form-control ", @required = "required" })
+                                @Html.ValidationMessageFor(model => model.RoleID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <br /> <br />
+                            <div class="">
+                                <div class="flexx">
+                                    <label>Is Active</label>
+                                    <div class="togglebutton ch">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.Active, new { @class = "toggle-info" })
+                                        </label>
+                                    </div>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.Active, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>Address</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "text-box form-control ", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                        <div class="btn-cover">
+                            <a class="btn btn-primary btn-flat" href="/systemusers/">Cancel<div class="ripple-container"></div></a>
+                            <input type="submit" value="Save" class="btn btn-green" />
+                        </div>
+                    }
+                </div>
+           
+                @*<div id="menu3" class="tab-pane fade">
+                    <br />
+                    @using (Html.BeginForm("UpdateEmergencyContact", "SystemUsers", FormMethod.Post))
+                    {
+                        @Html.HiddenFor(model => model.ID)
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <h6 class="brd">
+                            Emergency Contact 1
+                        </h6>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Name Of Person</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyName1, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyName1, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Relation of Person</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyRelation1, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyRelation1, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Contact No</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyNumber1, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyNumber1, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="brd">
+                            Emergency Contact 2
+                        </h6>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Name Of Person</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyName2, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyName2, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Relation of Person</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyRelation2, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyRelation2, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Contact No</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyNumber2, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyNumber2, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="brd">
+                            Emergency Contact 3
+                        </h6>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Name Of Person</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyName3, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyName3, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Relation of Person</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyRelation3, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyRelation3, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>Contact No</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.EmergencyNumber3, new { htmlAttributes = new { @class = "text-box form-control " } })
+                                        @Html.ValidationMessageFor(model => model.EmergencyNumber3, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="">
+                                        <input type="submit" style="background-color:#28bebd !important;" class="btn btn-green" value="Update Emergency Contacts" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div id="menu1" class="tab-pane fade">
+                    <br />
+                    @using (Html.BeginForm("UpdateBankDetails", "SystemUsers", FormMethod.Post))
+                    {
+                        @Html.HiddenFor(model => model.ID)
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        @Html.EditorFor(m => m.BankDetail)
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="">
+                                        <input type="submit" style="background-color:#28bebd !important;" class="btn btn-green" value="Update Bank Details" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div id="menu2" class="tab-pane fade">
+                    <br />
+                    @Html.EditorFor(m => m.DocumentUpload)
+                    
+                </div>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/ckeditor/ckeditor.js"></script>
+<script src="/ckeditor/adapters/jquery.js"></script>
+<script>
+        
+</script>
+@{
+
+    string data2 = (TempData["Error"] == null) ? "0" : TempData["Error"].ToString();
+    string data1 = (TempData["roleiderror"] == null) ? "0" : TempData["roleiderror"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                $("#lblmsg10").show();
+            }
+            if (@data1 == 1) {
+                $("#lblmsg20").show();
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>
+
+<script>
+    //CKEDITOR.replace('EmailBody', {
+    //    //htmlEncodeOutput: true
+    //    language: 'en'
+    //});
+    //$('#EmailSigntuare').ckeditor();
+</script>
+@Scripts.Render("~/bundles/jqueryval")

@@ -1,0 +1,35 @@
+﻿@model Ananta.Models.DashboardModal
+@{
+    ViewBag.Title = "Task Calendar";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<script>
+    var calSetting = {
+        header: {
+            left: 'today,prev,next,printButton',
+            center: 'title',
+            right: 'month,basicWeek,basicDay,agenda'
+        },
+        defaultView: 'month',
+        views: {
+            month: {
+                columnFormat: 'dddd',
+                eventLimit: 6
+            },
+            week: {
+                columnFormat: 'ddd D/M',
+                eventLimit: false
+            },
+            agendaDay: {
+                columnFormat: 'dddd',
+                eventLimit: false
+            },
+            listWeek: {
+                columnFormat: ''
+            }
+        }
+    }
+</script>
+<div class="card loader-box">
+    @Html.EditorFor(m => m.Calendar)
+</div>

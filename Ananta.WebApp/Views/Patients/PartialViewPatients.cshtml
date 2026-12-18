@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Ananta.Models.PatientList_WebApp_Result>
+@using Anantaa.Utils
+<div class="rb-table">
+    <div class="tools" style="display:flex">
+        <div class="extools">
+        </div>
+        <div class="searchtools"></div>
+        <div class="pagination"></div>
+    </div>
+    <table @*data-hide="8,9,10,11"*@ data-dishide="7" class="table striped dt-none">
+        <thead>
+            <tr>
+                <th>UHID</th>
+                <th>Patient ID</th>
+                <th>Patient Name</th>
+                <th>Mobile No</th>
+                <th>Gender</th>
+                <th>DOB</th>
+                <th>Test Type</th>
+                <th>Teat Date</th>
+                <th>Hostipal</th>
+                <th>Machine</th>
+                <th>Created By</th>
+                <th>Created No</th>
+                @*<th>Active</th>
+                <th class="noExport disable-sort">
+                    Actions
+                </th>*@
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model)
+            {<tr>
+    <td>
+        @item.UHID
+    </td>
+
+    <td>
+        @item.PatientID
+    </td>
+    <td>
+        @item.PatientName
+    </td>
+    <td>@item.Mobile</td>
+    <td>
+        @item.Gender
+    </td>
+    <td>
+        @item.DOB
+    </td>
+    <td>@item.TestType</td>
+    <td>@item.TestDate</td>
+    <td>@item.Hospital</td>
+    <td>@item.MachineName</td>
+    <td>@item.CreatedName</td>
+    <td>@item.CreatedOn.Value.ToString("dd/MM/yyyy h:mm tt")</td>
+    @*<td>
+            <a href="/Machine/AddEdit/@item.ID" title="Edit"><i class='fas fa-edit'></i></a>
+            @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+            @Html.ActionLink("Delete", "Delete", new { id = item.ID })
+        </td>*@
+</tr>
+        }
+            </tbody>
+        </table>
+</div>

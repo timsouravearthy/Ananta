@@ -1,0 +1,184 @@
+﻿@{
+    ViewBag.Title = "Top 5 Reports";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<div class="container-fluid">
+    <div class="content-body">
+        <br />
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="card min-h loader-box rf-l">
+                    <header class="card-heading">
+                        <h2 class="card-title">Top 5 Referral Sources</h2>
+                    </header>
+                    <div class="card-body max-h-360">
+                        <div id='chart'></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card min-h loader-box rf-l">
+                    <header class="card-heading">
+                        <h2 class="card-title">Top 5 Departments</h2>
+                    </header>
+                    <div class="card-body max-h-360">
+                        <div id='chart2'></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card min-h loader-box rf-l">
+                    <header class="card-heading">
+                        <h2 class="card-title">Top 5 Designations</h2>
+                    </header>
+                    <div class="card-body max-h-360">
+                        <div id='chart3'></div>
+                    </div>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function () {
+
+                    $hs.get("/Chart/Dashboard", function (data) {
+                        console.log(data);
+                        var clm = [];
+                        if (data.reff != false && data.reff != null && data.reff != null) {
+                            for (var itm of data.reff) {
+                                clm.push([itm.ReferralSource, itm.Cnt])
+                            }
+
+                        }
+                        var chart = c3.generate({
+                            bindto: '#chart',
+                            data: {
+                                columns: clm,
+                                //columns: [['data1', 40], ['data2', 5], ['data3', 15], ['data4', 40]],
+                                type: 'pie',
+                            },
+                            color: {
+                                pattern: [MaterialWrap.APP_COLORS.info, MaterialWrap.APP_COLORS.success, MaterialWrap.APP_COLORS.primary, MaterialWrap.APP_COLORS.mw_purple, MaterialWrap.APP_COLORS.mw_darkGray]
+                            }
+                        });
+
+                        var clm1 = [];
+                        if (data.dep != false && data.dep != null && data.dep != null) {
+                            for (var itm of data.dep) {
+                                //console.log(itm);
+                                clm1.push([itm.DepartmentName, itm.Cnt])
+                            }
+
+                        }
+                        var chart = c3.generate({
+                            bindto: '#chart2',
+                            data: {
+                                columns: clm1,
+                                //columns: [['data1', 40], ['data2', 5], ['data3', 15], ['data4', 40]],
+                                type: 'pie',
+                            },
+                            color: {
+                                pattern: [MaterialWrap.APP_COLORS.info, MaterialWrap.APP_COLORS.success, MaterialWrap.APP_COLORS.primary, MaterialWrap.APP_COLORS.mw_purple, MaterialWrap.APP_COLORS.mw_darkGray]
+                            }
+                        });
+
+                        var clm2 = [];
+                        if (data.des != false && data.des != null && data.des != null) {
+                            for (var itm of data.des) {
+                                clm2.push([itm.Designation, itm.Cnt])
+                            }
+                        }
+                        var chart = c3.generate({
+                            bindto: '#chart3',
+                            data: {
+                                columns: clm2,
+                                //columns: [['data1', 40], ['data2', 5], ['data3', 15], ['data4', 40]],
+                                type: 'pie',
+                            },
+                            color: {
+                                pattern: [MaterialWrap.APP_COLORS.info, MaterialWrap.APP_COLORS.success, MaterialWrap.APP_COLORS.primary, MaterialWrap.APP_COLORS.mw_purple, MaterialWrap.APP_COLORS.mw_darkGray]
+                            }
+                        });
+
+                        $(".rf-l").removeClass("loader-box");
+                    });
+
+                })
+            </script>
+            @*<div class="col-lg-4">
+            <div class="card min-h loader-box dp-l">
+                <header class="card-heading">
+                    <h2 class="card-title">Top 5 Departments</h2>
+
+                </header>
+                <div class="card-body max-h-360">
+                    <div id='chart2'></div>
+                    <script>
+                        $(document).ready(function () {
+
+                            $hs.get("/Chart/GetDepartment", function (data) {
+                                var clm = [];
+                                if (data != false && data != null && data != null) {
+                                    for (var itm of data) {
+                                        console.log(itm);
+                                        clm.push([itm.DepartmentName, itm.Cnt])
+                                    }
+
+                                }
+                                var chart = c3.generate({
+                                    bindto: '#chart2',
+                                    data: {
+                                        columns: clm,
+                                        //columns: [['data1', 40], ['data2', 5], ['data3', 15], ['data4', 40]],
+                                        type: 'pie',
+                                    },
+                                    color: {
+                                        pattern: [MaterialWrap.APP_COLORS.info, MaterialWrap.APP_COLORS.success, MaterialWrap.APP_COLORS.primary, MaterialWrap.APP_COLORS.mw_purple, MaterialWrap.APP_COLORS.mw_darkGray]
+                                    }
+                                });
+                                $(".dp-l").removeClass("loader-box");
+                            });
+
+                        })
+                    </script>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card min-h loader-box ds-l">
+                <header class="card-heading">
+                    <h2 class="card-title">Top 5 Designations</h2>
+
+                </header>
+                <div class="card-body max-h-360">
+                    <div id='chart3'></div>
+                    <script>
+                        $(document).ready(function () {
+
+                            $hs.get("/Chart/GetDesignation", function (data) {
+                                var clm = [];
+                                if (data != false && data != null && data != null) {
+                                    for (var itm of data) {
+                                        clm.push([itm.Designation, itm.Cnt])
+                                    }
+                                }
+                                var chart = c3.generate({
+                                    bindto: '#chart3',
+                                    data: {
+                                        columns: clm,
+                                        //columns: [['data1', 40], ['data2', 5], ['data3', 15], ['data4', 40]],
+                                        type: 'pie',
+                                    },
+                                    color: {
+                                        pattern: [MaterialWrap.APP_COLORS.info, MaterialWrap.APP_COLORS.success, MaterialWrap.APP_COLORS.primary, MaterialWrap.APP_COLORS.mw_purple, MaterialWrap.APP_COLORS.mw_darkGray]
+                                    }
+                                });
+                                $(".ds-l").removeClass("loader-box");
+                            });
+
+                        })
+                    </script>
+                </div>
+            </div>
+        </div>*@
+        </div>
+    </div>
+</div>

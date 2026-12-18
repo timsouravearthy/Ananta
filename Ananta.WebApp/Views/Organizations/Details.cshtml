@@ -1,0 +1,321 @@
+﻿@model Ananta.Models.Organization
+@using Anantaa.Utils
+@{
+    ViewBag.Title = ViewBag.Companyname + " 's Details";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<br />
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <ul class="menunav nav nav-tabs">
+                <li class="active"><a data-toggle="tab" class="active" href="#home">Details</a></li>
+                <li><a data-toggle="tab" href="#menu1">People</a></li>
+                <li><a data-toggle="tab" href="#menu2">Projects</a></li>
+            </ul>
+            <br />
+            <div class="tab-content">
+                <div id="home" class="tab-pane fade in active show">
+
+                    <table>
+                        <tr>
+                            <td height="30"><label>Industry Name</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.IndustryMaster.IndustryName, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                        <tr>
+                            <td width="120"><label>Organization Name</label></td>
+                            <td width="20">:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.CompanyName, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                                @if (Model.ID != 0)
+                                {
+                                    <a href="/Organizations/Edit/@Model.ID" class="tablePEdit dis" title="Edit Organization"><i class="fas fa-edit"></i></a>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30" width="120"><label>Profession</label></td>
+                            <td width="20">:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.Profession, new { htmlAttributes = new { @class = "form-control", autocomplete = "off" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30" width="120"><label>Phone</label></td>
+                            <td width="20">:</td>
+                            <td>
+                                <a href="tel:@Model.Phone">@Model.Phone</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30" width="120"><label>Phone 2</label></td>
+                            <td width="20">:</td>
+                            <td>
+                                <a href="tel:@Model.Phone2">@Model.Phone2</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30" width="120"><label>Mobile</label></td>
+                            <td width="20">:</td>
+                            <td>
+                                <a href="tel:@Model.Mobile2">@Model.Mobile2</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Fax</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.Fax, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Primary Email</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.PrimaryEmail, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Email 2</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.Email2, new { htmlAttributes = new { @class = "form-control datepicker" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Address Line 1</label></td>
+                            <td>:</td>
+                            <td>@Html.DisplayFor(model => model.AddressLine1, new { htmlAttributes = new { @class = "form-control datepicker" } })</td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Address Line 2</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.AddressLine2, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>City Name</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.CityMaster.CityName, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Pin Code</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.PinCode, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Billing Address</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.BillingAddress, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Website Address</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.WebsiteAddress, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Remarks</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.Remarks, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Potential</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.Potential, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Parent Group</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.ParentGroup, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Shipping Address</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.ShippingAddress, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="30"><label>Shipping Code</label></td>
+                            <td>:</td>
+                            <td>
+                                @Html.DisplayFor(model => model.ShippingCode, new { htmlAttributes = new { @class = "form-control" } })
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div id="menu1" class="tab-pane fade in">
+                    <ul style="display:flex;justify-content:flex-end">
+                        <li class="dashboard-action">
+                            <a href="/People/Create/?OrgID=@Model.ID&Orgname=@Model.CompanyName" title="Edit Project"><i class='fas fa-male' style='font-size:15px;margin-left:7px;'> Add Person + </i></a>
+                        </li>
+                    </ul>
+                    <div class="card-body">
+                        <div class="rb-table">
+                            <div class="tools" style="display:flex">
+                                <div class="extools">
+                                </div>
+                                <div class="searchtools"></div>
+                                <div class="pagination"></div>
+                            </div>
+                            <table @*data-hide="8,9,10,11"*@ data-dishide="6" class="table @PageAccess.HasExportAccess("organizations/export") tablehover striped table-hover dt-none">
+                                <thead>
+                                    <tr>
+                                        <th style="width:180px;">Name</th>
+                                        <th style="width:250px;">Organization</th>
+                                        <th>Designation</th>
+                                        <th>Contacts</th>
+                                        @*<th>Image</th>*@
+                                        <th>Referral Source</th>
+                                        <th>Is Prospect</th>
+                                        @*<th>Project Type</th>*@
+                                        <th>Created By</th>
+                                        <th style="width:50px">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in ViewBag.Peopledetails)
+                                    {
+                                        <tr class="click-tr-people" data-id="@item.ID">
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.Image))
+                                                {
+                                                    <img src="@Url.Content(item.Image)" alt="Image" height="30" width="30" />
+                                                }
+                                                else
+                                                {
+                                                    <img src="~/Theme/Images/NoImage.jpg" alt="Image" height="30" width="30" />
+                                                }&nbsp;@item.Name
+                                            </td>
+                                            @*<td>@item.Name</td>*@
+                                            <td>@item.OrganizationName</td>
+                                            <td>@item.Designation</td>
+                                            <td>
+                                                <a href="tel:@item.Mobile1" title="@item.Mobile1"><i class="fa fa-phone"></i></a>
+                                                <a href="mailto:@item.WorkEmail" title="@item.WorkEmail"><i class="far fa-envelope"></i></a>
+                                            </td>
+                                            @*<td>
+                                                @if (!string.IsNullOrEmpty(item.Image))
+                                                {
+                                                    <img src="@Url.Content(item.Image)" alt="Image" height="40" width="40" />
+                                                }
+                                                else
+                                                {
+                                                    <img src="~/Theme/Images/NoImage.jpg" alt="Image" height="40" width="40" />
+                                                }
+                                            </td>*@
+                                            <td>@item.ReferralSource</td>
+                                            <td>
+                                                @if (item.IsProspect == true)
+                                                {
+                                                    <input type="checkbox" checked disabled />
+                                                }
+                                                else
+                                                {
+                                                    <input type="checkbox" disabled />
+                                                }
+                                            </td>
+                                           @* <td>@item.ProjectType</td>*@
+                                            <td>@item.CreatedBy</td>
+                                            <td class="c" style="width:50px;">
+                                                <a href="/People/Edit/@item.ID" target="_blank" class="@PageAccess.HasExportAccess("people/edit")" title="Edit People"><i class='fas fa-edit'></i></a>
+                                                <a href="/Project/SendEmail/@item.ID" target="_blank" title="Send Email">
+                                                    <i class="fas fa-paper-plane"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div id="menu2" class="tab-pane fade in">
+                    <div class="card-body">
+                        <div class="rb-table">
+                            <div class="tools" style="display:flex">
+                                <div class="extools">
+                                </div>
+                                <div class="searchtools"></div>
+                                <div class="pagination"></div>
+                            </div>
+                            <table @*data-hide="8,9,10,11"*@ data-dishide="6" class="table @PageAccess.HasExportAccess("organizations/export") tablehover striped table-hover dt-none">
+                                <thead>
+                                    <tr>
+                                        <th>Organization</th>
+                                        <th>Person</th>
+                                        <th>Project Name</th>
+                                        <th>Project Type</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Status</th>
+                                        <th>Created By</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in ViewBag.Projectdetails)
+                                    {
+                                        <tr class="click-tr-project" data-projecttype="@item.Status" data-id="@item.ID">
+                                            <td>@item.CompanyName</td>
+                                            <td class="pname">@item.PeopleName</td>
+                                            <td class="pjname">@item.ProjectName</td>
+                                            <td>@item.ProjectType</td>
+                                            <td>
+                                                @if (item.StartDate != null)
+                                                {
+                                                    @item.StartDate.ToString("dd/MM/yyyy")
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (item.EndDate != null)
+                                                {
+                                                    @item.EndDate.ToString("dd/MM/yyyy")
+                                                }
+                                            </td>
+                                            <td>@item.Status</td>
+                                            <td>@item.CreatedBy</td>
+                                            <td class="c"><a href="/Project/Edit/@item.ID" target="_blank" class="@PageAccess.HasExportAccess("project/edit")" title="Edit Project"><i class='fas fa-edit'></i></a></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $(".ico").hide();
+        $(".click-tr-people td:not('.c')").click(function () {
+            var host = window.location.origin;
+            window.open(host + "/People/Details/" + $(this).parent("tr").eq(0).data("id"));
+        })
+        $(".click-tr-project td:not('.c')").click(function () {
+            var host = window.location.origin;
+            window.open(host + "/Project/Details/" + $(this).parent("tr").eq(0).data("id"));
+        })
+    });
+</script>

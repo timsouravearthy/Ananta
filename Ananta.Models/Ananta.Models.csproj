@@ -1,0 +1,581 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{815945F4-CDAC-4763-942F-3E6D7E2D0842}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Ananta.Models</RootNamespace>
+    <AssemblyName>Ananta.Models</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.10.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.8.10\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging, Version=3.4.1.0, Culture=neutral, PublicKeyToken=af08829b84f0328e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Common.Logging.3.4.1\lib\net40\Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging.Core, Version=3.4.1.0, Culture=neutral, PublicKeyToken=af08829b84f0328e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Common.Logging.Core.3.4.1\lib\net40\Common.Logging.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AllDocuments_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AnantaDBModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AnantaDBModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AnantaDBModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AnantaDBModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AnantaDBModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="AuditTrail.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BirthAnniversaryAlert_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CountryMaster.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CRON_ClientsBasedOnSystemUser_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CRON_TodayFollowUp_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DistrictMaster.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Email_DailyFollowUps_1_Projects_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Email_DailyFollowUps_1_Tasks_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Email_GetEmailsForSending_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Email_GetRegisteredClientUsers_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Email_GetUsersListForSending_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Email_WeeklySummary_2_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExceptionLog.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAccessFor_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAccount_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllIndustry_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllItemBySearch_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllOpenTaskDate_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllOrganization_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllPeople_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllProjectBySearch_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllProject_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllProject_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllTasks_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllUsers_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllVisitor_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAuditTrailTop50_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAuditTrail_OddHour_Activity_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAuditTrail_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetCalendarTaskDetails_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetCalendarTaskDetails_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetCountry_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetDepartmentMasters_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetDepartmentTableSearch_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetDesignations_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetDistrict_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetDocumentTypes_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetEmailCron_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetEmailHistory_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetEmailMaster_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetEmails_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetEmailTemplates_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetFollowupByPeopleID_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetFollowUpDashboard_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetFollowUpDashboard_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetFollowUpTypeMasters_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetGroupName_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetHospital_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetItemGroupMaster_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetItemMaster_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetItemPropertyByID_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetLeadowner_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetMachine_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetMyOrganization_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetMyPeople_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetMyProject_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetNotifications_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GeTopHospitalList_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetOrganisationProjectWise_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetOrganisation_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetOrganizationtableData_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPageNamebyRole_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPaymentList_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPeopleByOrganizationID_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPeopleOrganization_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPeopleTableSearch_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPeople_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPersonDetails_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPriority_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetPriority_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProjectByOrganizationID_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProjectDetailsContacts_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProjectPersonsByOrganizationID_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProjectPersonsByProjectID_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProjectTableSearch_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProjectTypeTableSearch_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProject_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetProject_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetQuotationByProject_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetQuotationCoverLetter_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetQuotationPriceOffer_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetQuotationPrice_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetQuotationTechnicalDetail_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetQuotationTechnical_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetQuotation_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetRegionMachineList_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetRoleMasters_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetSecurityCode_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetSentEmails_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetState_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetStatus_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetsystemUser_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTableData_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTaskDetailsById_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTaskDetails_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTopMachineUsed_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetTotalAndTodayCount_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetUserDetails_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Hospital.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Import_item_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ItemClone_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Login_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Login_WebApp_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Machine.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AddLeadModel.cs" />
+    <Compile Include="Models\AllPAgeAccess.cs" />
+    <Compile Include="Models\Calendar.cs" />
+    <Compile Include="Models\CalendarModal.cs" />
+    <Compile Include="Models\CheckBoxModel.cs" />
+    <Compile Include="Models\DistrictModel.cs" />
+    <Compile Include="Models\CronModel.cs" />
+    <Compile Include="Models\DashboardModal.cs" />
+    <Compile Include="Models\DocumentUpload.cs" />
+    <Compile Include="Models\EmailModel.cs" />
+    <Compile Include="Models\EmailTemplateModel.cs" />
+    <Compile Include="Models\Error.cs" />
+    <Compile Include="Models\API\FollowUpModal.cs" />
+    <Compile Include="Models\MachineModel.cs" />
+    <Compile Include="Models\ReportRegisterPaymentModel.cs" />
+    <Compile Include="Models\RegisterPaymentModel.cs" />
+    <Compile Include="Models\ItemGroupPropertiesModal.cs" />
+    <Compile Include="Models\ItemMasterUpdateModal.cs" />
+    <Compile Include="Models\LeadsTypesModel.cs" />
+    <Compile Include="Models\Login.cs" />
+    <Compile Include="Models\LoginModal.cs" />
+    <Compile Include="Models\MergeRecordsModel.cs" />
+    <Compile Include="Models\OrganizationModel.cs" />
+    <Compile Include="Models\HospitalModal.cs" />
+    <Compile Include="Models\ApiModel.cs" />
+    <Compile Include="Models\VisitorModel.cs" />
+    <Compile Include="Models\PeopleModel.cs" />
+    <Compile Include="Models\ProjectModel.cs" />
+    <Compile Include="Models\QuotationMasterModal.cs" />
+    <Compile Include="Models\QuotationModel.cs" />
+    <Compile Include="Models\QuoteModel.cs" />
+    <Compile Include="Models\ReferralSourceModel.cs" />
+    <Compile Include="Models\RegistrationModal.cs" />
+    <Compile Include="Models\RoleAccess.cs" />
+    <Compile Include="Models\SendMailModel.cs" />
+    <Compile Include="Models\SystemUserModel.cs" />
+    <Compile Include="Models\TaskModal.cs" />
+    <Compile Include="Models\UserDocumentModel.cs" />
+    <Compile Include="Models\UserPreferenceModal.cs" />
+    <Compile Include="PageGroupMaster.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PageMaster.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Patient.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PatientList_WebApp_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Payment.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectTypeCount_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="reb_ch_GetDepartment_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="reb_ch_GetDesignation_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="reb_ch_GetReferralsource_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegisterPaymentList_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegisterPaymentList_WebApp_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RegisterPaymentList_WebApp_SummaryView_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RoleAcess.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RoleMaster.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="rpt_OrderDetailsByPeople_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="rpt_OrderSummary_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SearchCity_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SearchIndustry_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SearchOrganization_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SearchOrganization_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SearchPeople_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SearchPeople_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SearchProjectFollowUp_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SearchProject_API_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Setting.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SplitStringIntoInt_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StateMaster.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StatusCount_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SummaryRegisterPaymentList_WebApp_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SystemUser.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TestReportList_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TestReportList_WebApp_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TodayTestList_Result.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserPreference.cs">
+      <DependentUpon>AnantaDBModel.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="AnantaDBModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>AnantaDBModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="AnantaDBModel.edmx.diagram">
+      <DependentUpon>AnantaDBModel.edmx</DependentUpon>
+    </None>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AnantaDBModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AnantaDBModel.edmx</DependentUpon>
+      <LastGenOutput>AnantaDBModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="AnantaDBModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AnantaDBModel.edmx</DependentUpon>
+      <LastGenOutput>AnantaDBModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Models\master\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+</Project>

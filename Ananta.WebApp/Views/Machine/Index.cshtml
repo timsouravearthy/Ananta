@@ -1,0 +1,102 @@
+﻿@model IEnumerable<Ananta.Models.GetMachine_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Machine";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a class="btn bg-green mr-b-10 @PageAccess.HasAccess("Machine/AddEdit")" href="/Machine/AddEdit">Add New</a>
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                    <table @*data-hide="8,9,10,11"*@ data-dishide="7" class="table striped dt-none">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Machine</th>
+                                <th>Machine No</th>
+                                <th>Model</th>
+                                <th>Date of Rent</th>
+                                <th>Description</th>
+                                <th>Hostipal</th>
+                                <th>Address</th>
+                                <th>Created By</th>
+                                <th>Created No</th>
+                                <th>Active</th>
+                                <th class="noExport disable-sort">
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                            <tr>
+                                <td>
+                                    @item.ID
+                                </td>
+                                <td>
+                                    @item.Name
+                                </td>
+                                <td>
+                                    @item.MachineNo
+                                </td>
+                                <td>
+                                    @item.Model
+                                </td>
+                                <td>
+                                    @item.Make.Value.ToString("dd/MM/yyyy").Replace("-", "/")
+                                </td>
+                                <td>
+                                    @item.Description
+                                </td>
+                                <td>@item.Hostipal</td>
+
+                                <td>
+                                    @item.Address
+                            </td>
+                            <td>@item.CreatedName</td>
+                            <td>@item.CreatedOn.ToString("dd/MM/yyyy h:mm tt").Replace("-", "/")</td>
+                            <td>
+                                @Html.CheckBoxFor(modelItem => item.Active, new { @disabled = !item.Active })
+                            </td>
+
+                            <td>
+                                <a href="/Machine/AddEdit/@item.ID" title="Edit"><i class='fas fa-edit'></i></a>
+                                @*@Html.ActionLink("Details", "Details", new { id = item.ID }) |*@
+                                @*@Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+                            </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@{
+
+    string data2 = (TempData["Saveuser"] == null) ? "0" : TempData["Saveuser"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Update User Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

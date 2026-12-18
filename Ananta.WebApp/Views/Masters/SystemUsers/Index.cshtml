@@ -1,0 +1,141 @@
+﻿@model IEnumerable<Ananta.Models.GetUserDetails_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "System Users";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a class="btn bg-green mr-b-10 @PageAccess.HasAccess("systemusers/Create")" href="/SystemUsers/Create">Add New</a>
+
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                    <table @*data-hide="8,9,10,11"*@ data-dishide="7" class="table striped dt-none">
+                        <thead>
+                            <tr>
+                                <th>
+                                    ID
+                                </th>
+                                <th>
+                                    Name
+                                </th>
+                                <th>
+                                    Email
+                                </th>
+                                <th>
+                                    Mobile No
+                                </th>
+                                <th>
+                                    Contacts
+                                </th>
+                                <th>
+                                    Address
+                                </th>
+                                <th>
+                                    Role
+                                </th>
+                                @*<th>User Type</th>*@
+                                <th>
+                                    Active
+                                </th>
+                                @*<th>Created No</th>*@
+                                <th class="noExport disable-sort">
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                            <tr>
+                                <td>
+                                    @item.ID
+                                </td>
+                                <td>
+                                    @item.Name
+                                </td>
+                                <td>
+                                    <span class="cptext" title="Click to copy" onclick="copyText(this)"> @item.Email</span>
+                                </td>
+                                <td>
+                                    <span class="cptext" title="Click to copy" onclick="copyText(this)"> @item.Mobile</span>
+                                </td>
+                                <td>
+                                    <a href="tel:@item.Mobile" title="@item.Mobile"><i class="fa fa-phone"></i></a>
+                                    <a href="mailto:@item.Email" title="@item.Email"><i class="far fa-envelope"></i></a>
+                                </td>
+                                <td>
+                                    @*@{string Address = ""; }
+                                    @if (item.Address != null)
+                                    {
+                                        Address += item.Address + ", ";
+                                    }
+                                    @if (item.DistrictName != null)
+                                    {
+                                        Address += item.DistrictName + ", ";
+                                    }
+                                    @if (item.StateName != null)
+                                    {
+                                        Address += item.StateName + ", ";
+                                    }
+                                    @if (item.CountryName != null)
+                                    {
+                                        Address += item.CountryName;
+                                    }*@
+                                    @item.Address
+                                </td>
+                                <td>@item.RoleName</td>
+                                <td>
+                                    @Html.CheckBoxFor(modelItem => item.Active, new { @disabled = !item.Active })
+                                </td>
+                                @* <td>@item.CreatedOn.ToString("dd/MM/yyyy h:mm tt")</td>*@
+                                <td>
+                                    <a href="/SystemUsers/Edit/@item.ID" title="Edit"><i class='fas fa-edit'></i></a>
+                                    @*@Html.ActionLink("Details", "Details", new { id = item.ID }) |*@
+                                    @*@Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function copyText(that) {
+        document.execCommand("copy");
+    }
+    $(document).on("copy", ".cptext", function () {
+        document.execCommand("copy");
+        event.preventDefault();
+        if (event.clipboardData) {
+            event.clipboardData.setData("text/plain", this.textContent);
+        }
+    })
+</script>
+
+@{
+
+    string data2 = (TempData["Saveuser"] == null) ? "0" : TempData["Saveuser"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Update User Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

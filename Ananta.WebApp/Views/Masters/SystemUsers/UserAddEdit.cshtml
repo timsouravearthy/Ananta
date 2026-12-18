@@ -1,0 +1,329 @@
+﻿@model Ananta.Models.SystemUserModel
+<script type="text/javascript">
+    
+</script>
+
+@{
+    var profile = (TempData["profile"] == null) ? "0" : TempData["profile"].ToString();
+    if (Model.ID>0)
+    {
+        ViewBag.Title = " Update Machine User";
+    }
+    else
+    {
+        ViewBag.Title = " Add New Machine User";
+    }
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+
+}
+<style>
+    .togglebutton label input[type="checkbox"] {
+        position: initial;
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+        margin-top: -4px;
+    }
+</style>
+<script src="~/Scripts/Custom/DateValidation.js"></script>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <ul class="menunav nav nav-tabs">
+                @*<li class="active"><a data-toggle="tab" class="active" href="#home">Profile</a></li>
+        <li><a data-toggle="tab" href="#menu3">Emergency Contacts</a></li>
+        <li><a data-toggle="tab" href="#menu1">Bank Details</a></li>
+        <li><a data-toggle="tab" href="#menu2">Documents</a></li>*@
+            </ul>
+            <div class="tab-content">
+                <div id="home" class="tab-pane fade in active show">
+                    <br />
+                    @using (Html.BeginForm())
+                    {
+                        @*@Html.AntiForgeryToken()*@
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="row">
+                    @Html.HiddenFor(model => model.ID)
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "text-box form-control  focused-in" } })
+                                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>User Name</label>
+                            <div class="">
+                                @if (Model.ID > 0)
+                                {
+                                    @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "text-box form-control  focused-in", @required = "required", @readonly = "readonly" } })
+                                }
+                                else
+                                {
+                                    @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "text-box form-control  focused-in", @required = "required" } })
+                                }
+
+                                @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "text-box form-control ", @type = "password" } })
+                                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Mobile, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Mobile, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "10", @type = "number" } })
+                                @Html.ValidationMessageFor(model => model.Mobile, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "text-box form-control ", @type = "email", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Gender</label>
+                        <div class="form-group">
+                            <div class="">
+                                @Html.DropDownListFor(model => model.Gender, new List<SelectListItem>
+                                {
+                               new SelectListItem { Value = "Male", Text = "Male", },
+                                new SelectListItem { Value = "Female", Text = "Female", },
+                                new SelectListItem { Value = "All", Text = "All", }
+                           },
+ new { @class = "text-box form-control", @required = "required", @data_live_search = "true", })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.DOB, new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.DOB, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Emp Code</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.EmpCode, new { htmlAttributes = new { @class = "text-box form-control ", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.EmpCode, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Country</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.CountryID, new SelectList(Anantaa.Utils.DropDownList.GetCountry().OrderBy(x => x.Name != "India").ThenBy(x => x.Name), "ID", "Name"), "Select Country", new { @class = "text-box form-control ", @required = "required" })
+                                @Html.ValidationMessageFor(model => model.CountryID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>State </label>
+                            <div class="">
+                                @{
+                                    string state = "";
+                                    if (Model.ID > 0)
+                                    {
+                                        state = Anantaa.Utils.DropDownList.GetState().Where(x => x.ID == Model.StateID).Select(x => x.Name).FirstOrDefault();
+                                    }
+                                    else
+                                    {
+                                        state = Anantaa.Utils.DropDownList.GetState().Where(x => x.CountryName == "India").Select(x => x.Name).FirstOrDefault();
+                                    }
+                                }
+                                @Html.DropDownListFor(model => model.StateID, new SelectList(Anantaa.Utils.DropDownList.GetState().Where(x => x.CountryName == "India"), "ID", "Name"), "Select State", new { @class = "text-box form-control ", @required = "required" })
+                                @Html.ValidationMessageFor(model => model.StateID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>District</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.DistrictID, new SelectList(Anantaa.Utils.DropDownList.GetDistrict().Where(x => x.StateName == state).ToList(), "ID", "Name"), "Select District", new { @class = "text-box form-control ", @required = "required" })
+                                @Html.ValidationMessageFor(model => model.DistrictID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Address</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "text-box form-control ", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Machine</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.MachineID, new SelectList(Anantaa.Utils.DropDownList.GetMachine(), "ID", "Name"),  new { @class = "text-box form-control ", @required = "required" })
+                                <label id="lblmsg20" style="color:red;font-size:14px;display:none;">Machine Field is required</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <br /> <br />
+                            <div class="">
+                                <div class="flexx">
+                                    <label>Is Active</label>
+                                    <div class="togglebutton ch">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.Active, new { @class = "toggle-info" })
+                                        </label>
+                                    </div>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.Active, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                        <div class="btn-cover">
+                            <a class="btn btn-primary btn-flat" href="/SystemUsers/MachineUser">Cancel<div class="ripple-container"></div></a>
+                            <input type="submit" value="Save" class="btn btn-green" />
+                        </div>
+                    }
+                </div>
+           
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/ckeditor/ckeditor.js"></script>
+<script src="/ckeditor/adapters/jquery.js"></script>
+<script>
+        
+</script>
+@{
+
+    string data2 = (TempData["Error"] == null) ? "0" : TempData["Error"].ToString();
+    string data1 = (TempData["roleiderror"] == null) ? "0" : TempData["roleiderror"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                $("#lblmsg10").show();
+            }
+            if (@data1 == 1) {
+                $("#lblmsg20").show();
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>
+
+<script>
+    //CKEDITOR.replace('EmailBody', {
+    //    //htmlEncodeOutput: true
+    //    language: 'en'
+    //});
+    //$('#EmailSigntuare').ckeditor();
+    $(document).ready(function () {
+
+        $("#CountryID").change(function () {
+            if ($("#CountryID").val() != null && $("#CountryID").val() != "") {
+                $.ajax({
+                    url: "/Master/GetState",
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    data: JSON.stringify({ ID: $(this).val() }),
+                    success: function (data) {
+                        //console.log(html);
+                        var dropdown = document.getElementById('StateID');
+                        dropdown.innerHTML = '';
+                        var df = document.createElement('option');
+                        df.value = 0;
+                        df.textContent = "Select State";
+                        dropdown.appendChild(df);
+                        if (data.length > 0) {
+                            data.forEach(function (item) {
+                                var option = document.createElement('option');
+                                option.value = item.ID;
+                                option.textContent = item.Name;
+                                dropdown.appendChild(option);
+                            });
+                        }
+                        var District = document.getElementById('DistrictID');
+                        District.innerHTML = '';
+                        var ddf = document.createElement('option');
+                        ddf.value = 0;
+                        ddf.textContent = "Select District";
+                        District.appendChild(ddf);
+                    },
+                    failure: function (response) {
+
+                    },
+                    async: true,
+                    processData: false
+                });
+            }
+        });
+        $("#StateID").change(function () {
+            if ($("#StateID").val() != null && $("#StateID").val() != "") {
+                $.ajax({
+                    url: "/Master/GetDistrict",
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    data: JSON.stringify({ ID: $(this).val() }),
+                    success: function (data) {
+                        //console.log(html);
+                        var dropdown = document.getElementById('DistrictID');
+                        dropdown.innerHTML = '';
+                        var df = document.createElement('option');
+                        df.value = 0;
+                        df.textContent = "Select District";
+                        dropdown.appendChild(df);
+                        if (data.length > 0) {
+                            data.forEach(function (item) {
+                                var option = document.createElement('option');
+                                option.value = item.ID;
+                                option.textContent = item.Name;
+                                dropdown.appendChild(option);
+                            });
+                        }
+
+                    },
+                    failure: function (response) {
+
+                    },
+                    async: true,
+                    processData: false
+                });
+            }
+        });
+    })
+</script>
+
+@Scripts.Render("~/bundles/jqueryval")

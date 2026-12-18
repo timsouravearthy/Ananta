@@ -1,0 +1,109 @@
+﻿@model IEnumerable<Ananta.Models.GetDistrict_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "District";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<script src="~/Scripts/Custom/AllAddModelShowEntireProject.js"></script>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a class="btn bg-green mr-b-10 @PageAccess.HasAccess("Master/DistrictAddEdit")" href="/Master/DistrictAddEdit" >Add New</a>
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table data-hide="8,9,10,11" data-dishide="0,1" class="table striped tblhover  dt-none">
+                    <thead>
+                        <tr>
+                            <th> District</th>
+                            <th> State</th>
+                            <th> Country</th>
+                            <th> Created By</th>
+                            <th> Created On</th>
+                            <th> Status</th>
+                            <th class="disable-sort">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                                <td>@Html.DisplayFor(modelItem => item.StateName)</td>
+                                <td>@Html.DisplayFor(modelItem => item.CountryName)</td>
+                                <td>@Html.DisplayFor(modelItem => item.CreatedName)</td>
+                                <td>@item.CreatedOn.Value.ToString("dd/MM/yyyy h:mm tt").Replace("-", "/")</td>
+                                <td>@Html.DisplayFor(modelItem => item.IsActive)</td>
+                                <td>
+                                    <div class="action-icons">
+                                        @if (item.ID > 0)
+                                        {
+                                            <a href="/Master/DistrictAddEdit/@item.ID" title="Edit Country Master">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="addStatusMaster" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Add Department
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form action="/Department/Create" method="post">
+                <div class="modal-body">
+                    <div class="container">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label>
+                                    Department Name
+                                </label>
+                                <div class="">
+                                    @Html.Editor("department", new { htmlAttributes = new { @class = "text-box form-control focus", @required = "required", @maxlength = "500" } })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-primary btn">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@{
+    string data1 = (TempData["Create"] == null) ? "0" : TempData["Create"].ToString();
+    string data3 = (TempData["Update"] == null) ? "0" : TempData["Update"].ToString();
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data1 == 1) {
+                toastr.success("District Created Successfully ");
+            }
+            if (@data3 == 1) {
+                toastr.success("District Updated Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

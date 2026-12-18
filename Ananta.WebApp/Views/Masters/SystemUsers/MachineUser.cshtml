@@ -1,0 +1,130 @@
+﻿@model IEnumerable<Ananta.Models.GetUserDetails_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = " Machine Users";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a class="btn bg-green mr-b-10 @PageAccess.HasExportAccess("systemUsers/MachineUser")" href="/systemUsers/UserAddEdit">Add New</a>
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table @*data-hide="8,9,10,11"*@ data-dishide="7" class="table striped dt-none">
+                    <thead>
+                        <tr>
+                            <th>Sl.No</th>
+                            <th>Name</th>
+                            <th>User Name</th>
+                            <th>Contacts</th>
+                            <th>Hostipal</th>
+                            <th>Machine</th>
+                            <th>Gender</th>
+                            <th>DOB</th>
+                            <th>Emp Code</th>
+                            <th>Address</th>
+                            <th>Created By</th>
+                            <th>Created No</th>
+                            <th>Active</th>
+                            <th class="noExport disable-sort">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int i = 0;}
+                        @foreach (var item in Model)
+                        {
+                            i++;
+                            <tr>
+                                <td>
+                                    @i
+                                </td>
+                                <td>
+                                    @item.Name
+                                </td>
+                                <td>
+                                    @item.UserName
+                                </td>
+                                <td>
+                                    <a href="tel:@item.Mobile" title="@item.Mobile"><i class="fa fa-phone"></i></a>
+                                    <a href="mailto:@item.Email" title="@item.Email"><i class="far fa-envelope"></i></a>
+                                </td>
+                                <td>@item.HospitalName</td>
+                                <td>@item.MachineName</td>
+                                <td>@item.Gender</td>
+                                <td>@item.DOB.Value.ToString("dd/MM/yyyy").Replace("-", "/")</td>
+                                <td>@item.EmpCode</td>
+                                <td>
+                                    @{string Address = ""; }
+                                    @if (item.Address != null)
+                                    {
+                                        Address += item.Address;
+                                    }
+                                    @if (item.DistrictName != null)
+                                    {
+                                        Address += ", " + item.DistrictName;
+                                    }
+                                    @if (item.StateName != null)
+                                    {
+                                        Address += ", " + item.StateName;
+                                    }
+                                    @if (item.CountryName != null)
+                                    {
+                                        Address += ", " + item.CountryName;
+                                    }
+                                    @Address
+                                </td>
+                                <td>@item.CreatedByName</td>
+                                <td>@item.CreatedOn.ToString("dd/MM/yyyy h:mm tt").Replace("-", "/")</td>
+                                <td>
+                                    @Html.CheckBoxFor(modelItem => item.Active, new { @disabled = !item.Active })
+                                </td>
+                                <td>
+                                    <a href="/SystemUsers/UserAddEdit/@item.ID" title="Edit"><i class='fas fa-edit'></i></a>
+                                    @*@Html.ActionLink("Details", "Details", new { id = item.ID }) |*@
+                                    @*@Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function copyText(that) {
+        document.execCommand("copy");
+    }
+    $(document).on("copy", ".cptext", function () {
+        document.execCommand("copy");
+        event.preventDefault();
+        if (event.clipboardData) {
+            event.clipboardData.setData("text/plain", this.textContent);
+        }
+    })
+</script>
+
+@{
+
+    string data2 = (TempData["Saveuser"] == null) ? "0" : TempData["Saveuser"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Update User Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

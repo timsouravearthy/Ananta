@@ -1,0 +1,966 @@
+﻿@using Ananta.Models;
+@using Anantaa.Utils.Classes;
+@using RBSCore.Extensions;
+@using Anantaa.Utils
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Theme/Content/admin/assets/images/logo-icon.png">
+    <title>@ViewBag.Title | Help Sales</title>
+    <!--css-->
+    @Styles.Render("~/Theme/Content/cssTop?v=50")
+    <link href="~/Theme/css/custom.css?main.css?v=1.0" rel="stylesheet" />
+    <!--script-->
+    <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+    <script src="https://code.iconify.design/1/1.0.7/iconify.min.js"></script>
+    @Scripts.Render("~/bundles/scriptTop?v=50")
+    <script src="https://kit.fontawesome.com/e6e42e91c4.js" crossorigin="anonymous"></script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>*@
+    @*<link rel="stylesheet" href="/Theme/css/vendor.bundle.css?v=4">
+        <link rel="stylesheet" href="/Theme/css/app.bundle.css?v=5">
+        <link rel="stylesheet" href="/Theme/css/theme-a.css">*@
+    @*<link href="/Content/admin/dist/css/jquery-ui.css" rel="stylesheet" />*@
+
+    @*<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">*@
+    <script src="/Scripts/Autocomplete/jquery-1.10.2.js"></script>
+    <link href="/Scripts/Autocomplete/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+    <script src="/Scripts/Autocomplete/jquery-ui-1.10.4.custom.min.js"></script>
+    <script>
+        var $hs = $;
+    </script>
+    @*<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+        <script scr="http://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.2/js/toastr.min.js"></script>*@
+    @*<link href="~/Content/admin/assets/libs/toastr/build/toastr.min.css" rel="stylesheet" />*@
+    @*<script src="~/Content/admin/assets/libs/toastr/build/toastr.min.js"></script>*@
+    @*<script src="~/Scripts/dialog-custom.js"></script>*@
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .copyrightfav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 9999999999999999999;
+            background: #323e4a;
+            padding: 5px 2px;
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            font-size: 13px;
+        }
+            .copyrightfav span {
+                color: #ff6464;
+            }
+            .copyrightfav a {
+                color: #fff;
+                font-size: 13px;
+            }
+            .copyrightfav.ch a {
+                color: #fff;
+                font-size: 11px;
+                line-height: 12px;
+            }
+        body.app_sidebar-menu-collapsed .copyrightfav.ch{
+            display:block !important;
+        }
+        body.app_sidebar-menu-collapsed .copyrightfav {
+            display: none !important;
+        }
+        #app_sidebar-left:hover .copyrightfav.ch {
+            display: none !important;
+        }
+        #app_sidebar-left:hover .copyrightfav {
+            display: block !important;
+        }
+        body:not(.app_sidebar-menu-collapsed) .copyrightfav.ch {
+            display: none !important;
+        }
+
+        body:not(.app_sidebar-menu-collapsed) .copyrightfav {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+    @{
+        string date = "";
+        if (Session["NotificationDate"] == null)
+        {
+            Session["NotificationDate"] = DateTime.Now.ToString("dd/MM/yyyy");
+        }
+        else
+        {
+            date = Session["NotificationDate"].ToString();
+        }
+        string currentdate = DateTime.Now.ToString("dd/MM/yyyy");
+        var curentuserid = Anantaa.Utils.Classes.CurrentUser.ID;
+    }
+    <div id="app_wrapper">
+        <header id="app_topnavbar-wrapper">
+            <nav role="navigation" class="navbar topnavbar">
+                <div class="nav-wrapper">
+                    <ul class="nav navbar-nav pull-left left-menu">
+                        <li class="app_menu-open">
+                            <a href="javascript:void(0)" data-toggle-state="app_sidebar-left-open" data-key="leftSideBar">
+                                <i class="zmdi zmdi-menu"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav navbar-nav left-menu hidden-xs">
+                        <li>
+                            <div class="custom">
+                                <h1><i class="zmdi zmdi-delicious"></i> @ViewBag.Title</h1>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="nav navbar-nav pull-right">
+                        <li class="dropdown avatar-menu">
+                            <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false">
+                                <span class="meta">
+                                    <span class="avatar">
+                                        <div class="img-circle max-w-35 profile-img">
+                                            @if (Anantaa.Utils.Classes.CurrentUser.FirstName != null)
+                                            {
+                                                @Anantaa.Utils.Classes.CurrentUser.FirstName.ToString().Substring(0, 1);
+                                            }
+                                        </div>
+                                        <i class="badge mini success status"></i>
+                                    </span>
+                                    <span class="name">
+                                        Hello,
+                                        @if (Anantaa.Utils.Classes.CurrentUser.FirstName != null)
+                                        {
+                                            @Anantaa.Utils.Classes.CurrentUser.FirstName.ToString();
+                                        }
+                                    </span>
+                                    <span class="caret"></span>
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu btn-primary dropdown-menu-right">
+                                <li>
+                                    <a href="/calendar/"><i class="fa fa-calendar"></i> Calendar</a>
+                                    <a href="/profile/"><i class="zmdi zmdi-edit"></i> Edit Profile</a>
+                                    <a href="/account/logout"><i class="zmdi zmdi-sign-in"></i> Sign Out</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown avatar-menu">
+                            <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false">
+                                <span class="meta add-dashboard" style="display: flex;align-items: center;">
+                                    <span class="name"><i class="zmdi zmdi-plus" style="line-height:0"></i> Add New</span>
+                                    <span class="caret"></span>
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu btn-primary dropdown-menu-right">
+                                <li>
+                                    <a href="/people/addLead" class="@PageAccess.HasAccess("people/addlead")"><i class="zmdi zmdi-accounts-list-alt"></i> Lead</a>
+                                </li>
+                                <li>
+                                    <a href="/project/create" class="@PageAccess.HasAccess("project/create")"><i class="zmdi zmdi-flickr"></i> Project</a>
+                                </li>
+                                <li>
+                                    <a href="/organizations/create" class="@PageAccess.HasAccess("organizations/create")"><i class="zmdi zmdi-store"></i> Organization</a>
+                                </li>
+                                <li>
+                                    <a href="/people/create" class="@PageAccess.HasAccess("people/create")"><i class="zmdi zmdi-male-alt"></i> Person</a>
+                                </li>
+                                <li>
+                                    <a href="/systemUsers/create" class="@PageAccess.HasAccess("systemUsers/create")"><i class="zmdi zmdi-account"></i> User</a>
+                                </li>
+                                <li>
+                                    <a href="javascript:void(0)" data-currentid="@curentuserid" onclick="ShowAddTaskModal(this)"><i class="zmdi zmdi-collection-text"></i>Task xx</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown hidden-xs hidden-sm noti">
+                            <a href="/report/notifications">
+                                @{
+                                    var not_count = 0;
+                                   // AnantaEntities db = new AnantaEntities();
+                                    <span class="badge mini status danger" id="nt-count">
+                                       0 @*@db.BirthAnniversaryAlert(DateTime.Now.ToIndianDateTime(), Anantaa.Utils.Classes.CurrentUser.ClientID).ToList().Count*@
+                                    </span>
+                                   // var not_count = @db.BirthAnniversaryAlert(DateTime.Now.ToIndianDateTime(), Anantaa.Utils.Classes.CurrentUser.ClientID).ToList().Count();
+                                }
+                                <i class="zmdi zmdi-notifications"></i>
+                            </a>
+                        </li>
+                        <li class="last">
+                            <a href="javascript:void(0)">
+                                &nbsp;
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside id="app_sidebar-left">
+            <div id="logo_wrapper">
+                <ul>
+                    <li class="logo-icon">
+                        <a href="/Dashboard/Index">
+                            <div class="logo">
+                                <img src="~/Theme/img/logo-fav.png" alt="Logo">
+                            </div>
+                            @*<h1 class="brand-text">Help Sales</h1>*@
+                            <img src="/Theme/img/logo.png" class="brand-text" alt="Logo">
+                        </a>
+                    </li>
+                    <li class="menu-icon">
+                        <a href="javascript:void(0)" role="button" data-toggle-state="app_sidebar-menu-collapsed" data-key="leftSideBar">
+                            <i class="mdi mdi-backburger"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <nav id="app_main-menu-wrapper" class="scrollbar">
+                <div class="sidebar-inner sidebar-push">
+                    <ul class="nav nav-pills nav-stacked">
+                        <li class="sidebar-header">NAVIGATION</li>
+                        <li><a href="/dashboard/"><i class="zmdi zmdi-view-dashboard"></i>Dashboard</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="@PageAccess.HasAccess("project/index")"><i class="zmdi zmdi-flickr"></i>Projects</a>
+                            <ul class="nav-sub">
+                                <li><a href="/project/" class="@PageAccess.HasAccess("project/index")">My Projects</a></li>                                
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#"><i class="zmdi zmdi-accounts-list-alt"></i>CRM</a>
+                            <ul class="nav-sub">
+                                <li><a href="/organizations/" class="@PageAccess.HasAccess("organizations/index")">Organizations</a></li>
+                                <li><a href="/people/" class="@PageAccess.HasAccess("people/index")">People</a></li>
+                                <li><a href="/people/prospects" class="@PageAccess.HasAccess("people/prospects")">Prospects</a></li>
+                                <li><a href="/mergeRecords/" class="@PageAccess.HasAccess("mergerecords/index")">Merge Records</a></li>
+                            </ul>
+                        </li>
+                        @if (CurrentUser.ClientID == 31)
+                        {
+                            <li class="nav-dropdown">
+                                <a href="#"><i class="zmdi zmdi-book"></i>Quotations</a>
+                                <ul class="nav-sub">
+                                    <li><a href="/quotationMasters/">Quotation</a></li>
+                                    <li><a href="/itemMasters/">Items Masters</a></li>
+                                    <li><a href="/itemGroupMaster/">Item Groups Masters</a></li>
+
+                                </ul>
+                            </li>
+                        }
+                        <li><a href="/task/" class="@PageAccess.HasAccess("task/index")"><i class="zmdi zmdi-assignment-o"></i>Tasks</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#"><i class="zmdi zmdi-file-text"></i>Reports</a>
+                            <ul class="nav-sub">
+                                <li><a href="/report/dashboard" class="@PageAccess.HasAccess("report/dashboard")">Dashboard</a></li>
+                                <li><a href="/report/orderSummary" class="@PageAccess.HasAccess("report/ordersummary")">Order Summary</a></li>
+                                <li><a href="/report/activity" class="@PageAccess.HasAccess("report/activity")">Activity Log</a></li>                                
+
+                            </ul>
+                        </li>
+                        <li class="nav-dropdown">
+                            <a href="#" class="@PageAccess.HasAccess("emailtemplates/index")"><i class="zmdi zmdi-google-pages"></i>Communication</a>
+                            <ul class="nav-sub">
+                                <li><a href="/emailTemplates/" class="@PageAccess.HasAccess("emailtemplates/index")">Email Templates</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/systemUsers/" class="@PageAccess.HasAccess("systemusers/index")"><i class="zmdi zmdi-account"></i>Users</a></li>
+
+                        @*@if (CurrentUser.ClientID == 31)
+                    {*@
+                        <li class="nav-dropdown">
+                            <a href="#">
+                                <i class="zmdi zmdi-wrench"></i>Settings
+                            </a>
+                            <ul class="nav-sub">
+                                <li><a href="/userPreferences/">User Preferences</a></li>
+                            </ul>
+                        </li>
+                        @*}*@
+
+                        <li class="sidebar-header">All Master Data</li>
+                        <li class="nav-dropdown">
+                            <a href="#">
+                                <i class="zmdi zmdi-texture"></i>Masters
+                            </a>
+                            <ul class="nav-sub">
+                                <li><a href="/department/" class="@PageAccess.HasAccess("department/index")">Departments</a></li>
+                                <li><a href="/designations/" class="@PageAccess.HasAccess("designations/index")">Designations</a></li>
+                                <li><a href="/documentTypes/" class="@PageAccess.HasAccess("documenttypes/index")">Document Types</a></li>
+                                @if (CurrentUser.ClientID == 1)
+                                {
+                                    <li><a href="/followUpTypeMasters/" class="@PageAccess.HasAccess("followuptypemasters/index")">Follow Up Type</a></li>
+                                }
+                                <li><a href="/industryMasters/" class="@PageAccess.HasAccess("industrymasters/index")">Industry Master</a></li>
+                                @if (CurrentUser.ClientID == 1)
+                                {
+                                    <li><a href="/pageMasters">Page Master</a></li>
+                                    <li><a href="/pageGroupMasters">Page Group Master</a></li>
+                                }
+                                <li><a href="/statusMasters/" class="@PageAccess.HasAccess("statusmasters/index")">Project Status</a></li>
+                                <li><a href="/projectType/" class="@PageAccess.HasAccess("projecttype/index")">Project Type</a></li>
+                                <li><a href="/referralSources/" class="@PageAccess.HasAccess("referralsources/index")">Referral Source</a></li>
+                                <li><a href="/priority/" class="@PageAccess.HasAccess("priority/index")">Task Priority</a></li>
+                                <li><a href="/roleMasters" class="@PageAccess.HasAccess("rolemasters/index")">User Roles</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <br /><br /><br />
+                    <style>
+                        .redd {
+                            color: orangered;
+                            height: 9px;
+                        }
+                    </style>
+
+                </div>
+            </nav>
+            <div class="copyrightfav">
+                Made with <span>❤</span> by <a href="https://www.rebininfotech.com/products/customer-relationship-management/" target="_blank">Rebin Infotech</a>.
+            </div>
+            <div class="copyrightfav ch">
+                <span>❤</span>
+                <br />
+               <a href="https://www.rebininfotech.com/products/customer-relationship-management/" target="_blank">Rebin Infotech</a>
+            </div>
+        </aside>
+        <section id="content_outer_wrapper" class="">
+            <div id="content_wrapper">
+                @RenderBody()
+            </div>
+        </section>
+        <aside id="app_sidebar-right">
+            <div class="sidebar-inner sidebar-overlay">
+                <div class="tabpanel">
+                    <div class="tab-content">
+                        <div class="tab-pane fade active in" id="sidebar_settings">
+                            <div class="color-container">
+                                <div class="row">
+                                    <div class="col-xs-3 p-0">
+                                        <div class="color-option-check">
+                                            <label data-load-css="/Theme/css/theme-a.css">
+                                                <input type="radio" name="setting-theme" checked="checked">
+                                                <span class="icon-check"></span>
+                                                <span class="split">
+                                                    <span class="color bg-primary-theme-a"></span>
+                                                    <span class="color bg-shade-theme-a"></span>
+                                                </span>
+                                                <span class="color bg-menu-darkBlue"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-3 p-0">
+                                        <div class="color-option-check">
+                                            <label data-load-css="/Theme/css/theme-b.css">
+                                                <input type="radio" name="setting-theme">
+                                                <span class="icon-check"></span>
+                                                <span class="split">
+                                                    <span class="color bg-primary-theme-b"></span>
+                                                    <span class="color bg-shade-theme-b"></span>
+                                                </span>
+                                                <span class="color  bg-menu-darkBlue"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-3 p-0">
+                                        <div class="color-option-check">
+                                            <label data-load-css="/Theme/css/theme-c.css">
+                                                <input type="radio" name="setting-theme">
+                                                <span class="icon-check"></span>
+                                                <span class="split">
+                                                    <span class="color bg-primary-theme-c"></span>
+                                                    <span class="color bg-shade-theme-c"></span>
+                                                </span>
+                                                <span class="color  bg-menu-darkBlue"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-3 p-0">
+                                        <div class="color-option-check">
+                                            <label data-load-css="/Theme/css/theme-d.css">
+                                                <input type="radio" name="setting-theme">
+                                                <span class="icon-check"></span>
+                                                <span class="split">
+                                                    <span class="color bg-primary-theme-d"></span>
+                                                    <span class="color bg-shade-theme-d"></span>
+                                                </span>
+                                                <span class="color  bg-menu-darkBlue"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row m-t-20">
+                                    <div class="col-xs-3 p-0">
+                                        <div class="color-option-check">
+                                            <label data-load-css="/Theme/css/theme-e.css">
+                                                <input type="radio" name="setting-theme" checked="checked">
+                                                <span class="icon-check"></span>
+                                                <span class="split">
+                                                    <span class="color bg-primary-theme-e"></span>
+                                                    <span class="color bg-shade-theme-e"></span>
+                                                </span>
+                                                <span class="color bg-menu-white"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-3 p-0">
+                                        <div class="color-option-check">
+                                            <label data-load-css="/Theme/css/theme-f.css">
+                                                <input type="radio" name="setting-theme">
+                                                <span class="icon-check"></span>
+                                                <span class="split">
+                                                    <span class="color bg-primary-theme-f"></span>
+                                                    <span class="color bg-shade-theme-f"></span>
+                                                </span>
+                                                <span class="color  bg-menu-white"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-3 p-0">
+                                        <div class="color-option-check">
+                                            <label data-load-css="/Theme/css/theme-g.css">
+                                                <input type="radio" name="setting-theme">
+                                                <span class="icon-check"></span>
+                                                <span class="split">
+                                                    <span class="color bg-primary-theme-g"></span>
+                                                    <span class="color bg-shade-theme-g"></span>
+                                                </span>
+                                                <span class="color  bg-menu-white"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-3 p-0">
+                                        <div class="color-option-check">
+                                            <label data-load-css="/Theme/css/theme-h.css">
+                                                <input type="radio" name="setting-theme">
+                                                <span class="icon-check"></span>
+                                                <span class="split">
+                                                    <span class="color bg-primary-theme-h"></span>
+                                                    <span class="color bg-shade-theme-h"></span>
+                                                </span>
+                                                <span class="color  bg-menu-white"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3 class="title m-t-30">Layout Mode</h3>
+                                <ul class="description">
+                                    <li>
+                                        <div class="radio block"><label><input type="radio" name="layoutMode" value="" checked>FULL WIDTH</label></div>
+                                    </li>
+                                    <li>
+                                        <div class="radio block"><label><input type="radio" name="layoutMode" value="boxed-layout">BOXED</label></div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <section id="chat_compose_wrapper">
+            <div class="tippy-top">
+                <div class="recipient">Allison Grayce</div>
+                <ul class="card-actions icons right-top">
+                    <li>
+                        <a href="javascript:void(0)">
+                            <i class="zmdi zmdi-videocam"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false">
+                            <i class="zmdi zmdi-more-vert"></i>
+                        </a>
+                        <ul class="dropdown-menu btn-primary dropdown-menu-right">
+                            <li>
+                                <a href="javascript:void(0)">Option One</a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0)">Option Two</a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0)">Option Three</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" data-chat="close">
+                            <i class="zmdi zmdi-close"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="chat-wrapper scrollbar">
+                <div class="chat-message ">
+                    <div class="chat-message chat-message-recipient">
+                        <img class="chat-image chat-image-default" src="/Theme/img/profiles/05.jpg" />
+                        <div class="chat-message-wrapper">
+                            <div class="chat-message-content">
+                                <p>Hey Mike, we have funding for our new project!</p>
+                            </div>
+                            <div class="chat-details">
+                                <span class="today small"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-message chat-message-sender">
+                        <img class="chat-image chat-image-default" src="/Theme/img/profiles/02.jpg" />
+                        <div class="chat-message-wrapper ">
+                            <div class="chat-message-content">
+                                <p>Awesome! Photo booth banh mi pitchfork kickstarter whatever, prism godard ethical 90"s cray selvage.</p>
+                            </div>
+                            <div class="chat-details">
+                                <span class="today small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="chat-message chat-message-recipient">
+                        <img class="chat-image chat-image-default" src="/Theme/img/profiles/05.jpg" />
+                        <div class="chat-message-wrapper">
+                            <div class="chat-message-content">
+                                <p> Artisan glossier vaporware meditation paleo humblebrag forage small batch.</p>
+                            </div>
+                            <div class="chat-details">
+                                <span class="today small"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-message chat-message-sender">
+                        <img class="chat-image chat-image-default" src="/Theme/img/profiles/02.jpg" />
+                        <div class="chat-message-wrapper">
+                            <div class="chat-message-content">
+                                <p>Bushwick letterpress vegan craft beer dreamcatcher kickstarter.</p>
+                            </div>
+                            <div class="chat-details">
+                                <span class="today small"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-message chat-message-recipient">
+                        <img class="chat-image chat-image-default" src="/Theme/img/profiles/05.jpg" />
+                        <div class="chat-message-wrapper">
+                            <div class="chat-message-content">
+                                <p> Artisan glossier vaporware meditation paleo humblebrag forage small batch.</p>
+                            </div>
+                            <div class="chat-details">
+                                <span class="today small"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-message chat-message-sender">
+                        <img class="chat-image chat-image-default" src="/Theme/img/profiles/02.jpg" />
+                        <div class="chat-message-wrapper">
+                            <div class="chat-message-content">
+                                <p>Bushwick letterpress vegan craft beer dreamcatcher kickstarter.</p>
+                            </div>
+                            <div class="chat-details">
+                                <span class="today small"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-message chat-message-recipient">
+                        <img class="chat-image chat-image-default" src="/Theme/img/profiles/05.jpg" />
+                        <div class="chat-message-wrapper">
+                            <div class="chat-message-content">
+                                <p> Artisan glossier vaporware meditation paleo humblebrag forage small batch.</p>
+                            </div>
+                            <div class="chat-details">
+                                <span class="today small"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-message chat-message-sender">
+                        <img class="chat-image chat-image-default" src="/Theme/img/profiles/02.jpg" />
+                        <div class="chat-message-wrapper">
+                            <div class="chat-message-content">
+                                <p>Bushwick letterpress vegan craft beer dreamcatcher kickstarter.</p>
+                            </div>
+                            <div class="chat-details">
+                                <span class="today small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <footer id="compose-footer">
+                <form class="form-horizontal compose-form">
+                    <ul class="card-actions icons left-bottom">
+                        <li>
+                            <a href="javascript:void(0)">
+                                <i class="zmdi zmdi-attachment-alt"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)">
+                                <i class="zmdi zmdi-mood"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="form-group m-10 p-l-75 is-empty">
+                        <div class="input-group">
+                            <label class="sr-only">Leave a comment...</label>
+                            <input type="text" class="form-control form-rounded input-lightGray" placeholder="Leave a comment..">
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-blue btn-fab  btn-fab-sm">
+                                    <i class="zmdi zmdi-mail-send"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </form>
+            </footer>
+        </section>
+    </div>
+
+
+
+
+    @*<script src="~/Scripts/jquery.datetimepicker.full.js"></script>*@
+    @*<script src="~/Scripts/jquery.datetimepicker.full.min.js"></script>*@
+    @*<script src="~/Scripts/jquery.datetimepicker.min.js"></script>*@
+    @*<link href="~/Scripts/jquery.datetimepicker.min.css" rel="stylesheet" />
+        <link href="~/Scripts/Custom/addtaskstyle.css" rel="stylesheet" />*@
+    @*<script src="~/Scripts/Custom/Add_Task_from_anywhere.js"></script>*@
+    @*Add task Modal*@
+    <div class="modal fade" id="addtaskmodal" tabindex="-1" role="dialog" aria-labelledby="toolabr_modal">
+        <div class="modal-dialog" role="document" style="max-width:600px">
+            <div class="modal-content">
+                <div class="card m-0">
+                    <header class="card-heading p-b-20">
+                        <h2 class="card-title" id="taskHeading">Add Task</h2>
+                        <ul class="card-actions icons right-top">
+                            <li>
+                                <a href="javascript:void(0)" onclick='hideModal("#addtaskmodal")' aria-label="Close">
+                                    <i class="zmdi zmdi-close"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </header>
+                </div>
+                <div class="modal-body">
+                    <div class="continer">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>User Name:</label>
+                                    <div>
+                                        <select id="Userid" placeholder="Select" class="form-control">
+                                            <option value="0">Select</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Project Name :</label>
+                                    <div>
+                                        @Html.Editor("Projctid", new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off" } })
+                                        @Html.Hidden("Projct")
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Task Priority</label>
+                                    <div class="dropdown color-ddl">
+                                        <button class="dropdown-toggle" id="taskPriority" type="button" data-value="" data-color="" data-toggle="dropdown">
+                                            <placeholder data-placeholder="Select Priority">Select Priority</placeholder>
+                                            <span class="caret"></span>
+                                        </button>
+                                        <ul class="dropdown-menu drps"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Task Date</label>
+                                    <div class="">
+                                        <input type="text" id="taskStartDate" name="taskStartDate" class="form-control datetime" required="required" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label>Title</label>
+                                    <div class="">
+                                        <input type="text" id="taskTitle" name="taskTitle" class="form-control" maxlength="450" required="required" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <div class="">
+                                        <textarea type="text" id="taskDescription" name="taskDescription" class="form-control" maxlength="450" required="required"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default btn-flat" onclick='hideModal("#addtaskmodal")'>Cancel</button>
+                <button type="button" onclick="AddTaskDetails()" class="btn btn-primary" id="btnEventAdd">Add</button>
+                <button type="button" class="btn btn-danger" id="btnDeleteEvent" style="display:none">Delete</button>
+                <button type="button" class="btn btn-primary" id="btnEventUpdate" style="display:none">Update</button>
+            </div>
+        </div>
+        <!-- modal-content -->
+    </div>
+    <!-- modal-dialog -->
+
+
+    <div class="modal fade" id="schedule_modal" tabindex="-1" role="dialog" aria-labelledby="schedule_modal">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel-2">Title goes here</h4>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec in ligula id sem tristique ultrices eget id neque. Duis enim turpis, tempus at accumsan vitae, lobortis id sapien. Pellentesque nec orci mi, in pharetra ligula. Nulla facilisi. Nulla
+                        facilisi. Mauris convallis venenatis massa, quis consectetur felis ornare quis. Sed aliquet nunc ac ante molestie ultricies. Nam pulvinar ultricies bibendum.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default btn-flat" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success">Ok</button>
+                </div>
+            </div>
+            <!-- modal-content -->
+        </div>
+        <!-- modal-dialog -->
+    </div>
+    @Scripts.Render("~/bundles/scriptBottom?v=50")
+    @*<script src="/Theme/js/vendor.bundle.js"></script>
+        <script src="/Theme/js/app.bundle.js"></script>*@
+    @*<script src="//cdn.datatables.net/1.10.13/js/jquery.dataTables.min.js"></script>
+        <script src="//cdn.datatables.net/1.10.13/js/dataTables.bootstrap.min.js"></script>*@
+
+    @*<script src="/Content/admin/assets/libs/popper.js/dist/umd/popper.min.js"></script>*@
+    @*<script src="/Content/admin/assets/libs/bootstrap/dist/js/bootstrap.min.js"></script>*@
+    @*<script src="/Content/admin/assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js"></script>*@
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.2/js/buttons.flash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.2/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.10.12/sorting/datetime-moment.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <!--Wave Effects -->
+    @*<script src="/Content/admin/dist/js/waves.js"></script>*@
+    <!--Menu sidebar -->
+    @*<script src="/Content/admin/dist/js/sidebarmenu.js"></script>*@
+    <!--Custom JavaScript -->
+    @*<script src="/Content/admin/dist/js/Date.js"></script>*@
+    @*<script src="/Content/admin/dist/js/custom.min.js"></script>*@
+    @*<script src="/Theme/js/site.js"></script>*@
+
+    @*<script src="~/Theme/plugins/Select2/select2.min.js"></script>*@
+
+    <script>
+        $(document).on("click", ".color-ddl .dropdown-menu li", function () {
+            if ($(this).data("value") != "") {
+                $(this).parents(".color-ddl").removeClass("open show");
+                $(this).parents(".dropdown-menu").removeClass("show");
+                $(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("value", $(this).data("value"));
+                $(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("color", $(this).data("color"));
+                $(this).parents(".color-ddl").find(".dropdown-toggle placeholder").eq(0).html($(this).html());
+            }
+            else {
+                let $this = $(this).parents(".color-ddl").eq(0);
+                let plc = $($this).find(".dropdown-toggle placeholder").eq(0);
+                $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+                $(plc).html($(plc).data("placeholder"));
+            }
+            if ($(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("calendar") != "") {
+                $(this).parents(".color-ddl").removeClass("open show");
+                $(this).parents(".dropdown-menu").removeClass("show");
+                $('#calender').fullCalendar('rerenderEvents');
+            }
+        })
+        function updateColorddl(reset, elm) {
+            let $this = $(elm).parents(".color-ddl").eq(0);
+            if ($($this).find(".dropdown-toggle").eq(0).data("value") != "") {
+                let ddlVal = $($this).find(".dropdown-toggle").eq(0).data("value");
+                let color = $($this).find(".dropdown-menu li[data-value='" + ddlVal + "']").eq(0).html();
+                $($this).find(".dropdown-toggle placeholder").eq(0).html(color != "" ? color : "");
+            }
+            else {
+                let plc = $($this).find(".dropdown-toggle placeholder").eq(0);
+                $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+                $(plc).html($(plc).data("placeholder"));
+            }
+            if (reset) {
+                let plc2 = $($this).find(".dropdown-toggle placeholder").eq(0);
+                $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+                $(plc2).html($(plc2).data("placeholder"));
+            }
+
+        }
+
+        $(document).keydown(function (event) {
+            if (event.keyCode == 27) {
+                hideModal("#addtaskmodal");
+                hideModal("#addtaskmodalprojectdetails");
+                hideModal("#projectnotemodal");
+                hideModal("#followupmodal");
+            }
+            if (event.keyCode == 13) {
+                $(".notify_confirm_bb").click();
+            }
+        });
+        $hs(window).on("load", function () {
+            try {
+                var menuItem = [];
+                $(".nav-pills a").each(function () {
+                    try {
+                        if ($(this).attr("href").toLowerCase().includes(window.location.pathname.toLowerCase())) {
+                            menuItem.push(this);
+                        }
+                    }
+                    catch (ex) { }
+                })
+                if (menuItem.length > 0) {
+                    var curItem = $(".nav-pills a[href='" + window.location.pathname + "']");
+                    curItem.parent("li").addClass("active");
+                    var parentUL = curItem.parents(".nav-sub").eq(0);
+                    if (parentUL.length > 0) {
+                        $(parentUL).css("display", "block");
+                        $(parentUL).parents("li.nav-dropdown").eq(0).addClass("open");
+                    }
+                }
+            }
+            catch (e) { }
+        })
+    </script>
+
+    <script>
+        try {
+            $('.datetime').datetimepicker({
+                format: 'd/m/Y H:i',
+                step: 5
+            });
+        }
+        catch (ex) { }
+        //autocompleteProject in task modal
+
+
+        $("#Projctid").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '/Getdata/Project',
+                    type: "POST",
+                    dataType: "json",
+                    data: { prefix: request.term },
+                    success: function (data) {
+                        //console.log(data);
+                        $("#Projct").val("");
+                        if (data.length > 0) {
+                            response($.map(data, function (item) {
+                                return { label: item.Name, value: item.Name, val: item.ID }
+                            }))
+                        }
+                        else {
+                            response([{ label: 'No results found.', val: "" }]);
+                            $("#Projctid").val("");
+                            $("#Projct").val("");
+                        }
+                    }
+                })
+            },
+            appendTo: "#addtaskmodal",
+            select: function (event, ui) {
+                //console.log(ui.item.val)
+                $("#Projct").val(ui.item.val);
+            },
+            messages: {
+                noResults: '',
+                results: function (resultsCount) { }
+            },
+            search: function (e, u) {
+                $(this).addClass('autoloader');
+            },
+            response: function (e, u) {
+                $(this).removeClass('autoloader');
+            }
+        });
+
+    </script>
+    @RenderSection("scripts", required: false)
+    <script>
+        $(function () {
+            $(".datepicker").datepicker(
+                { dateFormat: 'dd/mm/yy' }
+            );
+            $('.datepickermax').datepicker({
+                dateFormat: "dd/mm/yy",
+                defaultDate: "+1w",
+                changeMonth: true,
+                numberOfMonths: 1,
+                maxDate: new Date()
+            })
+            $('.datepickermin').datepicker({
+                dateFormat: "dd/mm/yy",
+                changeMonth: true,
+                numberOfMonths: 1,
+                minDate: new Date()
+            })
+            $(".eltext").click(function () {
+                $(this).toggleClass("elremove");
+            })
+        });
+    </script>
+    <script>
+        function tog(t) {
+            if ($(t).next("ul").eq(0).css("display") == "block") {
+                $(t).next("ul").eq(0).slideUp(200);
+            }
+            else {
+                $(t).next("ul").eq(0).slideDown(200);
+            }
+        }
+
+
+        $(document).click(function (e) {
+            if (!$(e.target).is('.chk-list-box,.chk-list-box *')) {
+                $('.tblDrop').slideUp(100);
+            }
+        });
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            if ($("#app_topnavbar-wrapper").hasClass("active-noti")) {
+                $("#app_topnavbar-wrapper .dropdown.noti").append(`
+<div class='noti-box' id="noti-box">
+<h2><span>`+ $('#app_topnavbar-wrapper .avatar-menu span.name').eq(0).text() + `</span>Currently you have ` + $("#nt-count").text() + ` notifications.</h2>
+</div>
+`);
+            }
+            $(document).on("click", ".active-noti", function () {
+                $(this).removeClass("active-noti");
+            })
+        })
+
+    </script>
+    @if (currentdate != date && not_count > 0)
+    {
+        <script>
+            $("#app_topnavbar-wrapper").addClass("active-noti");
+        </script>
+    }
+</body>
+</html>
+

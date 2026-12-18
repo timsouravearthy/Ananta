@@ -1,0 +1,322 @@
+﻿@model Ananta.Models.HospitalModal
+@{
+    var profile = (TempData["profile"] == null) ? "0" : TempData["profile"].ToString();
+    if (Model.ID>0)
+    {
+        ViewBag.Title = "  Update Hospital";
+    }
+    else
+    {
+        ViewBag.Title = "  Add New Hospital";
+    }
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+
+}
+<style>
+    .togglebutton label input[type="checkbox"] {
+        position: initial;
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+        margin-top: -4px;
+    }
+</style>
+<script src="~/Scripts/Custom/DateValidation.js"></script>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <ul class="menunav nav nav-tabs">
+                @* <li class="active"><a data-toggle="tab" class="active" href="#home">Profile</a></li>
+        <li><a data-toggle="tab" href="#menu3">Emergency Contacts</a></li>
+        <li><a data-toggle="tab" href="#menu1">Bank Details</a></li>
+        <li><a data-toggle="tab" href="#menu2">Documents</a></li>*@
+            </ul>
+            <div class="tab-content">
+                <div id="home" class="tab-pane fade in active show">
+                    <br />
+                    @using (Html.BeginForm())
+                    {
+                        @*@Html.AntiForgeryToken()*@
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="row">
+                    @Html.HiddenFor(model => model.ID)
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Hospital Name</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "text-box form-control  focused-in", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Hospital Code</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Code, new { htmlAttributes = new { @class = "text-box form-control  focused-in", @required = "required",@readonly= "required", @sl = Model.Code } })
+                                @Html.ValidationMessageFor(model => model.Code, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "text-box form-control ", @required = "required", @type = "email" } })
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.Label("Mobile No", htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.MobileNo, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "10", @required = "required", @type = "number" } })
+                                @Html.ValidationMessageFor(model => model.MobileNo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.Label("Phone No", htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.PhoneNo, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "10", @type = "number" } })
+                                @Html.ValidationMessageFor(model => model.PhoneNo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.Label("WebSite", htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Website, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "15" } })
+                                @Html.ValidationMessageFor(model => model.Website, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Regitration Date</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.RegitrationDate, new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.RegitrationDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Country</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.CountryID, new SelectList(Anantaa.Utils.DropDownList.GetCountry(), "ID", "Name"), "Select Country", new { @class = "text-box form-control ", @required = "required" })
+                                @Html.ValidationMessageFor(model => model.CountryID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>State</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.StateID, new SelectList(Anantaa.Utils.DropDownList.GetStatebyCountryID(797), "ID", "Name"), "Select State", new { @class = "text-box form-control ", @required = "required" })
+                                @Html.ValidationMessageFor(model => model.StateID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>District</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.DistrictID, new SelectList(Anantaa.Utils.DropDownList.GetDistrictbyStateID(73), "ID", "Name"), "Select District", new { @class = "text-box form-control ", @required = "required" })                                @Html.ValidationMessageFor(model => model.DistrictID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Address</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "text-box form-control ", @required = "required" } })
+                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <br /> <br />
+                            <div class="">
+                                <div class="flexx">
+                                    <label>Is Active</label>
+                                    <div class="togglebutton ch">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.Active, new { @class = "toggle-info" })
+                                        </label>
+                                    </div>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.Active, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>APG Test Amount</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.APGAmount, new { htmlAttributes = new { @class = "text-box form-control ", @required = "required", @type = "number" } })
+                                @Html.ValidationMessageFor(model => model.APGAmount, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>HRV Test Amount</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.HRVAmount, new { htmlAttributes = new { @class = "text-box form-control ", @required = "required",@type = "number" } })
+                                @Html.ValidationMessageFor(model => model.HRVAmount, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                        <div class="btn-cover">
+                            <a class="btn btn-primary btn-flat" href="/Hospital">Cancel<div class="ripple-container"></div></a>
+                            <input type="submit" value="Save" class="btn btn-green" />
+                        </div>
+                    }
+                </div>
+           
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/ckeditor/ckeditor.js"></script>
+<script src="/ckeditor/adapters/jquery.js"></script>
+<script>
+        
+</script>
+@{
+
+    string data2 = (TempData["Error"] == null) ? "0" : TempData["Error"].ToString();
+    string data1 = (TempData["roleiderror"] == null) ? "0" : TempData["roleiderror"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                $("#lblmsg10").show();
+            }
+            if (@data1 == 1) {
+                $("#lblmsg20").show();
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>
+
+<script>
+    //CKEDITOR.replace('EmailBody', {
+    //    //htmlEncodeOutput: true
+    //    language: 'en'
+    //});
+   // //$('#EmailSigntuare').ckeditor();
+    $(document).ready(function () {
+
+        function HostitalCode() {
+           
+            var dist = $("#DistrictID option:selected").text();
+            var State = $("#StateID option:selected").text();
+            dist = (dist[0] + dist[1]).toUpperCase();
+            State = (State[0] + State[1]).toUpperCase();
+            var sl = $("#Code").attr('sl');
+            var valid = !isNaN(sl) && Number.isInteger(parseFloat(sl));;
+            if (!valid) {
+                sl = sl.slice(4);
+            }
+            if (sl != '') {
+                var data = State + dist + sl;
+                $("#Code").val(data);
+            }
+            else {
+                $("#Code").val('');
+            }
+        };
+        $("#CountryID").change(function () {
+            if ($("#CountryID").val() != null && $("#CountryID").val() != "") {
+                $.ajax({
+                    url: "/Master/GetState",
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    data: JSON.stringify({ ID: $(this).val() }),
+                    success: function (data) {
+                        //console.log(html);
+                        var dropdown = document.getElementById('StateID');
+                        dropdown.innerHTML = '';
+                        var df = document.createElement('option');
+                        df.value = 0;
+                        df.textContent = "Select State";
+                        dropdown.appendChild(df);
+                        if (data.length > 0) {
+                            data.forEach(function (item) {
+                                var option = document.createElement('option');
+                                option.value = item.ID;
+                                option.textContent = item.Name;
+                                dropdown.appendChild(option);
+                            });
+                        }
+                        var District = document.getElementById('DistrictID');
+                        District.innerHTML = '';
+                        var ddf = document.createElement('option');
+                        ddf.value = 0;
+                        ddf.textContent = "Select District";
+                        District.appendChild(ddf);
+                    },
+                    failure: function (response) {
+
+                    },
+                    async: true,
+                    processData: false
+                });
+            }
+        });
+        $("#StateID").change(function () {
+            if ($("#StateID").val() != null && $("#StateID").val() != "") {
+                $.ajax({
+                    url: "/Master/GetDistrict",
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    data: JSON.stringify({ ID: $(this).val() }),
+                    success: function (data) {
+                        //console.log(html);
+                        var dropdown = document.getElementById('DistrictID');
+                        dropdown.innerHTML = '';
+                        var df = document.createElement('option');
+                        df.value = 0;
+                        df.textContent = "Select District";
+                        dropdown.appendChild(df);
+                        if (data.length > 0) {
+                            data.forEach(function (item) {
+                                var option = document.createElement('option');
+                                option.value = item.ID;
+                                option.textContent = item.Name;
+                                dropdown.appendChild(option);
+                            });
+                        }
+
+                    },
+                    failure: function (response) {
+
+                    },
+                    async: true,
+                    processData: false
+                });
+            }
+            HostitalCode();
+        });
+        $("#DistrictID").change(function () {
+            HostitalCode();
+        });
+    });
+</script>
+
+@Scripts.Render("~/bundles/jqueryval")

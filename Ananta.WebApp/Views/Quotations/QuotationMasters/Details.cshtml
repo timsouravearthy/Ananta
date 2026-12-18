@@ -1,0 +1,83 @@
+﻿@model Ananta.Models.QuotationMaster
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>QuotationMaster</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.EnquiryRef)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EnquiryRef)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EnquiryDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EnquiryDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.OfferNo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.OfferNo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.OfferDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.OfferDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Type)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Type)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedOn)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedOn)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Project.ProjectName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Project.ProjectName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SystemUser.FirstName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SystemUser.FirstName)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

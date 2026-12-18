@@ -1,0 +1,138 @@
+﻿@model IEnumerable<Ananta.Models.TestReportList_WebApp_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = " Test History";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="row">
+                    @*<div class="col-sm-1">
+                            <div class="form-group">
+                                <label>Report Type</label>
+                                <select id="Type" name="Type" class="text-box form-control" onchange="OnChangeReportType(this)">
+                                    <option value="Details View">Details View</option>
+                                    <option value="Summary View">Summary View</option>
+                                </select>
+                            </div>
+                        </div>*@
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label>Hospital</label>
+                            <div class="">
+                                @Html.DropDownList("HospitalID", new SelectList(Anantaa.Utils.DropDownList.GetHospital(), "ID", "Name"), "Select Hospital", new { @class = "text-box form-control " })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label>Machine</label>
+                            <div class="">
+                                @Html.DropDownList("MachineID", new SelectList(Anantaa.Utils.DropDownList.GetMachine(), "ID", "Name"), "Select Machine", new { @class = "text-box form-control " })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <div class="">
+                                @Html.Editor("StartDate", new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate" } })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <div class="">
+                                @Html.Editor("EndDate", new { htmlAttributes = new { @class = "text-box form-control  datepicker isdate" } })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-1">
+                        <div class="">
+                            <div class="btn-cover" style="background: transparent; border-top:none; ">
+                                <button type="submit" id="btn-Search" value="Save" class="btn btn-green" style="padding:12px 14px;">Search</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div id="DetailsPartial">
+                @Html.Partial("PartialViewTestHistory")
+            </div>
+        </div>
+    </div>
+</div>
+@{
+
+    string data2 = (TempData["Saveuser"] == null) ? "0" : TempData["Saveuser"].ToString();
+}
+<script>
+    function OpenModel(that) {
+        alert("Working");
+    }
+    function DownloadExcel(that) {
+        var link = document.createElement('a');
+        link.href = $(that).attr('data'); //'https://embananta.goldenbuzz.in/uploads/Report/2425RETE0009_Test%20_07032024_1658_HRV.xls';
+        link.download = '';
+
+        // Append the link to the body
+        document.body.appendChild(link);
+
+        // Trigger a click on the link
+        link.click();
+
+        // Remove the link from the document
+        document.body.removeChild(link);
+    }
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Update User Successfully ");
+            }
+        }
+        catch (ex) { }
+        $("#btn-Search").click(function () {
+            var HospitalID = $('#HospitalID').val();
+            var MachineID = $('#MachineID').val();
+           // openL();
+            var FromDate = $("#StartDate").val();
+            var ToDate = $("#EndDate").val();
+            var url = "/TestHistory/search?HospitalID=" + HospitalID + "&MachineID=" + MachineID + "&Startdate=" + FromDate + "&Enddate=" + ToDate;
+            $("#DetailsPartial").load(url, function () {
+                restdtTable();
+                // closeL();
+            })
+            /*var type = $("#Type").val();
+            if (type == "Summary View") {
+                var url = "/TestHistory/searchSummaryView?HospitalID=" + HospitalID + "&MachineID=" + MachineID + "&Startdate=" + FromDate + "&Enddate=" + ToDate;
+                $("#SummaryPartial").load(url, function () {
+                    $("#DetailsPartial").html('');
+                    restdtTable();
+                    // closeL();
+                })
+                $("#DetailsPartial").hide();
+                $("#SummaryPartial").show();
+            }
+            else {
+                var url = "/TestHistory/search?HospitalID=" + HospitalID + "&MachineID=" + MachineID + "&Startdate=" + FromDate + "&Enddate=" + ToDate;
+                $("#DetailsPartial").load(url, function () {
+                    $("#SummaryPartial").html('');
+                    restdtTable();
+                    // closeL();
+                })
+                $("#SummaryPartial").hide();
+                $("#DetailsPartial").show();
+
+            }*/
+
+        });
+    });
+    function OnChangeReportType(That) {
+
+    }
+</script>

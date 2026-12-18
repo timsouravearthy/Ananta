@@ -1,0 +1,871 @@
+﻿@model Ananta.Models.QuotationMasterModal
+
+@{
+    ViewBag.Title = "Update Quotation";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '/QuotationMasters/GetAutoGenerateOfferNo',
+            type: "GET",
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function (data) {
+                $("#OfferNo").val(data);
+            },
+            error: function () {
+            }
+        })
+    })
+    function addproperty() {
+        var projectID = $("#ProjectID").val();
+        $.ajax({
+            url: '/QuotationMasters/GetQuotationData',
+            type: "GET",
+            data: { "projectID": projectID },
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function (data) {
+                if (data != null && data != 0) {
+                    $("#addquoationdiv").empty();
+                    $("#addquoationdiv").show();
+                    $.each(data.data, function (index, row) {
+                        $("#addquoationdiv").append('<div class="col-sm-11 rq" ><div class="form-group"><label>Customer Name</label><div class=""><input autofocus="True" class="form-control text-box myattr" data-val="true" data-val-required="" value="' + row.Company + '"id="Label" disabled="disabled" name="Label" type="text"></div><span class="field-validation-valid text-danger" style="display:none" data-valmsg-for="Label" data-valmsg-replace="true">This field is required</span></div></div><div class="col-sm-11 rq" ><div class="form-group"><label>Customer Address</label><div class=""><input autofocus="True" class="form-control text-box myattr" data-val="true" data-val-required="" value="' + row.Address + '"id="Label" name="Label" disabled="disabled" type="text"></div><span class="field-validation-valid text-danger" style="display:none" data-valmsg-for="Label" data-valmsg-replace="true">This field is required</span></div></div><div class="col-sm-11 rq" ><div class="form-group"><label>Contact Person</label><div class=""><input autofocus="True" class="form-control text-box myattr" data-val="true" data-val-required="" value="' + row.People + '"id="Label" disabled="disabled" name="Label" type="text"></div><span class="field-validation-valid text-danger" style="display:none" data-valmsg-for="Label" data-valmsg-replace="true">This field is required</span></div></div><div class="col-sm-11 rq" ><div class="form-group"><label>Phone</label><div class=""><input autofocus="True" class="form-control text-box myattr" data-val="true" data-val-required="" value="' + row.Mobile + '"id="Label" disabled="disabled" name="Label" type="text"></div><span class="field-validation-valid text-danger" style="display:none" data-valmsg-for="Label" data-valmsg-replace="true">This field is required</span></div></div><div class="col-sm-11 rq" ><div class="form-group"><label>Email id</label><div class=""><input autofocus="True" class="form-control text-box myattr" data-val="true" data-val-required="" value="' + row.Email + '"id="Label" disabled="disabled" name="Label" type="text"></div><span class="field-validation-valid text-danger" style="display:none" data-valmsg-for="Label" data-valmsg-replace="true">This field is required</span></div></div>');
+                        $("#EnquiryDate").val(row.Enquirydate);
+                        $("#EnqDate").val(row.Enquirydate);
+                        $("#EnquiryRef").val(row.Projectid);
+                        $("#EnqRef").val(row.Projectid);
+                        $("#OfferDate").val(row.Offerdate);
+                        $("#Type").val(row.Type);
+                        $("#ProjectType").val(row.Type);
+                        return false;
+                    });
+                }
+                else {
+                    $("#addquoationdiv").empty();
+                    $("#addquoationdiv").hide();
+                    $("#Lblshow").hide();
+                }
+            },
+            error: function () {
+                $("#addquoationdiv").empty();
+                $("#addquoationdiv").hide();
+                $("#Lblshow").hide();
+            }
+        })
+    }
+    function showrateperitem(id, that) {
+        $.ajax({
+            url: '/QuotationMasters/GetRatePerUnit',
+            type: "GET",
+            data: { id: id },
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function (data) {
+                $hs(that).parents("tr").eq(0).find("#RatePerUnit").val(data);
+            },
+            error: function () {
+            }
+        })
+    }
+    function resetClone(elm) {
+        if (!$(elm).hasClass("multi-table")) {
+            elm = $(elm).parents(".multi-table").eq(0);
+        }
+        if ($(elm).find("tbody tr").length > 1) {
+            $(elm).find("tbody tr").each(function () {
+                $(this).find(".remove-clone").eq(0).show();
+            })
+        }
+        else {
+            $(elm).find("tbody tr").eq(0).find(".remove-clone").eq(0).hide();
+        }
+    }
+    function initClone(elm, isempty) {
+        try {
+            if (elm != undefined) {
+                var tbl = $(elm);
+                if (tbl.length > 0) {
+                    var tr_th = $(tbl).find("thead").find("tr").eq(1).clone();
+                    if (isempty == true) {
+                        $(tbl).find("tbody").html("").append(tr_th);
+                    }
+                    else {
+                        $(tbl).find("tbody").append(tr_th);
+                    }
+                    resetClone(elm);
+                    multiTableCallback(elm);
+                }
+
+            }
+        }
+        catch (Ex) { console.log("Error from cloneinit") }
+
+    }
+    function priceoffer() {
+        //$hs("#pricetab").append("");
+        $hs("#tblPriceDetails").find(".copyTr").empty();
+        var x = $hs("#tblTechDetails tbody tr").clone();
+        $(x).each(function () {
+            var checkboxHTML = `<td>
+            <input type="checkbox" id="pricecheck" class="chkbx" name="pricecheck" checked="checked" />
+            <input type="hidden" id="pricecheck1" class="chks" name="pricecheck1" value="true" />
+            </td>
+            `;
+            $(this).addClass("copyTr");
+            $(this).find("td:last").empty().append($(checkboxHTML));
+            $(this).find("td:first").remove();
+            $(this).find("#ItemID").remove();
+            //$(this).append('<td><div class="form-group is-empty"><input type="text" id="custmitemdelivery" name="custmitemdelivery" class="form-control"></div></td>');
+            //$(this).append('<td><div class="form-group is-empty"><input type="text" id="custmitemremarks" name="custmitemremarks" class="form-control"></div></td>');
+            //$(this).append(checkboxHTML);
+            $(x).find("select").each(function () {
+                if ($(this).data("value") != undefined) {
+                    $(this).val($(this).data("value"));
+                }
+            })
+        })
+        $hs(x).find(".hideitem").remove();
+        $hs(x).find(".disableditem").attr("disabled", true);
+        $("#pricetab").prepend(x);
+        if ($("#tblPriceDetails tbody tr:not(.copyTr)").length == 0) {
+            initClone($("#tblPriceDetails"), false);
+        }
+    }
+    function multiTableCallback(elm) {
+        if (!$(elm).hasClass("multi-table")) {
+            elm = $(elm).parents(".multi-table").eq(0);
+        }
+    }
+    $(document).ready(function () {
+        $hs(document).on("change", ".ddlCurrency", function () {
+            $(this).attr("data-value", $(this).val());
+        })
+        $hs(document).on("change", ".ddl-items ", function () {
+            $(this).parents("tr").find("#Itemnanme").val("");
+            $(this).parents("tr").find("#ItemID").val("");
+        })
+        $hs(document).on("click", ".remove-clone", function () {
+            var multTable = $(this).parents(".multi-table").eq(0);
+            $(this).parents("tr").remove();
+            resetClone(multTable);
+            multiTableCallback(this);
+        })
+        $hs(document).on("click", ".add-clone", function () {
+            var tbl = $(this).parents(".multi-table").eq(0);
+            var tr_th = $(tbl).find("thead").find("tr").eq(1).clone();
+            $(tbl).find("tbody").append(tr_th);
+            resetClone(this);
+            multiTableCallback(this);
+        })
+        // initClone($("#tblTechDetails"), true);
+    })
+</script>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @Html.HiddenFor(model => model.ID)
+                <ul class="menunav nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" class="active" href="#home">Quotation</a></li>
+                    <li><a data-toggle="tab" href="#menu1">Technical Details</a></li>
+                    <li><a data-toggle="tab" href="#menu2" onclick="priceoffer()">Price Offer</a></li>
+                    <li><a data-toggle="tab" href="#menu3">Commercial Terms</a></li>
+                    <li><a data-toggle="tab" href="#menu4">Techno/Commercial</a></li>
+                </ul>
+                <br />
+                <div class="tab-content">
+                    <div id="home" class="tab-pane fade in active show">
+                        <div class="row">
+                            <div class="row col-sm-6">
+                                <div class="col-sm-11">
+                                    <div class="form-group">
+                                        <label>Project Name</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Projectname, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.HiddenFor(model => model.Projectname)
+                                            @Html.ValidationMessageFor(model => model.Projectname, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="form-group">
+                                        <label>Customer Name</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Customername, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.HiddenFor(model => model.Customername)
+                                            @Html.ValidationMessageFor(model => model.Customername, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="form-group">
+                                        <label>Customer Address</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Customeraddress, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.HiddenFor(model => model.Customeraddress)
+                                            @Html.ValidationMessageFor(model => model.Customeraddress, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="form-group">
+                                        <label>Contact Person</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Contactperson, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.HiddenFor(model => model.Contactperson)
+                                            @Html.ValidationMessageFor(model => model.Contactperson, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="form-group">
+                                        <label>Phone</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.HiddenFor(model => model.Phone)
+                                            @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="form-group">
+                                        <label>Email id</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Emailid, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.HiddenFor(model => model.Emailid)
+                                            @Html.ValidationMessageFor(model => model.Emailid, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-sm-6">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Enquiry Ref.</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.EnquiryRef, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.HiddenFor(model => model.Projectname)
+                                            @Html.ValidationMessageFor(model => model.Projectname, "", new { @class = "text-danger" })
+                                            @Html.ValidationMessageFor(model => model.EnquiryRef, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Enquiry Date</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.EnquiryDate, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.ValidationMessageFor(model => model.EnquiryDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Offer No</label>
+
+                                        <div class="">
+                                            @Html.EditorFor(model => model.OfferNo, new { htmlAttributes = new { @class = "text-box focused-in form-control", @maxlength = "150", @disabled = "disabled" } })
+                                            @Html.ValidationMessageFor(model => model.EnquiryRef, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Offer Date</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.OfferDate, new { htmlAttributes = new { @class = "form-control datepicker", @disabled = "disabled" } })
+                                            @Html.ValidationMessageFor(model => model.OfferDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Type</label>
+                                        <div class="">
+                                            @Html.EditorFor(model => model.Type, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off", @disabled = "disabled" } })
+                                            @Html.ValidationMessageFor(model => model.Projectname, "", new { @class = "text-danger" })
+                                            @Html.ValidationMessageFor(model => model.Type, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                               
+                            </div>
+                        </div>
+                    </div>
+                    <div id="menu1" class="tab-pane fade in">
+                        <div class="card-body">
+                            <table class="multi-table" id="tblTechDetails">
+                                <thead>
+                                    <tr>
+                                        <th>Group Name</th>
+                                        <th>Item Name</th>
+                                        <th>Quantity</th>
+                                        <th>Rate Per Unit</th>
+                                        <th>Currency</th>
+                                        <th>Discount</th>
+                                        <th>Delivery</th>
+                                        <th>Remarks</th>
+                                        <th>Reference</th>
+                                        <th></th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.DropDownList("GroupItemID", new SelectList(ViewBag.itemgroup, "ID", "Name"), "Select Group", new { @class = "ddl-items text-box form-control hideitem chkgroupitem", @name = "grp[]" })
+                                        </td>
+                                        <td>
+                                            @Html.Editor("Itemnanme", new { htmlAttributes = new { @class = "text-box form-control itemautoddl disableditem chkitem", autocomplete = "off" } })
+                                            <input id="ItemID" name="ItemID" type="hidden" class="chkitem">
+                                        </td>
+                                        <td>
+                                            @Html.Editor("Qty", new { htmlAttributes = new { @class = "text-box form-control disableditem qtymargn chkqty dscntcheck", @type = "number", autocomplete = "off" } })
+                                        </td>
+                                        <td>
+                                            @Html.Editor("RatePerUnit", new { htmlAttributes = new { @class = "text-box form-control disableditem rpumargn chkrateperunit dscntcheck", autocomplete = "off" } })
+                                        </td>
+                                        <td>
+                                            <select id="Currency" name="Currency" class="ddlCurrency form-control disableditem curencymargn">
+                                                <option value="EUR">EUR</option>
+                                                <option value="INR" selected>INR</option>
+                                                <option value="USD">USD</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            @Html.Editor("Discount", new { htmlAttributes = new { @class = "text-box form-control disableditem dscntmargin dscntcheck", autocomplete = "off" } })
+                                        </td>
+                                        <td>
+                                            @Html.Editor("Delivery", new { htmlAttributes = new { @class = "text-box form-control disableditem dscntmargin", autocomplete = "off" } })
+                                        </td>
+                                        <td>
+                                            @Html.Editor("Remarks", new { htmlAttributes = new { @class = "text-box form-control disableditem dscntmargin", autocomplete = "off" } })
+                                        </td>
+                                        <td>
+                                            @Html.Editor("Reference", new { htmlAttributes = new { @class = "text-box form-control disableditem dscntmargin", autocomplete = "off" } })
+                                        </td>
+                                        <td class="text-center">
+                                            <button type="button" class="ac-btn remove-clone btn btn-danger btn-fab animate-fab btn-fab-sm">
+                                                <i class="zmdi zmdi-minus"></i>
+                                                <div class="ripple-container"></div>
+                                            </button>
+                                            <input type="hidden" id="consuID" />
+                                        </td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.QuotationTechnical != null)
+                                    {
+                                        foreach (var item in Model.QuotationTechnical)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @Html.DropDownList("GroupItemID", new SelectList(Anantaa.Utils.DropDownList.GetItemGroup(), "ID", "ItemGroup", item.ItemGroupID), "Select Industry", new { @class = "text-box form-control chkgroupitem", @name = "grp[]" })
+                                                </td>
+                                                <td>
+                                                    <input autocomplete="off" class="text-box form-control itemautoddl disableditem chkitem" id="Itemnanme" name="Itemnanme" type="text" value="@item.Item">
+
+                                                    <input id="ItemID" name="ItemID" type="hidden" value="@item.ItemID" class="chkitem">
+                                                </td>
+                                                <td>
+                                                    <input autocomplete="off" class="text-box form-control disableditem qtymargn chkqty dscntcheck" id="Qty" name="Qty" type="number" value="@item.Qty">
+                                                </td>
+                                                <td>
+                                                    <input autocomplete="off" class="text-box form-control disableditem rpumargn chkrateperunit dscntcheck" id="RatePerUnit" name="RatePerUnit" type="text" value="@item.RatePerUnit">
+                                                </td>
+                                                <td>
+                                                    <select id="Currency" name="Currency" class="ddlCurrency form-control disableditem curencymargn">
+                                                        <option value="EUR">EUR</option>
+                                                        <option value="INR" selected>INR</option>
+                                                        <option value="USD">USD</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input autocomplete="off" class="text-box form-control disableditem dscntmargin dscntcheck" id="Discount" name="Discount" type="text" value="@item.Discount">
+                                                </td>
+                                                <td>
+                                                    <input autocomplete="off" class="text-box form-control disableditem dscntmargin" id="Delivery" name="Delivery" type="text" value="@item.Delivery">
+                                                </td>
+                                                <td>
+                                                    <input autocomplete="off" class="text-box form-control disableditem dscntmargin" id="Remarks" name="Remarks" type="text" value="@item.Remarks">
+                                                </td>
+                                                <td>
+                                                    <input autocomplete="off" class="text-box form-control disableditem dscntmargin" id="Reference" name="Reference" type="text" value="@item.Reference">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="ac-btn remove-clone btn btn-danger btn-fab animate-fab btn-fab-sm">
+                                                        <i class="zmdi zmdi-minus"></i>
+                                                        <div class="ripple-container"></div>
+                                                    </button>
+                                                    <input type="hidden" id="consuID" />
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th colspan="50" class="text-right">
+                                            <button type="button" class="ac-btn add-clone btn btn-primary btn-fab animate-fab btn-fab-sm">
+                                                <i class="zmdi zmdi-plus"></i>
+                                                <div class="ripple-container"></div>
+                                            </button>
+                                        </th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="menu2" class="tab-pane fade in">
+                        <div class="card-body">
+                            <div class="row control-label col-auto">
+                                <table class="multi-table" id="tblPriceDetails">
+                                    <thead>
+                                        <tr>
+                                            <th>Custom Item</th>
+                                            <th>Quantity</th>
+                                            <th>Rate Per Unit</th>
+                                            <th>Currency</th>
+                                            <th>Discount</th>
+                                            <th>Delivery</th>
+                                            <th>Remarks</th>
+                                            <th>Reference</th>
+                                            <th></th>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="form-group">
+                                                    <input type="text" id="custmitemnm" name="custmitemnm" class="form-control" />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <input type="number" id="custmqty" name="custmqty" class="form-control dscntcheck" />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <input type="number" id="custmrate" name="customrate" class="form-control dscntcheck" />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <select id="custmcurrency" name="custmcurrency" class="form-control">
+                                                    <option value="EUR">EUR</option>
+                                                    <option value="INR" selected>INR</option>
+                                                    <option value="USD">USD</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <input type="text" id="custmdiscount" name="custmdiscount" class="form-control dscntcheck" />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <input type="text" id="custmitemdelivery" name="custmitemdelivery" class="form-control" />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <input type="text" id="custmitemremarks" name="custmitemremarks" class="form-control" />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <input type="text" id="custmitmrfrnce" name="custmitmrfrnce" class="form-control" />
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <button type="button" class="ac-btn remove-clone btn btn-danger btn-fab animate-fab btn-fab-sm">
+                                                    <i class="zmdi zmdi-minus"></i>
+                                                    <div class="ripple-container"></div>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pricetab">
+                                        @if (Model.QuotationPrice != null)
+                                        {
+                                            foreach (var item in Model.QuotationPrice)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="text" id="custmitemnm" name="custmitemnm" class="form-control" value="@item.Customitem" />
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="number" id="custmqty" name="custmqty" class="form-control dscntcheck" value="@item.Qty" />
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="number" id="custmrate" name="customrate" class="form-control dscntcheck" value="@item.RatePerUnit" />
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <select id="custmcurrency" name="custmcurrency" class="form-control">
+                                                            <option value="EUR">EUR</option>
+                                                            <option value="INR" selected>INR</option>
+                                                            <option value="USD">USD</option>
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="text" id="custmdiscount" name="custmdiscount" class="form-control dscntcheck" value="@item.Discount" />
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="text" id="custmitemdelivery" name="custmitemdelivery" class="form-control" value="@item.Delivery" />
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="text" id="custmitemremarks" name="custmitemremarks" class="form-control" value="@item.Remarks" />
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="text" id="custmitmrfrnce" name="custmitmrfrnce" class="form-control" value="@item.Reference" />
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <button type="button" class="ac-btn remove-clone btn btn-danger btn-fab animate-fab btn-fab-sm">
+                                                            <i class="zmdi zmdi-minus"></i>
+                                                            <div class="ripple-container"></div>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <th colspan="50" class="text-right">
+                                                <button type="button" class="ac-btn add-clone btn btn-primary btn-fab animate-fab btn-fab-sm">
+                                                    <i class="zmdi zmdi-plus"></i>
+                                                    <div class="ripple-container"></div>
+                                                </button>
+                                            </th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="menu3" class="tab-pane fade in">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Inco Term</label>
+                                    <div class="">
+                                        @Html.DropDownListFor(model => model.IncoTerm, new List<SelectListItem> {
+                                                                      new SelectListItem { Value = "Ex Work" , Text = "Ex Work" },
+                                                                      new SelectListItem { Value = "For Site" , Text = "For Site" }
+                                                                   }, "Select", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.IncoTerm, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Freight</label>
+                                    <div class="">
+                                        @Html.DropDownListFor(model => model.Freight, new List<SelectListItem> {
+                                                                     new SelectListItem { Value = "Customer" , Text = "Customer" },
+                                                                     new SelectListItem { Value = "Valvtech" , Text = "Valvtech" }
+                                                                  }, "Select", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Freight, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Insurance</label>
+                                    <div class="">
+                                        @Html.DropDownListFor(model => model.Insurance, new List<SelectListItem> {
+                                                                     new SelectListItem { Value = "Customer" , Text = "Customer" },
+                                                                     new SelectListItem { Value = "Valvtech" , Text = "Valvtech" }
+                                                                  }, "Select", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Insurance, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Packing and Forwarding %</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.Packing_and_Forwarding, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Packing_and_Forwarding, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Offer validity</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.Offer_Validity, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Offer_Validity, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Minimum Order Value</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.Minimum_Order_Value, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Minimum_Order_Value, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Payment Terms</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.Payment_Term, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Payment_Term, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>GST EXTRA %</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.GST_EXTRA, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.GST_EXTRA, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Documentation</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.Documentation, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Documentation, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Liquidated Damage</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.Liquidated_Damage, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Liquidated_Damage, "", new { @class = "text-danger" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label>Bank Guarantee</label>
+                                    <div class="">
+                                        @Html.EditorFor(model => model.Bank_Guarantee, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.Bank_Guarantee, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label>INSPECTION</label>
+                                    <div class="">
+                                        @Html.TextAreaFor(model => model.INSPECTION, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.INSPECTION, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label>Warranty</label>
+                                    <div class="">
+                                        @Html.TextAreaFor(model => model.Warranty, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.Warranty, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="menu4" class="tab-pane fade in">
+                        <div class="row">
+
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label>Techno Commerical Remarks</label>
+                                    <div class="">
+                                        @Html.TextAreaFor(model => model.TechnoCommercial, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.TechnoCommercial, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="btn-cover">
+                            <a class="btn btn-primary btn-flat" href="/quotationMasters/index">Cancel<div class="ripple-container"></div></a>
+                            <input type="submit" id="btnsave" value="Save" class="btn btn-green" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    $hs(document).on("click", "#btnsave", function () {
+
+        $hs("#tblTechDetails tbody .chkgroupitem").each(function () {
+            if ($(this).val() == null || ($(this).val() == '')) {
+                Notify.alert("Please Select Group Name for each item under technical Details screen");
+                event.preventDefault();
+                CloseEvent();
+                return null;
+            }
+        })
+
+        $hs("#tblTechDetails tbody .chkitem").each(function () {
+            if ($(this).val() == null || ($(this).val() == '')) {
+                Notify.alert("Please Fill Item for each item under technical Details screen");
+                event.preventDefault();
+                CloseEvent();
+                return null;
+            }
+        })
+
+
+
+        $hs("#tblTechDetails tbody .chkqty").each(function () {
+            if ($(this).val() == null || ($(this).val() == '')) {
+                Notify.alert("Please Fill Quantity for each item under technical Details screen");
+                event.preventDefault();
+                CloseEvent();
+                return null;
+            }
+        })
+
+        $hs("#tblTechDetails tbody .chkrateperunit").each(function () {
+            if ($(this).val() == null || ($(this).val() == '')) {
+                Notify.alert("Please Fill Rate Per Unit for each item under technical Details screen");
+                event.preventDefault();
+                CloseEvent();
+                return null;
+            }
+        })
+
+    });
+    ////Auto Complete fill color in modal
+    isAutoCompleate = true;
+    $hs(document).on('keyup', '.itemautoddl', function (e) {
+        if (e.keyCode == "37" || e.keyCode == "39" || e.keyCode == "35" || e.keyCode == "36" || e.keyCode == "38" || e.keyCode == "40" || e.keyCode == "144" || e.keyCode == "20" || e.keyCode == "9" || e.keyCode == "16" || e.keyCode == "17" || e.keyCode == "18" || e.keyCode == "91" || e.keyCode == "93") {
+            isAutoCompleate = false;
+        }
+        else {
+            isAutoCompleate = true;
+        }
+    })
+    $hs(document).on('blur', '.itemautoddl', function (e) {
+        var id = $(this).parents("tr").eq(0).find("#ItemID").val();
+        if (id == null || id == '') {
+            $(this).val("");
+        }
+    })
+    $hs(document).on('focus', '.itemautoddl', function () {
+        try {
+            $hs(this).autocomplete("destroy");
+            $hs(this).removeData("uiAutocomplete");
+        }
+        catch (e) {
+        }
+        var id = $(this).parents("tr").eq(0).find("#GroupItemID").val();
+        var demo = this;
+        $hs(this).autocomplete({
+            source: function (request, response) {
+                minLength: 1
+                $hs.ajax({
+                    url: '/Getdata/Items',
+                    type: "POST",
+                    dataType: "json",
+                    data: { prefix: request.term, id: id },
+                    success: function (data) {
+                        //console.log(data);
+                        //console.log(1);
+                        if (isAutoCompleate == true) {
+                            $(demo).parents("tr").eq(0).find("#ItemID").val("");
+                            if (data.length > 0) {
+                                response($.map(data, function (item) {
+                                    return { label: item.Name, value: item.Name, val: item.ID }
+                                }))
+                            }
+                            else {
+                                response([{ label: 'No results found.', val: "" }]);
+                                $(demo).val("");
+                                $(demo).parents("tr").eq(0).find("#ItemID").val("");
+                                $(demo).parents("tr").eq(0).find("#Itemnanme").val("");
+                            }
+                        }
+                    }
+                })
+            },
+            select: function (event, ui) {
+                //console.log($hs(this).parents("tr").eq(0).find("#ItemID"))
+                $hs(this).parents("tr").eq(0).find("#ItemID").val(ui.item.val);
+                //$hs("#ItemID").val(ui.item.val);
+                showrateperitem(ui.item.val, this);
+            },
+            messages: {
+                noResults: '',
+                results: function (resultsCount) { }
+            },
+            search: function (e, u) {
+                if (isAutoCompleate == true) {
+                    $hs(this).addClass('autoloader');
+                }
+                else {
+                    $hs(this).removeClass('autoloader');
+                }
+            },
+            response: function (e, u) {
+                $hs(this).removeClass('autoloader');
+            }
+        });
+    });
+
+    $hs(document).on("keypress", '.dscntcheck', function (event) {
+        if (event.keyCode == 46 || event.keyCode == 8) {
+            //do nothing
+        }
+        else {
+            if (event.keyCode < 48 || event.keyCode > 57) {
+                event.preventDefault();
+            }
+        }
+    });
+
+    $hs(document).on('change', '.chkbx', function () {
+        //alert();
+        if ($hs(this).prop("checked")) {
+            $hs(this).parents("tr").eq(0).find(".chks").eq(0).val('true');
+        }
+        else {
+            $hs(this).parents("tr").eq(0).find(".chks").eq(0).val('false');
+        }
+    })
+
+</script>

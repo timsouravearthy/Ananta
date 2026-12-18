@@ -1,0 +1,126 @@
+﻿@model IEnumerable<Ananta.Models.GetAllPeople_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Prospects";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+    <script>
+        $(document).ready(function () {
+            $(".click-tr td:not('.c')").click(function () {
+                var host = window.location.origin;
+                window.open(host + "/People/Details/" + $(this).parent("tr").eq(0).data("id"));
+            })
+        });
+    </script>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+                <div class="rb-table">
+                    <div class="tools" style="display:flex">
+                        <div class="extools">
+                        </div>
+                        <div class="searchtools"></div>
+                        <div class="pagination"></div>
+                    </div>
+                    <table @*data-hide="8,9,10,11"*@ data-dishide="8"  class="table @PageAccess.HasExportAccess("people/export") table-hover tablehover striped tblhover dt-none">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Organization</th>
+                                <th>Designation</th>
+                                <th>Contacts</th>
+                                @*<th>Mobile2</th>*@
+                                @*<th>WorkEmail</th>*@
+                                @*<th>PersonalEmail</th>*@
+
+                                <th>Referral Source</th>
+                                @*<th>Referred By</th>*@
+                                @*<th>BNI Region</th>*@
+                                @*<th>Remarks</th>*@
+
+                                <th>Project Type</th>
+                                <th class="order-asc">Created On</th>
+                                <th>Created By</th>
+                                <th class="noExport disable-sort">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="click-tr" data-id="@item.ID">
+
+                                    <td>@item.Name</td>
+
+                                    <td>@item.OrganizationName</td>
+                                    <td>
+                                        <a href="tel:@item.Mobile1" title="@item.Mobile1"><i class="fa fa-phone"></i></a>
+                                        <a href="mailto:@item.WorkEmail" title="@item.WorkEmail"><i class="far fa-envelope"></i></a>
+                                    </td>
+                                    @*<td>@item.Mobile2</td>*@
+                                    @*<td></td>*@
+                                    @*<td>@item.PersonalEmail</td>*@
+                                    <td>@item.Designation</td>
+                                    <td>@item.ReferralSource</td>
+                                    @*<td>@item.ReferredBy</td>*@
+                                    @*<td>@item.BNIRegion</td>*@
+                                    @*<td>@item.Remarks</td>*@
+
+                                    <td>@item.ProjectType</td>
+                                    <td>
+
+                                        @if (item.CreatedOn.Value != null)
+                                        {
+                                          @item.CreatedOn.Value.ToString("dd/MM/yyyy")
+                                        }
+                                        else
+                                        {
+                                            @item.CreatedOn.Value;
+                                        }
+                                    </td>
+                                    <td>@item.CreatedBy</td>
+
+                                    <td class="white-space c">
+                                        <a href="/Project/Index/?peopleID=@item.ID" target="_blank" title="View All Projects"><i class="fa fa-sticky-note"></i></a>
+                                        <a href="/People/Edit/@item.ID" title="Edit"><i class='fas fa-edit'></i></a>
+                                        <a href="/Project/SendEmail/@item.ID" target="_blank" title="Send Email"><i class="fas fa-paper-plane"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+    </div>
+</div>
+
+<script>
+
+
+    function deletePeople(id, t) {
+        var r = confirm('Are you sure to delete this lead?');
+        if (r) {
+
+
+            $.ajax({
+                type: "POST",
+                url: '/PeopleDetails/Delete',
+                data: { "id": id },
+                dataType: "JSON",
+                success: function (data) {
+                    if (data == 1) {
+                        var datatables = $('.table').eq(0).DataTable();
+                        datatables.row($(t).parents("tr")[0]).remove().draw('page');
+                    }
+                    else {
+
+                    }
+                },
+                error: function () {
+
+                }
+            })
+
+        }
+
+    }
+</script>

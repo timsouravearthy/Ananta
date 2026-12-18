@@ -1,0 +1,139 @@
+﻿@model IEnumerable<Ananta.Models.GetHospital_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = " Hospital";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+    
+}
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                       <a class="btn bg-green mr-b-10 @PageAccess.HasAccess("Hospital/AddEdit")" href="/Hospital/AddEdit">Add New</a>                       
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                    <table @*data-hide="8,9,10,11"*@ data-dishide="7" class="table @PageAccess.HasExportAccess("systemusers/export") striped dt-none">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Hospital</th>
+                                <th>Hospital Code</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Phone</th>
+                                <th>Regitration Date</th>
+                                <th>Address</th>
+                                <th>WebSite</th>
+                                <th>APG Test Fee</th>
+                                <th>HRV Test Fee</th>
+                                <th>Created By</th>
+                                <th>Created No</th>
+                                <th>Active</th>
+                                <th class="noExport disable-sort">
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                            <tr>
+                                <td>
+                                    @item.ID
+                                </td>
+                                <td>
+                                    @item.Name
+                                </td>
+                                <td>
+                                    @item.Code
+                                </td>
+                                <td>
+                                    <span class="cptext" title="Click to copy" onclick="copyText(this)"> @item.Email</span>
+                                </td>
+                                <td>
+                                    <span class="cptext" title="Click to copy" onclick="copyText(this)"> @item.MobileNo</span>
+                                </td>
+                                <td>
+                                    <span class="cptext" title="Click to copy" onclick="copyText(this)"> @item.PhoneNo</span>
+                                    @* <a href="tel:@item.Mobile" title="@item.Mobile"><i class="fa fa-phone"></i></a>
+            <a href="mailto:@item.Email" title="@item.Email"><i class="far fa-envelope"></i></a>*@
+                                </td>
+                                <td>@item.RegitrationDate.Value.ToString("dd/MM/yyyy")</td>
+
+                                <td>
+                                    @{string Address = ""; }
+                                    @if (item.Address != null)
+                                    {
+                                        Address += item.Address + ", ";
+                                    }
+                                    @if (item.DistrictName != null)
+                                    {
+                                        Address += item.DistrictName + ", ";
+                                    }
+                                    @if (item.StateName != null)
+                                    {
+                                        Address += item.StateName + ", ";
+                                    }
+                                    @if (item.CountryName != null)
+                                    {
+                                        Address += item.CountryName;
+                                    }
+                                    @Address
+                                </td>
+                                <td>@item.Website</td>
+                                <td>@item.APGAmount</td>
+                                <td>@item.HRVAmount</td>
+                                <td>@item.CreatedOn.ToString("dd/MM/yyyy h:mm tt").Replace("-", "/")</td>
+                                <td>@item.CreatedName</td>
+                                <td>
+                                    @Html.CheckBoxFor(modelItem => item.Active, new { @disabled = !item.Active })
+                                </td>
+
+                                <td>
+                                    <a href="/Hospital/AddEdit/@item.ID" title="Edit"><i class='fas fa-edit'></i></a>
+                                    @*@Html.ActionLink("Details", "Details", new { id = item.ID }) |*@
+                                    @*@Html.ActionLink("Delete", "Delete", new { id = item.ID })*@
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function copyText(that) {
+        document.execCommand("copy");
+    }
+    $(document).on("copy", ".cptext", function () {
+        document.execCommand("copy");
+        event.preventDefault();
+        if (event.clipboardData) {
+            event.clipboardData.setData("text/plain", this.textContent);
+        }
+    })
+</script>
+
+@{
+
+    string data2 = (TempData["Saveuser"] == null) ? "0" : TempData["Saveuser"].ToString();
+
+}
+<script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                toastr.success("Update User Successfully ");
+            }
+        }
+        catch (ex) { }
+
+    });
+</script>

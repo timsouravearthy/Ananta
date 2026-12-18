@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="59ea595e9a4144039ae23cbb59920510" Name="Diagram1">
+        <EntityTypeShape EntityType="AnantaDB.CountryMaster" Width="1.5" PointX="7.5" PointY="2.75" />
+        <EntityTypeShape EntityType="AnantaDB.DistrictMaster" Width="1.5" PointX="12" PointY="2.5" />
+        <EntityTypeShape EntityType="AnantaDB.PageGroupMaster" Width="1.5" PointX="0.75" PointY="8.375" />
+        <EntityTypeShape EntityType="AnantaDB.PageMaster" Width="1.5" PointX="3" PointY="8" />
+        <EntityTypeShape EntityType="AnantaDB.Patient" Width="1.5" PointX="16.5" PointY="1.75" />
+        <EntityTypeShape EntityType="AnantaDB.RoleAcess" Width="1.5" PointX="5.25" PointY="8.125" />
+        <EntityTypeShape EntityType="AnantaDB.StateMaster" Width="1.5" PointX="9.75" PointY="2.5" />
+        <AssociationConnector Association="AnantaDB.FK__StateMast__Count__367C1819" />
+        <AssociationConnector Association="AnantaDB.FK__DistrictM__State__3A4CA8FD" />
+        <AssociationConnector Association="AnantaDB.FK__PageMaste__Group__318258D2" />
+        <AssociationConnector Association="AnantaDB.FK__RoleAcess__PageI__36470DEF" />
+        <EntityTypeShape EntityType="AnantaDB.AuditTrail" Width="1.5" PointX="7.5" PointY="6" />
+        <EntityTypeShape EntityType="AnantaDB.UserPreference" Width="1.5" PointX="7.375" PointY="9.75" />
+        <EntityTypeShape EntityType="AnantaDB.ExceptionLog" Width="1.5" PointX="9.375" PointY="9.75" />
+        <EntityTypeShape EntityType="AnantaDB.Setting" Width="1.5" PointX="10.375" PointY="6.75" />
+        <EntityTypeShape EntityType="AnantaDB.SystemUser" Width="1.5" PointX="14.25" PointY="7.125" />
+        <AssociationConnector Association="AnantaDB.FK__AuditTrail__UID__3B0BC30C" />
+        <AssociationConnector Association="AnantaDB.FK__CountryMa__Creat__339FAB6E" />
+        <AssociationConnector Association="AnantaDB.FK__DistrictM__Creat__3B40CD36" />
+        <AssociationConnector Association="AnantaDB.FK__SystemUse__Distr__52E34C9D" />
+        <AssociationConnector Association="AnantaDB.FK__Patient__Created__4D5F7D71" />
+        <AssociationConnector Association="AnantaDB.FK__StateMast__Creat__37703C52" />
+        <EntityTypeShape EntityType="AnantaDB.Machine" Width="1.5" PointX="18.75" PointY="8.875" />
+        <AssociationConnector Association="AnantaDB.FK__Machine__Created__6477ECF3" />
+        <AssociationConnector Association="AnantaDB.FK__SystemUse__Machi__656C112C" />
+        <EntityTypeShape EntityType="AnantaDB.Payment" Width="1.5" PointX="19.5" PointY="3.125" />
+        <AssociationConnector Association="AnantaDB.FK__Payment__Distric__489AC854" />
+        <AssociationConnector Association="AnantaDB.FK__Patient__Payment__4C6B5938" />
+        <AssociationConnector Association="AnantaDB.FK__Payment__Created__498EEC8D" />
+        <EntityTypeShape EntityType="AnantaDB.Hospital" Width="1.5" PointX="16.5" PointY="7" />
+        <AssociationConnector Association="AnantaDB.FK_Department_Employees" />
+        <AssociationConnector Association="AnantaDB.FK__Hospital__Create__66EA454A" />
+        <AssociationConnector Association="AnantaDB.FK__Machine__Hospita__6383C8BA" />
+        <AssociationConnector Association="AnantaDB.FK__SystemUse__Hospi__60A75C0F" />
+        <EntityTypeShape EntityType="AnantaDB.RoleMaster" Width="1.5" PointX="3" PointY="11.75" />
+        <AssociationConnector Association="AnantaDB.FK__RoleAcess__RoleI__373B3228" />
+        <AssociationConnector Association="AnantaDB.FK__SystemUse__RoleI__3DE82FB7" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

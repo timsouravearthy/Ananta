@@ -1,0 +1,524 @@
+﻿@model Ananta.Models.ProjectModel
+@using Anantaa.Utils.Classes;
+@using RBSCore.Extensions;
+@using Anantaa.Utils
+@{
+    if (ViewBag.Project != null && ViewBag.Projecttype != null && ViewBag.Project != "" && ViewBag.Projecttype != "")
+    {
+        ViewBag.Title = ViewBag.Project + " : " + ViewBag.Projecttype + " : Details";
+    }
+    else
+    {
+        ViewBag.Title = "Details";
+    }
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<style>
+    .icons-popo span {
+        padding: 5px 5px !important;
+        color: #fff !important;
+    }
+
+    .followupbtn:hover .icons-popo {
+        padding: 0px 8px !important;
+        border-radius: 15px;
+    }
+</style>
+<link href="~/Scripts/Custom/addtaskstyle.css" rel="stylesheet" />
+<script src="~/Scripts/Custom/Add_Project_&_FollowUp_Projectdetailspage.js"></script>
+<div id="projectDetail">
+    @Html.Partial("reload_ProjectDetails")
+</div>
+<div class="modal fade" id="EmailDetails" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document" style="max-width:1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EmailHeader"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="EmailBody">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="followupmodal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="followupmodalTitle"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form name="frmfollow" id="frmfollow">
+                <div class="modal-body">
+                    <input type="hidden" id="followtype" name="followtype" />
+                    <input type="hidden" id="projectID" name="projectID" />
+                    <div class="container">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label>People Name:</label>
+                                <div>
+                                    <select id="peopleID" name="peopleID" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Date Followed On</label>
+                                <div class="">
+                                    <input type="text" id="date" name="date" class="form-control datepickermax" required />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Next Follow up Date</label>
+                                <div class="">
+                                    <input type="text" id="followdate" name="followdate" class="form-control datepickermin" />
+                                    <input type="hidden" id="Sysdatetime" value="@DateTime.Now.ToIndianDateTime().ToString("dd/MM/yyyy")" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Remarks</label>
+                                <div class="">
+                                    <textarea type="text" id="remarks" name="remarks" class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cy btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-primary btn" id="btnfollw"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@*NoteModel*@
+<div class="modal fade" id="projectnotemodal" tabindex="-1" role="dialog" aria-labelledby="projectnotemodalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="projectnotemodalLabel">Add Project Note</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="prjctid" />
+                <textarea placeholder="Write..." class="form-control" rows="3" cols="3" id="notetext" style="resize:none;"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary abcx" id="Saveprojectnote">Add</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Add Task Modal Only for Project details page*@
+<div class="modal fade" id="addtaskmodalprojectdetails" tabindex="-1" role="dialog" aria-labelledby="toolabr_modal">
+    <div class="modal-dialog" role="document" style="max-width:600px">
+        <div class="modal-content">
+            <div class="card m-0">
+                <header class="card-heading p-b-20">
+                    <h2 class="card-title" id="taskHeading">Add Task</h2>
+                    <ul class="card-actions icons right-top">
+                        <li>
+                            <a href="javascript:void(0)" onclick='hideModal("#addtaskmodalprojectdetails")' aria-label="Close">
+                                <i class="zmdi zmdi-close"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </header>
+            </div>
+            <div class="modal-body">
+                <div class="continer">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>User Name:</label>
+                                <div>
+                                    <select id="allUserID" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Project Name :</label>
+                                <div>
+                                    <select id="Projct" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Task Priority</label>
+                                <div class="dropdown color-ddl">
+                                    <button class="dropdown-toggle" id="taskPriority" type="button" data-value="" data-color="" data-toggle="dropdown">
+                                        <placeholder data-placeholder="Select Priority">Select Priority</placeholder>
+                                        <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu drps"></ul>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Task Date</label>
+                                <div class="">
+                                    <input type="text" id="taskStrtDate" name="taskStrtDate" class="form-control datetime" required="required" />
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <div class="">
+                                    <input type="text" id="taskTitl" name="taskTitl" class="form-control" maxlength="450" required="required" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <div class="">
+                                    <textarea type="text" id="taskDescriptn" name="taskDescriptn" class="form-control" maxlength="450" required="required"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default btn-flat" onclick='hideModal("#addtaskmodalprojectdetails")'>Cancel</button>
+            <button type="button" onclick="AddTaskDetailsProject()" class="btn btn-primary" id="btnEventAdd">Add</button>
+        </div>
+    </div>
+    <!-- modal-content -->
+</div>
+
+
+
+@*Add Task Modal Only for Project follow page*@
+<div class="modal fade" id="addfollowmodalprojectdetailsFollow" tabindex="-1" role="dialog" aria-labelledby="toolabr_modal">
+    <div class="modal-dialog" role="document" style="max-width:600px">
+        <div class="modal-content">
+            <div class="card m-0">
+                <header class="card-heading p-b-20">
+                    <h2 class="card-title" id="taskHeading">Add follow</h2>
+                    <ul class="card-actions icons right-top">
+                        <li>
+                            <a href="javascript:void(0)" onclick='hideModal("#addfollowmodalprojectdetailsFollow")' aria-label="Close">
+                                <i class="zmdi zmdi-close"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </header>
+            </div>
+            <div class="modal-body">
+                <div class="continer">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Person Name:</label>
+                                <div>
+                                    <select id="PeopleID" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                        @foreach (var item in ViewBag.people)
+                                        {
+                                            <option value="@item.ID">@item.FirstName @item.LastName</option>
+                                        }
+                                        </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Date Followed On</label>
+                                <div class="">
+                                    <input type="text" id="dateFollowedOn" name="dateFollowedOn" class="form-control dateOnly" required="required" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Next Followed Date</label>
+                                <div class="">
+                                    <input type="text" id="nextFollowedDate" name="nextFollowedDate" class="form-control dateOnly" required="required" />
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Follow Up Type</label>
+                                <div>
+                                    <select id="followUpType" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                        <option value="1">Call</option>
+                                        <option value="2">Skype</option>
+                                        <option value="3">Person</option>
+                                        <option value="4">WhatsApp</option>
+                                        <option value="5">Email</option>
+                                        <option value="6">Zoom</option>
+                                        <option value="7">SMS</option>
+                                        <option value="8">Hangouts</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        @*<div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Followed By</label>
+                                <div>
+                                    <select id="allUserID" placeholder="Select" class="form-control">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>*@
+
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Remarks</label>
+                                <div class="">
+                                    <textarea type="text" id="Remark" name="Remark" class="form-control" maxlength="450" required="required"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <!--onclick="AddFollowedUpDetailsProject()"-->
+            <button type="button" class="btn btn-default btn-flat" onclick='hideModal("#addfollowmodalprojectdetailsFollow")'>Cancel</button>
+            <button type="button" class="btn btn-primary" id="btnEventAdd_flower">Add</button>
+        </div>
+    </div>
+    <!-- modal-content -->
+</div>
+
+@if (ViewBag.reloadpagename != null)
+{
+    if (ViewBag.reloadpagename == "ProjectDetails")
+    {
+        <script>
+            $(".detailsdt").addClass("active");
+
+        </script>
+    }
+    if (ViewBag.reloadpagename == "FollowUp")
+    {
+        <script>
+            $(".detailsdt").removeClass("active");
+            $(".followupdt").addClass("active");
+        </script>
+    }
+    if (ViewBag.reloadpagename == "task")
+    {
+        <script>
+            $(".detailsdt").removeClass("active");
+            $(".taskdt").addClass("active");
+        </script>
+    }
+    if (ViewBag.reloadpagename == "ProjectNote")
+    {
+        <script>
+            $(".detailsdt").removeClass("active");
+            $(".projectdt").addClass("active");
+        </script>
+    }
+}
+else
+{
+    <script>
+        $(".detailsdt").addClass("active");
+    </script>
+}
+<script>
+    $(document).ready(function () {
+        $(".btn-update").hide();
+        $(".btn-cancel").hide();
+        $(document).on("click", ".viewEmail", function () {
+            var emailvalue = $(this).prev("input").val();
+            $("#EmailBody").empty()
+            $("#EmailHeader").empty()
+            $("#EmailHeader").append($(this).data("subject"));
+            $("#EmailBody").append(emailvalue);
+            showModal("#EmailDetails");
+        })
+        $(document).on("click", ".editFollow", function () {
+            $(this).parents("tr").find(".btn-update").show();
+            $(this).parents("tr").find(".btn-cancel").show();
+            var elm = $(this).parents("tr");
+            $(this).hide();
+            $(elm).eq(0).find(".deleteFollowup").eq(0).hide();
+            //$(this).find(".deleteFollowup").hide();
+            $(this).next().removeClass("n");
+            $(elm).find(".edit").each(function () {
+                if ($(this).hasClass("etext")) {
+                    $(this).removeClass("eltext");
+                    $(this).empty();
+                    $(this).append('<textarea id="remarks" name="remarks" class="form-control rem">' + $(this).data("value") + '</textarea>')
+                }
+                else {
+                    $(this).empty();
+                    $(this).append('<input type="text" id="followdate" name="followdate" value="' + $(this).data("value") + '" class="form-control datepickermin">')
+                }
+            })
+            $('.datepickermin').datepicker({
+                dateFormat: "dd/mm/yy",
+                changeMonth: true,
+                numberOfMonths: 1,
+                minDate: new Date()
+            })
+            $(elm).find("#followdate").focus()
+        })
+        $(document).on("click", ".btn-update", function () {
+            $(this).attr("disabled", "disabled");
+            $(this).text("Please wait..");
+            var ID = $(this).data("id");
+            var followDate = $(this).parents("tr").find("#followdate");
+            var remarks = $(this).parents("tr").find("#remarks");
+
+            var FDate = followDate.val().split('/');
+            var systemdate = new Date().toJSON().slice(0, 10)
+            var FFDate = FDate[2] + '-' + FDate[1] + '-' + FDate[0];
+
+            if (ID == "") {
+                Notify.alert("Not found");
+                $(this).text("Update");
+                $(this).removeAttr("disabled");
+            }
+            else if (FFDate < systemdate) {
+                alert("Follow up date should be today or after today");
+                $(this).text("Update");
+                $(this).removeAttr("disabled");
+            }
+            else {
+                var btn = $(this);
+                var xhr = $.ajax({
+                    type: "POST",
+                    url: "/Project/UpdateFollowUp",
+                    data: {
+                        "ID": ID,
+                        "FollowUpDate": followDate.val(),
+                        "Remarks": remarks.val()
+                    },
+                    success: function (msg) {
+                        if (msg == "1") {
+                            Notify.alert("Follow up Update successfully.");
+                            $(btn).text("Update");
+                            $(btn).removeAttr("disabled");
+                            $(remarks).parent(".edit").data("value", $(remarks).val());
+                            $(followDate).parent(".edit").data("value", $(followDate).val());
+                            $(".btn-update").hide();
+                            $(".btn-cancel").hide();
+                            resetFollow(btn)
+                        }
+                        else {
+                            Notify.alert("Failed to Update Follow up added.");
+                            $(btn).text("Update");
+                            $(btn).removeAttr("disabled");
+                        }
+
+                    },
+                    error: function () {
+
+                        $(btn).text("Update");
+                        $(btn).removeAttr("disabled");
+                    }
+                });
+            }
+        })
+        $(document).on("click", ".btn-cancel", function () {
+            resetFollow(this)
+            $(".btn-update").hide();
+            $(".btn-cancel").hide();
+        })
+    })
+    function resetFollow(take) {
+        $(take).prev().text("Update");
+        $(take).prev().removeAttr("disabled");
+        $(take).parent().addClass("n");
+        $(take).parent().prevAll().show();
+        var elm = $(take).parents("tr");
+        $(elm).find(".edit").each(function () {
+            if ($(this).hasClass("etext")) {
+                $(this).addClass("eltext");
+                $(this).empty();
+                $(this).html($(this).data("value"))
+            }
+            else {
+                $(this).empty();
+                $(this).html($(this).data("value"))
+            }
+        })
+    }
+</script>
+
+<script>
+    $(document).on("click", ".deleteFollowup", function () {
+        var ID = $(this).data("id");
+        var elm = $(this).parents("tr");
+        swal({
+            title: "Are you sure to Delete Follow Up ?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, cancel please!",
+            closeOnConfirm: false,
+            closeOnCancel: false
+        }).then(function () {
+            $.ajax({
+                type: "POST",
+                url: "/Project/DeleteFollowUp",
+                data: { "id": ID },
+                success: function (msg) {
+                    if (msg == "1") {
+                        var dt = $(".flwdel").eq(0).dataTable();
+                        dt.api().row(elm)
+                            .remove()
+                            .draw();
+                        //console.log(dt.api());
+                        Notify.alert("Follow up Delete successfully.");
+                    }
+                    else {
+                        Notify.alert("Failed to Delete Follow up");
+                    }
+                },
+                error: function () {
+                }
+            })
+        })
+    });
+</script>
+<script>
+
+    function ShowFollow(id) {
+        showModal("#addfollowmodalprojectdetailsFollow");
+
+    }
+</script>

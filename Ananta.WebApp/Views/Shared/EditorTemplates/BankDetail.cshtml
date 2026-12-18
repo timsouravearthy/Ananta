@@ -1,0 +1,118 @@
+﻿@model Ananta.Models.BankDetail
+
+@{
+    ViewBag.Title = "Bank Details";
+}
+
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@Html.HiddenFor(model => model.ID)
+<div class="row">
+    <div class="col-md-6">
+        <div class="col-md-12">
+            <div class="form-group form-float">
+                <div class="form-line">
+                    <label>A/c No</label>
+                    @Html.EditorFor(model => model.Ac_No, new { htmlAttributes = new { @class = "form-control", @autofocus = "true" } })
+
+                </div>
+                @Html.ValidationMessageFor(model => model.Ac_No)
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="form-group form-float">
+                <div class="form-line">
+                    <label class="form-label">Beneficiary Name</label>
+                    @Html.EditorFor(model => model.BeneficiaryName, new { htmlAttributes = new { @class = "form-control " } })
+
+                </div>
+                @Html.ValidationMessageFor(model => model.BeneficiaryName)
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="col-md-12">
+            <div class="form-group form-float">
+                <div class="form-line">
+                    <label class="form-label">IFSC Code</label>
+                    @Html.EditorFor(model => model.IFSC_Code, new { htmlAttributes = new { @id = "IfscCode", @class = "form-control " } })
+
+                </div>
+                @Html.ValidationMessageFor(model => model.IFSC_Code)
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="form-group form-float">
+                <div class="form-line">
+                    <label class="form-label">Bank Name</label>
+                    @Html.EditorFor(model => model.BankName, new { htmlAttributes = new { @id = "BankName", @class = "form-control " } })
+
+                </div>
+                @Html.ValidationMessageFor(model => model.BankName)
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="form-group form-float">
+                <div class="form-line">
+                    <label class="form-label">Branch Name</label>
+                    @Html.EditorFor(model => model.BranchName, new { htmlAttributes = new { @id = "BranchName", @class = "form-control " } })
+                </div>
+                @Html.ValidationMessageFor(model => model.BranchName)
+            </div>
+        </div>
+
+
+        <div class="col-md-12">
+            <div class="form-group form-float">
+                <div class="form-line">
+                    <label class="form-label">Address</label>
+                    @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @id = "BankAddress", @class = "form-control " } })
+                </div>
+                @Html.ValidationMessageFor(model => model.Address)
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="form-group form-float">
+                <div class="form-line">
+                    <label>City</label>
+                    @Html.EditorFor(model => model.City, new { htmlAttributes = new { @id = "City", @class = "form-control " } })
+                </div>
+                @Html.ValidationMessageFor(model => model.City)
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+@*<script src="~/Scripts/jquery-3.3.1.min.js"></script>*@
+<script>
+             $("#IfscCode").blur(function() {
+                 var Ifsc = $("#IfscCode").val().trim();
+                // Ifsc = Ifsc.trim();
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetIFSCData","Home")',
+                    data: JSON.stringify({ "Ifsc": Ifsc}),
+                    datatype: JSON,
+                    contentType: 'application/json; charset=utf-8',
+                    success: function (data) {
+                        console.log("BD: " + data);
+                        if (data != "") {
+                            $("#BankName").val(data.BANK);
+                            $("#BranchName").val(data.BRANCH);
+                            $("#BankAddress").val(data.ADDRESS);
+                            $("#City").val(data.CITY);
+                            //restView();
+                        }
+                    }
+                });
+            });
+</script>

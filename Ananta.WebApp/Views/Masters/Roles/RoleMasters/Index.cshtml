@@ -1,0 +1,85 @@
+﻿@model IEnumerable<Ananta.Models.GetRoleMasters_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Roles";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<script src="~/Scripts/Custom/AllAddModelShowEntireProject.js"></script>
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                        <a href="javascript:void(0)" data-toggle="modal" onclick="roleMasterCreateModal()" class="btn bg-green mr-b-10 @PageAccess.HasAccess("roleMasters/AddEdit")">Add New</a>
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table data-dishide="0,1" class="table  striped tblhover  dt-none">
+                    <thead>
+                        <tr>
+                            <th>
+                                Role Name
+                            </th>
+                            <th class="noExport disable-sort">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RoleName)
+                                </td>
+                                <td>
+                                    <div class="action-icons">
+                                        @if (item.ClientID > 0)
+                                        {
+                                            <a href="/RoleAccess/Index/@item.ID" class="@PageAccess.HasAccess("roleaccess/index")" title="Assign Page Access"><i class="fas fa-plus"></i></a>
+                                            <a href="/RoleMasters/Edit/@item.ID" class="@PageAccess.HasAccess("roleMasters/AddEdit")" title="Edit"><i class="fas fa-edit"></i></a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="rolemastercreatemodal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Add Role
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form action="/RoleMasters/Create" method="post">
+                <div class="modal-body">
+                    <div class="container">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label>Role Name</label>
+                                <div class="">
+                                    @Html.Editor("Name", new { htmlAttributes = new { @class = "text-box form-control focus", @required = "required" } })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-primary btn">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

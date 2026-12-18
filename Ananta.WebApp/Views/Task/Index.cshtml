@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Ananta.Models.GetTaskDetails_Result>
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Task";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div id="taskDetail">
+    @Html.Partial("Task_reload")
+</div>
+
+<script>
+    function Closetask(that) {
+        var title = $(that).data('title');
+        var id = $(that).data('id');
+        swal({
+            title: "Are you sure to Delete Task - " + title + "?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "Yes, do it!",
+            cancelButtonText: "No, cancel please!",
+            closeOnConfirm: false,
+            closeOnCancel: false
+        }).then(function () {
+            $.ajax({
+                type: "POST",
+                url: '/Task/Close',
+                data: { "id": id },
+                dataType: "JSON",
+                success: function (data) {
+                    reloadTable();
+                    toastr.success("Task Closed Successfully");
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                }
+            })
+        })
+    }
+</script>
+
+
+

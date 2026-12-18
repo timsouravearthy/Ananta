@@ -1,0 +1,109 @@
+﻿@using Ananta.Models
+@{
+    ViewBag.Title = "Home Page";
+    Layout = null;
+}
+@model Login
+<script src="https://kit.fontawesome.com/e6e42e91c4.js" crossorigin="anonymous"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login</title>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Theme/Content/admin/assets/images/logo-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--===============================================================================================-->
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="/Theme/Login/vendor/bootstrap/css/bootstrap.min.css">
+    <!--===============================================================================================-->
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="/Theme/Login/fonts/iconic/css/material-design-iconic-font.min.css">
+    <!--===============================================================================================-->
+    <!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="/Theme/Login/css/util.css?main.css?v=1.0">
+    <link rel="stylesheet" type="text/css" href="/Theme/Login/css/main.css?main.css?v=1.0">
+    <!--===============================================================================================-->
+</head>
+<body>
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @id = "myForm" }))
+    {
+        HtmlHelper.UnobtrusiveJavaScriptEnabled = true;
+        <div class="left-p">
+
+        </div>
+        <div class="right-p">
+            <div class="limiter">
+                <div class="container-login100">
+                    <div class="wrap-login100 p-l-55 p-r-55 p-t-36 p-b-54">
+                        <form class="login100-form validate-form">
+
+                            <span class="login100-form-title p-b-49">
+
+                            </span>
+
+                            <img src="/Theme/img/logo.png" class="login-logo" style="width:100%;" />
+                            <div style="text-align: center;margin-bottom: 20px; color: #868383;"> </div> <br />
+                            <div class="wrap-input100 validate-input m-b-23" data-validate="Username is reauired">
+                                <span class="label-input100">Email</span>
+                                @Html.TextBoxFor(m => m.Email, new { @id = "emailtxt", @class = "input100", @placeholder = "Enter Email ", @autofocus = "autofocus" })
+                                <span class="focus-input100" data-symbol="&#xf206;"></span>
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "error" })
+
+                            </div>
+
+                            <div class="wrap-input100 validate-input" data-validate="Password is required">
+                                <span class="label-input100">Password</span>
+                                @Html.TextBoxFor(m => m.Password, new { @id = "passtxt", @class = "input100", @placeholder = "Enter Password", @type = "Password" })
+                                <span class="focus-input100" data-symbol="&#xf190;"></span>
+                                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "error" })
+
+                            </div>
+
+                            <div class="text-left p-t-8 p-b-31">
+                                @Html.CheckBoxFor(m => m.Remember, new { @id = "chk", @class = "remeber", @checked = "checked" })
+                                <label for="chk">Remember me</label>
+                            </div>
+                            <span class="error">@ViewBag.res</span>
+                            <div class="container-login100-form-btn">
+                                <div class="wrap-login100-form-btn">
+                                    <div class="login100-form-bgbtn"></div>
+                                    <button type="submit" class="login100-form-btn">
+                                        Login
+                                    </button>
+                                </div>
+                            </div>
+                            <br />
+
+                            <span class="label-input100" style="text-align:center;display: block;">&copy;@DateTime.Now.Year.ToString(). All Rights Reserved.</span>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <!--===============================================================================================-->
+        @*<script src="/Theme/Login/vendor/jquery/jquery-3.2.1.min.js"></script>*@
+        <!--===============================================================================================-->
+        <!--===============================================================================================-->
+        @*<script src="/Theme/Login/vendor/bootstrap/js/bootstrap.min.js"></script>*@
+        <!--===============================================================================================-->
+    }
+</body>
+</html>
+
+
+<script>
+    //$(document).bind('keypress', function (e) {
+    //    if (e.keyCode == 13) {
+    //        $('#myForm').submit();
+    //    }
+    //});
+    //$(document).ready(function () {
+    //    $("#emailtxt").focus();
+    //})
+</script>

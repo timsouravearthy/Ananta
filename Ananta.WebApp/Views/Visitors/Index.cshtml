@@ -1,0 +1,104 @@
+﻿@model IEnumerable<Ananta.Models.GetAllVisitor_Result>
+@using RBSCore.Extensions;
+@using Anantaa.Utils;
+@{
+    ViewBag.Title = "Exhibition Visitors";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div class="rb-table">
+                <div class="tools" style="display:flex">
+                    <div class="extools">
+                    </div>
+                    <div class="searchtools"></div>
+                    <div class="pagination"></div>
+                </div>
+                <table id="example1" data-dishide="6" class="table @PageAccess.HasExportAccess("visitors/export") striped table-hover tablehover dt-none">
+                    <thead>
+                        <tr>
+                            <th>
+                                Visitor Name
+                            </th>
+                            <th>
+                                Contact Number
+                                @*@Html.DisplayNameFor(model => model.ContactNumber)*@
+                            </th>
+                            <th>
+                                Visitor Email
+                                @*@Html.DisplayNameFor(model => model.VisitorEmail)*@
+                            </th>
+                            <th>
+                                Company Name
+                                @*@Html.DisplayNameFor(model => model.CompanyName)*@
+                            </th>
+                            <th>
+                                Designation
+                                @*@Html.DisplayNameFor(model => model.Designation)*@
+                            </th>
+                            <th>
+                                Purpose Of Visit
+                                @*@Html.DisplayNameFor(model => model.PurposeOfVisit)*@
+                            </th>
+                            <th>
+                                Remarks
+                                @*@Html.DisplayNameFor(model => model.Remarks)*@
+                            </th>
+                            <th>
+                                CreatedOn
+                                @*@Html.DisplayNameFor(model => model.CreatedOn)*@
+                            </th>
+                            <th>Created By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            if (Model != null)
+                            {
+
+
+                                foreach (var item in Model)
+                                {
+                                    <tr class="click-tr" data-id="@item.ID">
+                                        <td>
+                                            @item.VisitorName
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.ContactNumber)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.VisitorEmail)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.CompanyName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Designation)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.PurposeOfVisit)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Remarks)
+                                        </td>
+                                        <td>
+                                            @*@item.CreatedOn.ToStringDDMMYY()*@
+
+                                            @item.CreatedOn.Value.ToString("dd/MM/yyyy")
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.CreatedBy)
+                                        </td>
+
+                                    </tr>
+                                }
+                            }
+                        }
+</table>
+            </div>
+        </div>
+    </div>
+</div>

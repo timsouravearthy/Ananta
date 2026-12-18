@@ -1,0 +1,182 @@
+﻿@model Ananta.Models.DocumentUpload
+@{
+    Layout = null;
+}
+
+<div id="DocumentuploadBox">
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.UserId, new { @id = "UserId" })
+    <br />
+    @Html.HiddenFor(model => model.ID)
+    <table class="table table-bordered striped dt-none" id="upladdoc">
+        <thead>
+            <tr>
+                <th>Document Type</th>
+                <th>Uploaded Date</th>
+                <th>Download</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+
+                foreach (var data in Model.AllDocument)
+                {
+
+                    <tr data-id="@data.ID">
+                        <td>@data.DocumentType</td>
+                        <td>
+                            @if (data.CreatedOn.Value != null)
+                            {
+                                @data.CreatedOn.Value.ToString("dd/MM/yyyy")
+                            }
+                            else
+                            {
+                                @data.CreatedOn.Value;
+                            }
+                        </td>
+                        <td><a href="@Url.Content(data.FileName)" download="">@*@Html.Raw(data.Icon)*@ @data.OriginalFileName </a></td>
+                        <td>
+                            <button type="button" class="btn btnDeleteDocument btn-danger btn-bl">Delete</button>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4">
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label>Document Type</label><br />
+                            @Html.DropDownList("DocumentTypeID", new SelectList(Model.AllDocumentType, "ID", "Name"), "Select Document Type", new { @class = "form-control", @id = "DocumentTypeID" })
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="">
+                                <label>
+                                    Select File
+                                </label><br />
+                                <input type="file" class="form-control" name="file" id="file" />
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                                <label>&nbsp;</label><br />
+                                <button type="button" id="btnUploadDocumemnt" style="background-color:#28bebd !important;" class="btn btn-green">Add</button>
+                           
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+<script>
+    $(document).ready(function () {
+        $('#DocumentuploadBox #btnUploadDocumemnt').click(function () {
+            $(this).html("Please wait <img src='/Theme/Images/loader.svg' height='20'/>")
+            $(this).attr("disabled", "disabled");
+            var $this = $(this);
+            if (window.FormData !== undefined) {
+                if ($("#DocumentuploadBox #DocumentTypeID").val() != "" && $("#DocumentuploadBox #file").get(0).files.length != 0 && $("#DocumentuploadBox #UserId").val() != "") {
+
+
+                    var fileUpload = $("#DocumentuploadBox #file").get(0);
+                    var files = fileUpload.files;
+                    var fileData = new FormData();
+                    fileData.append(files[0].name, files[0]);
+                    // Adding one more key to FormData object
+                    fileData.append('DocumentTypeID', $("#DocumentuploadBox #DocumentTypeID").val());
+                    fileData.append('UserId', $("#DocumentuploadBox #UserId").val());
+
+                    $.ajax({
+                        url: '@Model.ActionURL',
+                        type: "POST",
+                        data: fileData,
+                        processData: false,
+                        contentType: false,
+                        success: function (result) {
+                            //console.log(result);
+                            if (result != "0") {
+                                $("#DocumentuploadBox #upladdoc .dataTables_empty").parent().remove();
+                                $("#DocumentuploadBox #upladdoc tbody").append("<tr data-id=" + result.ID + "><td>" + $("#DocumentuploadBox #DocumentTypeID option:selected").text() + "</td><td>"+result.CreatedOn+"</td><td><a href='" + result.Name + "' download>" + result.OriginalFileName + "</a></td><td><button type='button'class='btn btnDeleteDocument btn-danger btn-bl'>Delete</button></td></tr>")
+                                $("#DocumentuploadBox #file").val('');
+                                if ($("#CreateDocumentUpload").length != 0) {
+                                    var olddata = ($("#CreateDocumentUpload")).val() != "" ? $("#CreateDocumentUpload").val().split('#') : [];
+                                    olddata.push(result.ID);
+                                    $("#CreateDocumentUpload").val(olddata.join('#'))
+                                }
+                                Notify.alert("Document Uploaded Successfully");
+                            }
+                            else {
+                                Notify.alert("Please Select Document Type");
+                            }
+                            $("#DocumentuploadBox #DocumentTypeID").val('');
+                            $($this).html("Add")
+                            $($this).removeAttr("disabled", "disabled");
+                        },
+                        error: function (err) {
+                            Notify.alert(err.statusText);
+                            $($this).html("Add")
+                            $($this).removeAttr("disabled", "disabled");
+                        }
+                    });
+                }
+                else {
+                    Notify.alert("Please Select Document Type and upload file");
+                    $($this).html("Add")
+                    $($this).removeAttr("disabled", "disabled");
+                }
+            } else {
+                Notify.alert("FormData is not supported.");
+                $($this).html("Add")
+                $($this).removeAttr("disabled", "disabled");
+            }
+        });
+        $(document).on("click", "#DocumentuploadBox .btnDeleteDocument", function () {
+            var conf = confirm("Are you Sure?")
+            if (conf) {
+            $(this).html("Please wait <img src='/Theme/Images/loader.svg' height='20'/>")
+            $(this).attr("disabled", "disabled");
+            var $this2 = $(this);
+
+                if (window.FormData !== undefined) {
+
+                    var fileData = new FormData();
+                    var did = $(this).parents("tr").data("id");
+                    fileData.append('DocumentID', did);
+                    fileData.append('Tablename', "@Model.Tablename");
+                    var $this = $(this);
+                    $.ajax({
+                        url: '/DocumentUpload/DeleteDocument',
+                        type: "POST",
+                        data: fileData,
+                        processData: false,
+                        contentType: false,
+                        success: function (result) {
+                            if (result == "1") {
+                                $($this2).parents("tr").remove();
+                                if ($("#CreateDocumentUpload").length != 0) {
+                                    var olddata = ($("#CreateDocumentUpload")).val() != "" ? $("#CreateDocumentUpload").val().split('#') : [];
+                                    olddata.splice(olddata.indexOf(""+did+""),1);
+                                    console.log(olddata);
+                                    $("#CreateDocumentUpload").val(olddata.join('#'))
+                                }
+                            }
+                            $($this2).html("Delete");
+                            $($this2).removeAttr("disabled", "disabled");
+                        },
+                        error: function (err) {
+                            Notify.alert(err.statusText);
+                            $($this2).html("Delete")
+                            $($this2).removeAttr("disabled", "disabled");
+                        }
+                    });
+                } else {
+                    Notify.alert("FormData is not supported.");
+                     $($this2).html("Delete")
+                     $($this2).removeAttr("disabled", "disabled");
+                }
+            }
+        });
+    })
+</script>

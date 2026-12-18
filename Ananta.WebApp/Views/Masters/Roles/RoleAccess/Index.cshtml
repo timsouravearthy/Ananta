@@ -1,0 +1,232 @@
+﻿@model Ananta.Models.RoleAccess
+@using Anantaa.Utils
+@{
+    ViewBag.Title = "Role Access";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<div class="container-fluid">
+    @*<div class="text-right">
+        <a href="/RoleMasters/" title="Go To Role Master"><input type="button" class="btn btn-default" value="Go To Role Master" /></a>
+    </div>*@
+    <div class="card mt-0">
+        <div class="card-body">
+            <div class="card-body">
+                <h4 class="card-title mb-2">
+                    <span>All Pages</span>
+                    @Html.HiddenFor(m => m.roleid)
+
+                    <input type="button" id="btnsavefunc" style="float:right; position:relative;top:-25px;" @*onclick="AddRoleAccess()"*@ value="Save" class="btn btn-success bg-indigo" />
+                    <em></em>
+                </h4>
+                <hr />
+                <div style="padding:5px 0 15px">
+                    <button id="expall" style="background: #1a6cb5; border: none; padding: 6px 15px; border-radius: 3px; color: #fff;">Expand All</button>
+                    <button id="colpall" style="background: #2e83ce; border: none; padding: 6px 15px; border-radius: 3px; color: #fff;">Collapse All</button>
+                </div>
+                <ul class="main-list-check">
+                    <li>
+                        <span class="par-list">
+                            <input type="checkbox" @*onclick="SelectAll(this)"*@ title="Select All" id="selectAll" />
+                            <label for="selectAll" class="sall">
+                                Select All
+                            </label>
+                        </span>
+                        <ul id="myUL">
+                            @foreach (var data in Model.groupaccess)
+                            {
+                                <li>
+                                    <span class="par-list">
+                                        <input class="chk2" type="checkbox" id="prnt-@data.GroupName-@data.ID" checked="checked" />
+                                        <label class="prntlbl" for="prnt-@data.GroupName-@data.ID">@data.GroupName</label>
+                                        <carat><i class="zmdi zmdi-chevron-up"></i></carat>
+                                    </span>
+                                    <ul class="nested" style="display:none">
+
+                                        @foreach (var data1 in Model.PageList.Where(m => m.GroupName == data.GroupName).OrderBy(m => m.AccessName))
+                                        {
+                                            var checkedval = "";
+                                            if (data1.Checked == true)
+                                            {
+                                                checkedval = "checked";
+                                            }
+                                            if (data1.ToValidate == true)
+                                            {
+                                                <li>
+                                                    <input class="chk" type="checkbox" @checkedval data-id="@data1.ID" id="chld-@data1.AccessName-@data1.ID" />
+                                                    <label for="chld-@data1.AccessName-@data1.ID"> @data1.AccessName </label>
+                                                </li>
+                                            }
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        if ($('.chk:checked').length == $('.chk').length) {
+            $('#selectAll').prop('checked', true);
+        }
+        else {
+            $('#selectAll').prop('checked', false);
+        }
+    })
+    $("#selectAll").click(function () {
+        $('input:checkbox[class=chk]').not(this).prop('checked', this.checked);
+    });
+    $(".parent").each(function () {
+        console.log(this)
+        if ($(this).parent("li").find(".chk").length != 0) {
+            $(this).parent("li").find(".chk2").remove();
+            $(this).addClass("caret")
+            $(this).parent("li").find(".prntlbl").css({ "padding-left": "12px" });
+        }
+        else {
+            $(this).removeClass("caret")
+            $(this).parent("li").find(".prntlbl").css({ "padding-left": "16px" });
+        }
+    })
+
+    var toggler = document.getElementsByClassName("caret");
+    var i;
+    for (i = 0; i < toggler.length; i++) {
+        toggler[i].addEventListener("click", function () {
+            this.parentElement.querySelector(".nested").classList.toggle("active");
+            this.classList.toggle("caret-down");
+        });
+    }
+
+     $('#btnsavefunc').click(function () {
+
+         var PageIDList = getcheckeditemfunc();
+         var RoleID = $("#roleid").val();
+
+                 $.ajax({
+                    url: '@Url.Action("Save", "RoleAccess")',
+                    type: 'POST',
+                     data: JSON.stringify({ PageIDList: PageIDList, RoleID: RoleID }),
+                    dataType: 'json',
+                    contentType: 'application/json; charset=utf-8',
+                        error: function (xhr, ajaxOptions, thrownError) {
+                            //alert(xhr);
+                    },
+                     success: function (data) {
+                         alert(data.msg);
+
+                        //toastr.success(data.msg);
+                        setTimeout(function () {
+                            window.location.href = '@Url.Action("Index", "RoleMasters")';
+                        }, 3000);
+
+
+                    },
+                    async: true,
+                    processData: false
+                    });
+
+     });
+
+    function getcheckeditemfunc() {
+        var checkarray = '';
+
+
+        console.log($("input:checkbox[class=chk]:checked").data('id'));
+        $('input:checkbox[class=chk]:checked').each(function () {
+
+
+            checkarray = checkarray + ',' + $(this).data('id');
+
+        });
+
+        return checkarray;
+    }
+
+    $(".chk").click(function () {
+        if ($(this).is(":checked")) {
+
+            $(this).parents('.nested').find('.none').children('.chk').prop('checked', true);
+        }
+        else {
+            $(this).parents('.nested').find('.none').children('.chk').prop('checked', false);
+            $("#selectAll").removeAttr('checked');
+        }
+
+
+    })
+
+    $(document).ready(function () {
+        $("#expall").click(function () {
+            $(".main-list-check carat").each(function () {
+                let ul = $(this).parents("span").eq(0).next("ul").eq(0);
+                $(this).html('<i class="zmdi zmdi-chevron-down"></i>');
+                $(ul).slideDown(200);
+            })
+        })
+        $("#colpall").click(function () {
+            $(".main-list-check carat").each(function () {
+                let ul = $(this).parents("span").eq(0).next("ul").eq(0);
+                $(this).html('<i class="zmdi zmdi-chevron-up"></i>');
+                $(ul).slideUp(200);
+            })
+        })
+            $(".chk").change(function () {
+                if (!$(this).is(":checked")) {
+                    $("#selectAll").removeAttr('checked');
+                }
+                let isCheck = true;
+                let isOneCheck = false;
+                $(this).parents("ul").eq(0).find("input.chk").each(function (i, item) {
+                    if (!$(item).prop("checked")) {
+                        isCheck = false;
+                    }
+                    if ($(item).prop("checked")) {
+                        isOneCheck = true;
+                    }
+                })
+                if (isCheck == true) {
+                    $(this).parents("ul").eq(0).parents("li").eq(0).find(".par-list").eq(0).removeClass("fill");
+                    $(this).parents("ul").eq(0).parents("li").eq(0).find(".par-list input").eq(0).prop("checked", isCheck)
+                }
+                else if (isOneCheck == true) {
+                    $(this).parents("ul").eq(0).parents("li").eq(0).find(".par-list input").eq(0).prop("checked",false);
+                    $(this).parents("ul").eq(0).parents("li").eq(0).find(".par-list").eq(0).addClass("fill");
+                }
+                else {
+                    $(this).parents("ul").eq(0).parents("li").eq(0).find(".par-list input").eq(0).prop("checked", false);
+                    $(this).parents("ul").eq(0).parents("li").eq(0).find(".par-list").eq(0).removeClass("fill");
+                }
+            })
+
+            $("#selectAll").click(function () {
+                $('input:checkbox').not(this).prop('checked', this.checked);
+            });
+
+            $("carat").click(function () {
+                let ul = $(this).parents("span").eq(0).next("ul").eq(0);
+
+                if ($(ul).is(":visible")) {
+                    $(this).html('<i class="zmdi zmdi-chevron-up"></i>')
+                }
+                else {
+                    $(this).html('<i class="zmdi zmdi-chevron-down"></i>')
+                }
+                $(ul).slideToggle(200);
+            })
+            $(".par-list input").change(function () {
+                let pCheck = $(this).prop("checked");
+                $(this).parents("li").eq(0).find("ul li input").each(function () {
+                    $(this).prop("checked", pCheck);
+                })
+            })
+
+            $(".chk").each(function () {
+                $(this).change();
+            })
+        })
+</script>

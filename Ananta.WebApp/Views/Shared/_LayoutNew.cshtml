@@ -1,0 +1,443 @@
+﻿@using Ananta.Models;
+@using Anantaa.Utils.Classes;
+@using RBSCore.Extensions;
+@using Anantaa.Utils
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Theme/Content/admin/assets/images/logo-icon.png">
+    <title>@ViewBag.Title | Ananta</title>
+    <!--css-->
+    <link rel="stylesheet" href="/Theme/css/vendor.bundle.css" />
+    <link rel="stylesheet" href="/Theme/css/app.bundle.css" />
+    @Styles.Render("~/Theme/Content/cssTop2?main.css?v=1.0")
+    <link href="/Theme/css/style.css?main.css?v=1.0" rel="stylesheet" />
+    <!--script-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" integrity="sha512-+NqPlbbtM1QqiK8ZAo4Yrj2c4lNQoGv8P79DPtKzj++l5jnN39rHA/xsqn8zE9l0uSoxaCdrOgFs6yjyfbBxSg==" crossorigin="anonymous"></script>
+    @Scripts.Render("~/bundles/scriptTop2?main.css?v=1.0")
+    <script src="https://kit.fontawesome.com/e6e42e91c4.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.0/jquery-ui.min.css" integrity="sha512-LDB28UFxGU7qq5q67S1iJbTIU33WtOJ61AVuiOnM6aTNlOLvP+sZORIHqbS9G+H40R3Pn2wERaAeJrXg+/nu6g==" crossorigin="anonymous" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.0/jquery-ui.min.js" integrity="sha512-zGO3p/zHGECEORxiayBZFvTdX1h6TZXA8MiqEmslNOFsp62E6r4GqnUGSpQU/NH9BFvZVo4cLXRcZEeaJas4bQ==" crossorigin="anonymous"></script>
+    <script>
+        var $hs = $;
+    </script>
+    <script src="~/Scripts/Custom/EntireSearch.js?main.css?v=1.0"></script>
+    <style>
+
+        header .btn-primary.dropdown-menu > li > a:focus {
+            box-shadow: none !important;
+            color: #688696 !important;
+            transition: initial !important;
+        }
+
+        header .btn-primary.dropdown-menu > li > a:hover {
+            color: #fff !important;
+        }
+
+        .h1-heading {
+            max-width: 550px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        #mCSB_1_scrollbar_vertical::-webkit-scrollbar {
+            width: 50px !important;
+            background-color: #F5F5F5 !important;
+        }
+
+        #mCSB_1_scrollbar_vertical::-webkit-scrollbar-thumb {
+            border-radius: 10px !important;
+            -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+            background-color: red !important;
+        }
+        nav#app_main-menu-wrapper {
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app_wrapper">
+        <header id="app_topnavbar-wrapper">
+            <nav role="navigation" class="navbar topnavbar">
+                <div class="nav-wrapper">
+                    <ul class="nav navbar-nav pull-left left-menu">
+                        <li class="app_menu-open">
+                            <a href="javascript:void(0)" data-toggle-state="app_sidebar-left-open" data-key="leftSideBar">
+                                <i class="zmdi zmdi-menu"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav navbar-nav left-menu hidden-xs">
+                        <li>
+                            <div class="custom ">
+                                <h1 class="h1-heading"><i class="zmdi zmdi-delicious"></i>@ViewBag.Title</h1>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="nav navbar-nav pull-right">
+                        <li class="dropdown avatar-menu">
+                            <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false" id="dropdown-trigger-logout">
+                                <span class="meta">
+                                    <span class="avatar">
+                                        <div class="img-circle max-w-35 profile-img">
+                                            @if (Anantaa.Utils.Classes.CurrentUser.FirstName != null)
+                                            {
+                                                @Anantaa.Utils.Classes.CurrentUser.FirstName.ToString().Substring(0, 1);
+                                            }
+                                        </div>
+                                        <i class="badge mini success status"></i>
+                                    </span>
+                                    <span class="name">
+                                        Hello,
+                                        @if (Anantaa.Utils.Classes.CurrentUser.FirstName != null)
+                                        {
+                                            @Anantaa.Utils.Classes.CurrentUser.FirstName.ToString();
+                                        }
+                                    </span>
+                                    <span class="caret"></span>
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu btn-primary dropdown-menu-right" id="dropdown-menu-logout">
+                                <li>
+                                    <a href="/account/logout"><i class="zmdi zmdi-sign-in"></i> Sign Out</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown avatar-menu">
+                            <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false" id="dropdown-trigger-top">
+                                <span class="meta add-dashboard" style="display: flex;align-items: center;">
+                                    <span class="name"><i class="zmdi zmdi-plus" style="line-height:0"></i> Add New</span>
+                                    <span class="caret"></span>
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu btn-primary dropdown-menu-right add-new-ul" id="dropdown-menu-top">
+                                <li class="@PageAccess.HasAccess("Hospital/AddEdit")">
+                                    <a href="/Hospital/AddEdit" ><i class="zmdi zmdi-accounts-list-alt"></i> Hospital</a>
+                                </li>
+                                <li class="@PageAccess.HasAccess("Machine/AddEdit")">
+                                    <a href="/Machine/AddEdit"><i class="zmdi zmdi-google-pages"></i> Machine</a>
+                                </li>
+                                <li class="@PageAccess.HasAccess("SystemUsers/Create")">
+                                    <a href="/systemUsers/create" ><i class="zmdi zmdi-account"></i> User</a>
+                                </li>
+                                <li class="@PageAccess.HasAccess("systemUsers/UserAddEdit")">
+                                    <a href="/systemUsers/MachineUser" ><i class="zmdi zmdi-accounts-alt"></i>Machine User</a>
+                                </li>
+                            </ul>
+                        </li>
+                        @{
+                            var not_count = 1;
+                        }
+                    </ul>
+                </div>
+                <form role="search" class="navbar-form" id="navbar_form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Search Organization / Person / Project" class="form-control" id="navbar_search" autocomplete="off">
+                        <i data-navsearch-close class="zmdi zmdi-close close-search"></i>
+                    </div>
+                    <button type="submit" class="hidden btn btn-default">Submit</button>
+                    <div class="sr-result" @*style="display:none !important"*@>
+                    </div>
+                </form>
+            </nav>
+        </header>
+        <aside id="app_sidebar-left">
+            <div id="logo_wrapper">
+                <ul>
+                    <li class="logo-icon">
+                        <a href="/Dashboard/Index">
+                            <div class="logo">
+                                <img src="~/Theme/img/logo-fav.png" alt="Logo">
+                            </div>
+                            @*<h1 class="brand-text">Help Sales</h1>*@
+                            <img src="/Theme/img/logo.png" class="brand-text" alt="Logo">
+                        </a>
+                    </li>
+                    <li class="menu-icon">
+                        <a href="javascript:void(0)" role="button" data-toggle-state="app_sidebar-menu-collapsed" data-key="leftSideBar" id="menucontrol">
+                            <i class="mdi mdi-backburger"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <nav id="app_main-menu-wrapper" class="scrollbar">
+                <div class="sidebar-inner sidebar-push">
+                    <ul class="nav nav-pills nav-stacked">
+                        <li class="sidebar-header">NAVIGATION</li>
+                        <li><a href="/dashboard/"><i class="zmdi zmdi-view-dashboard"></i>Dashboard</a></li>
+                        <li><a href="/Patients" class="@PageAccess.HasAccess("Patients/Index")"><i class="zmdi zmdi-accounts-alt"></i>Patients List</a></li>
+                        <li><a href="/RegisterPayment" class="@PageAccess.HasAccess("RegisterPayment/Index")"><i class="zmdi zmdi-assignment-o"></i>Register & Payment</a></li>
+                        <li><a href="/TestHistory" class="@PageAccess.HasAccess("TestHistory/Index")"><i class="zmdi zmdi-collection-text"></i>Test History & Report</a></li>
+                        <li class="sidebar-header">All Master Data</li>
+                        <li class="nav-dropdown" style="margin-bottom: 20px ; margin-top: 0px">
+                            <a href="#" id="dropdown-trigger">
+                                <i class="zmdi zmdi-texture" style="margin-bottom: 20px"></i>Masters
+                            </a>
+                            <ul class="nav-sub" id="dropdown-menu">
+                                <li><a href="/systemUsers" class="@PageAccess.HasAccess("systemUsers/Index")">Users</a></li>
+                                <li><a href="/Hospital" class="@PageAccess.HasAccess("Hospital/Index")">Hospital</a></li>
+                                <li><a href="/Machine" class="@PageAccess.HasAccess("Machine/Index")">Machine</a></li>
+                                <li><a href="/systemUsers/MachineUser" class="@PageAccess.HasAccess("systemUsers/MachineUser")">Machine Users</a></li>
+                                <li><a href="/Master/Country" class="@PageAccess.HasAccess("Master/Country")">Country Master</a></li>
+                                <li><a href="/Master/State" class="@PageAccess.HasAccess("Master/State")">State Master</a></li>
+                                <li><a href="/Master/District" class="@PageAccess.HasAccess("Master/District")">District Master</a></li>
+                                @if (CurrentUser.ClientID == 1)
+                                {
+                                    <li><a href="/pageMasters">Page Master</a></li>
+                                    <li><a href="/pageGroupMasters">Page Group Master</a></li>
+                                }
+                                <li><a href="/roleMasters" class="@PageAccess.HasAccess("rolemasters/index")">User Roles</a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </nav>
+            <div class="copyrightfav">
+                Made with <span>❤</span> by <a href="https://www.rebininfotech.com/products/customer-relationship-management/" target="_blank">Rebin Infotech</a>.
+            </div>
+            <div class="copyrightfav ch">
+                <span>❤</span>
+                <br />
+                <a href="https://www.rebininfotech.com/products/customer-relationship-management/" target="_blank">Rebin Infotech</a>
+            </div>
+        </aside>
+        <section id="content_outer_wrapper" class="">
+            <div id="content_wrapper">
+                @RenderBody()
+            </div>
+        </section>
+
+    </div>
+
+    @*<script src="/Theme/js/vendor.bundle.js"></script>
+        <script src="/Theme/js/app.bundle.js"></script>*@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.0/jquery-ui.min.js" integrity="sha512-zGO3p/zHGECEORxiayBZFvTdX1h6TZXA8MiqEmslNOFsp62E6r4GqnUGSpQU/NH9BFvZVo4cLXRcZEeaJas4bQ==" crossorigin="anonymous"></script>
+
+
+
+    @Scripts.Render("~/bundles/scriptBottom2?main.css?v=1.0")
+
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.10.12/pagination/input.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.10.12/sorting/datetime-moment.js"></script>
+    <script src="/Scripts/Custom/custom.DT.js?v=2"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var trigger = document.getElementById("dropdown-trigger");
+            var menu = document.getElementById("dropdown-menu");
+
+            trigger.addEventListener("click", function () {
+                var pren = $(this).parents('.nav-dropdown');
+                if (menu.style.display === "block") {
+                    pren.removeClass("open");
+                    menu.style.display = "none";
+                } else {
+                    pren.addClass("open");
+                    menu.style.display = "block";
+                }
+            });
+            var triggertop = document.getElementById("dropdown-trigger-top");
+            var menutop = document.getElementById("dropdown-menu-top");
+
+            triggertop.addEventListener("click", function () {
+               var pren= $(this).parents('.avatar-menu');
+                if (menutop.style.display === "block") {
+                    pren.removeClass("open");
+                    menutop.style.display = "none";
+                } else {
+                    pren.addClass("open");
+                    menutop.style.display = "block";
+                }
+            });
+            var triggertop = document.getElementById("dropdown-trigger-logout");
+            var menutop = document.getElementById("dropdown-menu-logout");
+
+            triggertop.addEventListener("click", function () {
+                var pren = $(this).parents('.avatar-menu');
+                if (menutop.style.display === "block") {
+                    pren.removeClass("open");
+                    menutop.style.display = "none";
+                } else {
+                    pren.addClass("open");
+                    menutop.style.display = "block";
+                }
+            });
+            var menucontrol = document.getElementById("menucontrol");
+           
+
+            menucontrol.addEventListener("click", function () {
+                var pren = $(this).attr('class');
+                if (pren === "is-active") {
+                    $(this).removeClass("is-active");
+                    $('body').removeClass("app_sidebar-menu-collapsed");
+                } else {
+                    $(this).addClass("is-active");
+                    $('body').addClass("app_sidebar-menu-collapsed");
+                }
+            });
+        });
+    </script>
+    <script>
+            $(document).on("click", ".color-ddl .dropdown-menu li", function () {
+                if ($(this).data("value") != "") {
+                    $(this).parents(".color-ddl").removeClass("open show");
+                    $(this).parents(".dropdown-menu").removeClass("show");
+                    $(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("value", $(this).data("value"));
+                    $(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("color", $(this).data("color"));
+                    $(this).parents(".color-ddl").find(".dropdown-toggle placeholder").eq(0).html($(this).html());
+                }
+                else {
+                    let $this = $(this).parents(".color-ddl").eq(0);
+                    let plc = $($this).find(".dropdown-toggle placeholder").eq(0);
+                    $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+                    $(plc).html($(plc).data("placeholder"));
+                }
+                if ($(this).parents(".color-ddl").find(".dropdown-toggle").eq(0).data("calendar") != "") {
+                    $(this).parents(".color-ddl").removeClass("open show");
+                    $(this).parents(".dropdown-menu").removeClass("show");
+                    $('#calender').fullCalendar('rerenderEvents');
+                }
+            })
+            function updateColorddl(reset, elm) {
+                let $this = $(elm).parents(".color-ddl").eq(0);
+                if ($($this).find(".dropdown-toggle").eq(0).data("value") != "") {
+                    let ddlVal = $($this).find(".dropdown-toggle").eq(0).data("value");
+                    let color = $($this).find(".dropdown-menu li[data-value='" + ddlVal + "']").eq(0).html();
+                    $($this).find(".dropdown-toggle placeholder").eq(0).html(color != "" ? color : "");
+                }
+                else {
+                    let plc = $($this).find(".dropdown-toggle placeholder").eq(0);
+                    $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+                    $(plc).html($(plc).data("placeholder"));
+                }
+                if (reset) {
+                    let plc2 = $($this).find(".dropdown-toggle placeholder").eq(0);
+                    $($this).find(".dropdown-toggle").eq(0).data("value", "").data("color", "");
+                    $(plc2).html($(plc2).data("placeholder"));
+                }
+
+            }
+
+            $(document).keydown(function (event) {
+                if (event.keyCode == 27) {
+                    /*hideModal("#addtaskmodal");
+                    hideModal("#addtaskmodalprojectdetails");
+                    hideModal("#projectnotemodal");
+                    hideModal("#followupmodal");*/
+                }
+                if (event.keyCode == 13 || event.keyCode == 32) {
+                    //hideModal(".notify_confirm");
+                    /*$(".notify_confirm_modal").hide();
+                    $(".notify_confirm").hide();*/
+                }
+            });
+
+            try {
+                $('.datetime').datetimepicker({
+                    format: 'd/m/Y H:i',
+                    step: 5
+                });
+                $('.dateOnly').datetimepicker({
+                    format: 'd/m/Y',
+                    step: 5
+                });
+            }
+            catch (ex) { }
+
+            $(function () {
+                $(".datepicker").datepicker(
+                    {
+                        dateFormat: 'dd/mm/yy',
+                        changeYear: true
+                    }
+                );
+                $('.datepickermax').datepicker({
+                    dateFormat: "dd/mm/yy",
+                    defaultDate: "+1w",
+                    changeMonth: true,
+                    changeYear: true,
+                    numberOfMonths: 1,
+                    maxDate: new Date()
+                })
+                $('.datepickermin').datepicker({
+                    dateFormat: "dd/mm/yy",
+                    changeMonth: true,
+                    changeYear: true,
+                    numberOfMonths: 1,
+                    minDate: new Date()
+                })
+                $(".eltext").click(function () {
+                    $(this).toggleClass("elremove");
+                })
+            });
+
+            function tog(t) {
+                if ($(t).next("ul").eq(0).css("display") == "block") {
+                    $(t).next("ul").eq(0).slideUp(200);
+                }
+                else {
+                    $(t).next("ul").eq(0).slideDown(200);
+                }
+            }
+
+
+            $(document).click(function (e) {
+                if (!$(e.target).is('.chk-list-box,.chk-list-box *')) {
+                    $('.tblDrop').slideUp(100);
+                }
+            });
+            $(document).ready(function () {
+                if ($("#app_topnavbar-wrapper").hasClass("active-noti")) {
+                    $("#app_topnavbar-wrapper .dropdown.noti").append(`
+                                                        <div class='noti-box' id="noti-box">
+                                                        <h2><span>`+ $('#app_topnavbar-wrapper .avatar-menu span.name').eq(0).text() + `</span>Currently you have ` + $("#nt-count").text() + ` notifications.</h2>
+                                                        </div>
+                                                        `);
+                }
+                $(document).on("click", ".active-noti", function () {
+                    $(this).removeClass("active-noti");
+                })
+            })
+            $(window).on("load", function () {
+                try {
+                    var menuItem = [];
+                    $(".nav-pills a").each(function () {
+                        try {
+                            if ($(this).attr("href").toLowerCase().includes(window.location.pathname.toLowerCase())) {
+                                menuItem.push(this);
+                            }
+                        }
+                        catch (ex) { }
+                    })
+                    if (menuItem.length > 0) {
+                        var curItem = $(".nav-pills a[href='" + window.location.pathname + "']");
+                        curItem.parent("li").addClass("active");
+                        var parentUL = curItem.parents(".nav-sub").eq(0);
+                        if (parentUL.length > 0) {
+                            $(parentUL).css("display", "block");
+                            $(parentUL).parents("li.nav-dropdown").eq(0).addClass("open");
+                        }
+                    }
+                }
+                catch (e) { }
+            })
+
+        </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+

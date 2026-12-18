@@ -1,0 +1,51 @@
+﻿@model Ananta.Models.UserPreference
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>UserPreference</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Key)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Key)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Val)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Val)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ClientID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ClientID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FrontEndLabel)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FrontEndLabel)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,298 @@
+﻿@model IEnumerable<Ananta.Models.GetAllOrganization_Result>
+@using Ananta.Models;
+@using Anantaa.Utils.Classes;
+@using Anantaa.Utils
+@{
+    Layout = null;
+}
+<style>
+    .text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        line-height: 16px;
+        max-height: 32px;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        max-width: 100px;
+    }
+
+    .notify_confirm[notify] {
+        width: 500px;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        $(".click-tr td:not('.c')").click(function () {
+            var host = window.location.origin;
+            window.open(host + "/Organizations/Details/" + $(this).parent("tr").eq(0).data("id"));
+        })
+    });
+</script>
+<link href="~/Scripts/Togglekeydashboarddesign.css" rel="stylesheet" />
+<style>
+    .tools.border-none {
+        border: none;
+    }
+
+</style>
+
+
+
+<div class="container-fluid">
+    <div class="card mt-0">
+        <div class="card-body card-brd">
+            <div style="display:flex;justify-content:flex-end">
+                <ul>
+                    @if (PageAccess.HasShowAllAccess("organization/showall") == "allow-showall")
+                    {
+                        if (ViewBag.Role == "Admin")
+                        {
+                            <li class="dashboard-action">
+                                <label>All Users</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="allorganization" checked="checked">
+                                    <span class="slider round"></span>
+                                </label>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="dashboard-action">
+                                <label>All Users</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="allorganization">
+                                    <span class="slider round"></span>
+                                </label>
+                            </li>
+                        }
+                    }
+                </ul>
+            </div>
+
+            <br />
+            <div class="rb-table">
+                <div class="tools.border-none" style="display:flex">
+                    @*<div class="extools">
+                        </div>*@
+
+                    <div class="col-sm-2 p-0">
+                        <div style="margin-bottom: 15px">
+
+                            <label style="padding-right: 1px; font-size: 12px; margin-top: 18px; ">
+
+                                Lead Owner :
+                            </label>
+
+                            <div style="width: 160px; display: inline-block; padding: 0 18px; border: 1.5px solid #1e88e5 !important; border-radius: 7px; height: 36px; margin-right: 20px;  top: 8px; ">
+                                @*<input type="hidden" name="LeadOwnerID" value="@ViewBag.LeadOwnerID" />*@
+                                @Html.DropDownList("LeadOwner", new SelectList(ViewBag.LeadOwnerList, "ID", "Name"), "Select", new { @class = "form-control", onchange = "getOrganizationData()" })
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-2 p-0">
+                        <div style="margin-bottom: 15px">
+
+                            <label style="padding-right: 1px; font-size: 12px; margin-top: 18px; ">
+
+                                Industry Name :
+                            </label>
+
+                            <div style="width: 160px; display: inline-block; padding: 0 18px; border: 1.5px solid #1e88e5 !important; border-radius: 7px; height: 36px; margin-right: 20px;  top: 8px; ">
+                                @*@Html.Hidden(ViewBag.IndustryID)*@
+                                <input type="hidden" name="IndustryID" value="@ViewBag.IndustryID" />
+                                @Html.DropDownList("IndustryName", new SelectList(ViewBag.IndustryList, "ID", "IndustryName"), "Select", new { @class = "form-control", onchange = "getOrganizationData()" })
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-sm-2 p-0">
+                        <div style="margin-bottom: 15px">
+
+                            <label style="padding-right: 7px; font-size: 12px; margin-top: 18px; ">
+
+                                Potential:
+                            </label>
+
+                            <div style="width: 160px; display: inline-block; padding: 0 18px; border: 1.5px solid #1e88e5 !important; border-radius: 7px; height: 36px; margin-right: 20px;top: 8px; ">
+                                @Html.DropDownList("Potential", new SelectList(ViewBag.PotentialList, "Potential"), "Select", new { @class = "form-control", onchange = "getOrganizationData()" })
+                            </div>
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <div class="rb-table">
+                    <div class="tools" style="display:flex">
+                        <div class="extools">
+                        </div>
+                        <div class="searchtools"></div>
+
+                        <div class="pagination"></div>
+                        <style>
+                            .dllar {
+                                right: -2px !important;
+                                top: 10px !important;
+                            }
+                        </style>
+
+                    </div>
+
+
+
+
+                    @*<div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Lead Owner</label>
+                                <div class="">
+                                    @Html.DropDownList("LeadOwner", new SelectList(ViewBag.LeadOwner, "ID", "FirstName"), "Select Lead Owner", new { @class = "form-control" })
+
+                                </div>
+                            </div>
+                        </div>*@
+
+
+                    <table id="example1" @*data-hide="8,9,10,11"*@ data-dishide="6" class="table @PageAccess.HasExportAccess("organizations/export") striped table-hover tablehover dt-none">
+                        <thead>
+                            <tr>
+
+                                <th>Company Name</th>
+                                <th>IndustryName</th>
+                                <th>Potential</th>
+                                <th>Profession</th>
+                                <th class="noExport disable-sort">Contacts</th>
+                                <th>Lead Owner</th>
+                                <th>Lead Owner 2</th>
+                                <th>Remarks</th>
+                                <th class="order-asc">Created On</th>
+                                <th>Created By</th>
+                                <th class="noExport disable-sort">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="click-tr" data-id="@item.ID">
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.Logo))
+                                        {
+                                            <img src="@Url.Content(item.Logo)" alt="Image" height="30" width="30" />
+                                        }
+                                        else
+                                        {
+                                            <img src="~/Theme/Images/NoImage.jpg" alt="Image" height="30" width="30" />
+                                        }
+                                        &nbsp;@item.CompanyName
+                                    </td>
+                                    <td>@item.IndustryName</td>
+                                    <td>@item.Potential</td>
+                                    <td>@item.Profession</td>
+                                    <td class="c">
+                                        @if (!String.IsNullOrEmpty(item.Phone))
+                                        {
+                                            <a href="tel:@item.Phone" title="@item.Phone"><i class="fa fa-phone"></i></a>
+                                        }
+                                        @if (!String.IsNullOrEmpty(item.PrimaryEmail))
+                                        {
+                                            <a href="mailto:@item.PrimaryEmail" title="@item.PrimaryEmail"><i class="far fa-envelope"></i></a>
+                                        }
+                                        @if (!String.IsNullOrEmpty(item.WebsiteAddress))
+                                        {
+                                            <a href="@item.WebsiteAddress" target="_blank" title="@item.WebsiteAddress"><i class="fas fa-globe"></i></a>
+                                        }
+                                    </td>
+                                    <td>@item.LeadOwner</td>
+                                    <td>@item.LeadOwner2</td>
+                                    <td>
+                                        <div class="text" title="@item.Remarks">
+                                            @item.Remarks
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (item.CreatedOn.Value != null)
+                                        {
+                                            @item.CreatedOn.Value.ToString("dd/MM/yyyy")
+                                        }
+                                        else
+                                        {
+                                            @item.CreatedOn.Value;
+                                        }
+                                    </td>
+                                    <td>@item.CreatedBy</td>
+                                    <td class="c">
+                                        <div class="flex">
+
+                                            <a href="/people/?orgid=@item.ID" title="People - @item.CompanyName" target="_blank"><i class="fa fa-users"></i></a>
+                                            <a href="/Organizations/Edit/@item.ID" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="/Organizations/Delete/@item.ID" class="@PageAccess.HasAccess("organizations/delete")" title="Delete Organizations" onclick="Notify.confirm({ 'title': 'All the data associated with this Organization - @item.CompanyName will be deleted from the system. This action CANNOT be UNDONE.Are You Sure?', 'href': this.href });"><i class='fas fa-trash'></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $("#allorganization").change(function () {
+            if ($("#allorganization").is(":checked")) {
+
+                var url = "/organizations?pageReload=" + 1 + "&ischecked=" + true;
+                $(".card").addClass("loader-box");
+                $("#organizationDetail").load(url, function () {
+                    //console.log($('.table'))
+                    restdtTable();
+                    $(".card").removeClass("loader-box");
+                });
+            } else {
+
+                var url = "/organizations?pageReload=" + 1 + "&ischecked=" + false;
+                $(".card").addClass("loader-box");
+                $("#organizationDetail").load(url, function () {
+                    //console.log($('.table'))
+                    restdtTable();
+                    $(".card").removeClass("loader-box");
+                });
+            }
+        });
+        function getOrganizationData() {
+            var LeadId = $("#LeadOwner").val();
+            var IndustID = $("#IndustryName").val();
+            var Potential = $("#Potential").val();
+
+
+            console.log("LeadId: " + LeadId);
+            console.log("IndustID: " + IndustID);
+            console.log("Potential: " + Potential);
+
+            window.location.href = "/Organizations/getdata?ownerId=" + LeadId + "&IndustID=" + IndustID + "&Potential=" + Potential;
+        }
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            var industyId  = '@ViewBag.IndustryID'
+            $("#IndustryName").val(industyId);
+        });
+
+    </script>
+    @*<script>
+        $(document).ready(function () {
+            var leadownerId  = '@ViewBag.LeadOwnerID'
+            $("#LeadOwner").val(leadownerId);
+        });
+
+    </script>*@
+</div>

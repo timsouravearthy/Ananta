@@ -1,0 +1,629 @@
+﻿@model Ananta.Models.AddLeadModel
+@{
+    ViewBag.Title = "Add Lead";
+    Layout = "~/Views/Shared/_LayoutNew.cshtml";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.js"></script>
+<script src="~/Scripts/Custom/DateValidation.js"></script>
+<link href="~/Theme/Content/admin/assets/libs/toastr/build/toastr.min.css" rel="stylesheet" />
+<script src="~/Theme/Content/admin/assets/libs/toastr/build/toastr.min.js"></script>
+<script src="~/Scripts/Custom/Email_Phone_Duplicate_Check.js"></script>
+<script src="~/Scripts/Custom/AllAddModelShowEntireProject.js"></script>
+
+@using (Html.BeginForm("AddLead", "People", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="container-fluid">
+        <div class="card">
+            <header class="card-heading bb">
+                <h2 class="card-title">Company Information</h2>
+            </header>
+            <div class="card-body">
+                <div class="row">
+                    @Html.HiddenFor(model => model.CompanyID)
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Lead Owner</label>
+                            @{
+                                Model.LeadID = Anantaa.Utils.Classes.CurrentUser.ID;
+                            }
+                            <div class="">
+                                @Html.DropDownListFor(model => model.LeadID, new SelectList(ViewBag.Leadowner, "ID", "Name"), "Select Lead Owner", new { @class = "text-box form-control" })
+                                <label id="lblmsg10" style="color:red;font-size:14px;display:none;">Please Select Lead Owner</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.CompanyName, new { htmlAttributes = new { @class = "text-box focused-in form-control", autocomplete = "off" } })
+                                @Html.ValidationMessageFor(model => model.CompanyName, "", new { @class = "text-danger" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Profession, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Profession, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.Profession, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Phone, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "15", @onblur = "dupcheck(this)" } })
+                                @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Fax, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Fax, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "15" } })
+                                @Html.ValidationMessageFor(model => model.Fax, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Primary Email</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.PrimaryEmail, new { htmlAttributes = new { @class = "text-box form-control", @onblur = "dupcheck(this)" } })
+                                @Html.ValidationMessageFor(model => model.PrimaryEmail, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Email 2</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Email2, new { htmlAttributes = new { @class = "text-box form-control", @onblur = "dupcheck(this)" } })
+                                @Html.ValidationMessageFor(model => model.Email2, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Address Line 1</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.AddressLine1, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.AddressLine1, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Address Line 2</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.AddressLine2, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.AddressLine2, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>City</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.CityName, new { htmlAttributes = new { @class = "text-box form-control", autocomplete = "off" } })
+                                @Html.HiddenFor(model => model.CityId)
+                                @Html.ValidationMessageFor(model => model.CityId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Pin Code</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.PinCode, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.PinCode, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Website Address</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.WebsiteAddress, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.WebsiteAddress, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <header class="card-heading bb">
+                <h2 class="card-title">Personal Information</h2>
+            </header>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Title, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.DropDownListFor(model => model.Title, new List<SelectListItem>
+                              {
+                                  new SelectListItem{Text="Mr.", Value = "Mr." },
+                                           new SelectListItem{Text="Ms.", Value = "Ms." },
+                                  new SelectListItem{Text="Mrs.", Value = "Mrs." },
+                                  new SelectListItem{Text="Miss.", Value = "Miss." },
+                                  new SelectListItem{Text="Dr.", Value = "Dr." },
+                               }, new { @class = "text-box form-control" })
+                                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Mobile 1</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Mobile1, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "15", @onblur = "dupcheck(this)" } })
+                                @Html.ValidationMessageFor(model => model.Mobile1, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Mobile 2</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Mobile2, new { htmlAttributes = new { @class = "text-box form-control", @maxlength = "15", @onblur = "dupcheck(this)" } })
+                                @Html.ValidationMessageFor(model => model.Mobile2, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Work Email</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.WorkEmail, new { htmlAttributes = new { @class = "text-box form-control", @onblur = "dupcheck(this)" } })
+                                @Html.ValidationMessageFor(model => model.WorkEmail, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Personal Email</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.PersonalEmail, new { htmlAttributes = new { @class = "text-box form-control", @onblur = "dupcheck(this)" } })
+                                @Html.ValidationMessageFor(model => model.PersonalEmail, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Designation</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Designation, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.Designation, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Referral Source</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.ReferralSourceId, new SelectList(ViewBag.Referral, "ID", "Name"), "Select Referral Source", new { @class = "text-box form-control" })
+                                @Html.ValidationMessageFor(model => model.ReferralSourceId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Referred By</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.ReferredBy, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.ReferredBy, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>BNI Region</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.BNIRegion, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.BNIRegion, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Remarks</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.Remarks, new { htmlAttributes = new { @class = "text-box form-control" } })
+                                @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Project Type</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.ProjectTypeID, new SelectList(ViewBag.ProjectTypes, "ID", "TypeName"), "Select Project Type", new { @class = "text-box req form-control" })
+                                <span class="dllar" style="padding-left:20px;"><a href="javascript:void(0)" data-toggle="modal" title="Add Project Type" onclick="addProjectType()">+</a> </span>
+                                @Html.ValidationMessageFor(model => model.ProjectTypeID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <br /> <br />
+                            <div class="">
+                                <div class="flexx">
+                                    <label>Is Prospect</label>
+                                    <div class="togglebutton ch">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.IsProspect, new { @class = "toggle-info" })
+                                        </label>
+                                    </div>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.IsProspect, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <header class="card-heading bb">
+                <h2 class="card-title">Project Information</h2>
+            </header>
+            <div class="card-body">
+                <div class="flexx">
+                    <label>Has Project / Order Discussion Started?</label>
+                    <div class="togglebutton ch">
+                        <label>
+                            @Html.CheckBoxFor(model => model.hasProject, new { @class = "toggle-info" })
+                        </label>
+                    </div>
+                </div>
+                <br />
+                <br />
+                <div class="row" id="projectBox" style="display:none;">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Project Name</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.ProjectName, new { htmlAttributes = new { @class = "form-control req" } })
+                                @Html.ValidationMessageFor(model => model.ProjectName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "form-control datepicker isdate" } })
+                                @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <div class="">
+                                @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "form-control datepicker isdate" } })
+                                @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label " })
+                            <div class="">
+                                @Html.EditorFor(model => model.Amount, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <div class="">
+                                @Html.DropDownListFor(model => model.Status, new SelectList(ViewBag.Status, "ID", "Status"), "Select Status", new { @class = "form-control req" })
+                                @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-cover">
+                    <a class="btn btn-primary btn-flat" href="/people/Index">Cancel<div class="ripple-container"></div></a>
+                    <input type="submit" id="Btnsave" value="Create New Lead" class="btn btn-green" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<div class="modal fade" id="addProjectType" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Project Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label>Project Type</label>
+                            <div class="">
+                                @Html.Editor("TypeName", new { htmlAttributes = new { @class = "text-box form-control focus", @required = "required" } })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary btn" id="saveproject">Add</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).on("click", "#saveproject", function () {
+        var typeName = $("#TypeName").val();
+        $.ajax({
+            type: "POST",
+            url: '/ProjectType/Create',
+            data: { "TypeName": typeName, "sortNum": "ByLead" },
+            dataType: "JSON",
+            success: function (data) {
+                if (data != null) {
+                    $("#ProjectTypeID").empty();
+                    $("#ProjectTypeID").append("<option value=0>Select Project Type</option>)");
+                    $(data).each(function (index, row) {
+                        if (row.Name == typeName) {
+                            $("#ProjectTypeID").append("<option value='" + row.ID + "'selected>" + row.Name + "</option>")
+                        }
+                        else {
+                            $("#ProjectTypeID").append("<option value='" + row.ID + "'>" + row.Name + "</option>")
+                        }
+                    });
+                    hideModal("#addProjectType");
+                    Notify.alert("Project Type Added Successfully");
+                }
+                else {
+                    hideModal("#addProjectType");
+                    Notify.alert("Project Type Already Exist !!!");
+                }
+            },
+            error: function () {
+
+            }
+        })
+
+    });
+
+</script>
+
+@section scripts {
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $(document).on('keydown', ".disabled", function (e) {
+                return false;
+            });
+            $("#lblmsg10").hide();
+            if ($("#hasProject").prop("checked") == true) {
+                $("#projectBox").slideDown(100)
+            }
+            else {
+                $("#projectBox").slideUp(100)
+            }
+            $(document).on("change", "#hasProject", function () {
+                if ($(this).prop("checked") == true) {
+                    $("#projectBox").slideDown(100);
+                    $(".req").each(function () {
+                        $(this).attr("required", "required");
+                    })
+                }
+                else {
+                    $(".req").each(function () {
+                        $(this).removeAttr("required", "required");
+                    })
+                    $("#projectBox").slideUp(100)
+                }
+            })
+            if ($("#CompanyID").val() != "") {
+                $("#Profession").addClass("disabled");
+                $("#Phone").addClass("disabled");
+                $("#Fax").addClass("disabled");
+                $("#PrimaryEmail").addClass("disabled");
+                $("#Email2").addClass("disabled");
+                $("#AddressLine1").addClass("disabled");
+                $("#AddressLine2").addClass("disabled");
+                $("#CityId").addClass("disabled");
+                $("#CityName").addClass("disabled");
+                $("#PinCode").addClass("disabled");
+                $("#WebsiteAddress").addClass("disabled");
+            }
+            else {
+                $("#Profession").removeClass("disabled");
+                $("#Phone").removeClass("disabled");
+                $("#Fax").removeClass("disabled");
+                $("#PrimaryEmail").removeClass("disabled");
+                $("#Email2").removeClass("disabled").val("");
+                $("#AddressLine1").removeClass("disabled");
+                $("#AddressLine2").removeClass("disabled");
+                $("#CityId").removeClass("disabled");
+                $("#CityName").removeClass("disabled");
+                $("#PinCode").removeClass("disabled");
+                $("#WebsiteAddress").removeClass("disabled");
+            }
+
+        })
+        $(function () {
+            $hs("#CityName").autocomplete({
+                //  appendTo: "#GRModal",
+                source: function (request, response) {
+                    $.ajax({
+                        url: '/Getdata/City',
+                        type: "POST",
+                        dataType: "json",
+                        data: { prefix: request.term },
+                        success: function (data) {
+                            //console.log(data);
+                            $("#CityId").val("");
+                            if (data.length > 0) {
+                                response($.map(data, function (item) {
+                                    return { label: item.CityName, value: item.CityName, val: item.CityID };
+                                }))
+                            }
+                            else {
+                                response([{ label: 'No results found.', val: "" }]);
+                                $("#CityName").val("");
+                                $("#CityId").val("");
+                            }
+
+                        }
+                    })
+                },
+                select: function (event, ui) {
+                    //console.log(ui.item.val)
+
+                    $("#CityId").val(ui.item.val);
+
+                },
+                messages: {
+                    noResults: '',
+                    results: function (resultsCount) { }
+                },
+                search: function (e, u) {
+                    $(this).addClass('autoloader');
+                },
+                response: function (e, u) {
+                    $(this).removeClass('autoloader');
+                }
+            });
+            $("#CompanyName").keypress(function () {
+                $("#CompanyID").val("");
+                $("#Profession").removeClass("disabled").val("");
+                $("#Phone").removeClass("disabled").val("");
+                $("#Fax").removeClass("disabled").val("");
+                $("#PrimaryEmail").removeClass("disabled").val("");
+                $("#Email2").removeClass("disabled").val("");
+                $("#AddressLine1").removeClass("disabled").val("");
+                $("#AddressLine2").removeClass("disabled").val("");
+                $("#CityId").removeClass("disabled").val("");
+                $("#CityName").removeClass("disabled").val("");
+                $("#PinCode").removeClass("disabled").val("");
+                $("#WebsiteAddress").removeClass("disabled").val("");
+            })
+            $hs("#CompanyName").autocomplete({
+                //  appendTo: "#GRModal",
+                source: function (request, response) {
+                    $.ajax({
+                        url: '/Getdata/Organisation',
+                        type: "POST",
+                        dataType: "json",
+                        data: { prefix: request.term },
+                        success: function (data) {
+                            //console.log(data);
+
+                            if (data.length > 0) {
+                                response($.map(data, function (item) {
+                                    return { label: item.CompanyName, data: item }
+                                }))
+                            }
+                            else {
+                                response([{ label: 'No results found.', val: "" }]);
+                                //$("#CompanyName").val("");
+                                //  $("#OrganizationId").val("");
+                                $("#CompanyID").val("");
+                                $("#Profession").removeClass("disabled").val("");
+                                $("#Phone").removeClass("disabled").val("");
+                                $("#Fax").removeClass("disabled").val("");
+                                $("#PrimaryEmail").removeClass("disabled").val("");
+                                $("#Email2").removeClass("disabled").val("");
+                                $("#AddressLine1").removeClass("disabled").val("");
+                                $("#AddressLine2").removeClass("disabled").val("");
+                                $("#CityId").removeClass("disabled").val("");
+                                $("#CityName").removeClass("disabled").val("");
+                                $("#PinCode").removeClass("disabled").val("");
+                                $("#WebsiteAddress").removeClass("disabled").val("");
+                            }
+
+                        }
+                    })
+                },
+                select: function (event, ui) {
+
+                    $("#CompanyID").val(ui.item.data.ID);
+                    $("#Profession").addClass("disabled").val(ui.item.data.Profession);
+                    $("#Phone").addClass("disabled").val(ui.item.data.Phone);
+                    $("#Fax").addClass("disabled").val(ui.item.data.Fax);
+                    $("#PrimaryEmail").addClass("disabled").val(ui.item.data.PrimaryEmail);
+                    $("#Email2").addClass("disabled").val(ui.item.data.Email2);
+                    $("#AddressLine1").addClass("disabled").val(ui.item.data.AddressLine1);
+                    $("#AddressLine2").addClass("disabled").val(ui.item.data.AddressLine2);
+                    $("#CityId").addClass("disabled").val(ui.item.data.CityId);
+                    $("#CityName").addClass("disabled").val(ui.item.data.CityName);
+                    $("#PinCode").addClass("disabled").val(ui.item.data.PinCode);
+                    $("#WebsiteAddress").addClass("disabled").val(ui.item.data.WebsiteAddress);
+                    // $("#OrganizationId").val(ui.item.val);
+
+                },
+                messages: {
+                    noResults: '',
+                    results: function (resultsCount) { }
+                },
+                search: function (e, u) {
+                    $(this).addClass('autoloader');
+                },
+                response: function (e, u) {
+                    $(this).removeClass('autoloader');
+                }
+            });
+        });
+    </script>
+    @{
+        string data2 = (TempData["Error"] == null) ? "0" : TempData["Error"].ToString();
+        string data1 = (TempData["Sendtojobbers"] == null) ? "0" : TempData["Sendtojobbers"].ToString();
+        string isCreated = TempData["IsCreated"] == null ? "0" : TempData["IsCreated"].ToString();
+    }
+    <script>
+    $(document).ready(function () {
+        try {
+            if (@data2 == 1) {
+                $("#lblmsg10").show();
+            }
+            if (@data1 == 1) {
+                toastr.success("Send to Jobber Save Successfully ");
+            }
+            if (@isCreated == 1) {
+                toastr.success("Lead Created Successfully");
+            }
+        }
+        catch (ex) { }
+
+    });
+    </script>
+}
+
